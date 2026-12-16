@@ -13,7 +13,7 @@ ui: {
 },
 text: {
   '0 · Start here':'0 · Bắt đầu','1 · Neuron':'1 · Nơ-ron','2 · Synapse':'2 · Khớp thần kinh','3 · Network':'3 · Mạng lưới','4 · Brain map':'4 · Bản đồ não','5 · Live brain':'5 · Não hoạt động','6 · Language class':'6 · Lớp ngôn ngữ','7 · Programming brain':'7 · Não lập trình','8 · Quiz':'8 · Trắc nghiệm','9 · Research bench':'9 · Bàn nghiên cứu','⤓ Python':'⤓ Python',
-  '📖 Jargon buster':'📖 Tra thuật ngữ','ⓘ About':'ⓘ Giới thiệu','📝 Notebook':'📝 Sổ ghi chép','📚 Library':'📚 Thư viện','⤓ CSV':'⤓ CSV','⤓ spikes CSV':'⤓ CSV xung','⤓ LFP CSV':'⤓ CSV LFP','Scale:':'Tỉ lệ:','neuron →':'nơ-ron →','synapse →':'khớp →','circuit →':'mạch →','brain':'não','Search a word… (e.g. synapse, dopamine)':'Tìm một từ… (ví dụ: synapse, dopamine)','Type to filter…':'Gõ để lọc…',
+  '📖 Jargon buster':'📖 Tra thuật ngữ','ⓘ About':'ⓘ Giới thiệu','📝 Notebook':'📝 Sổ ghi chép','📚 Library':'📚 Thư viện','HaiEduTech ↗':'HaiEduTech ↗','⤓ CSV':'⤓ CSV','⤓ spikes CSV':'⤓ CSV xung','⤓ LFP CSV':'⤓ CSV LFP','Scale:':'Tỉ lệ:','neuron →':'nơ-ron →','synapse →':'khớp →','circuit →':'mạch →','brain':'não','Search a word… (e.g. synapse, dopamine)':'Tìm một từ… (ví dụ: synapse, dopamine)','Type to filter…':'Gõ để lọc…',
   // neuron
   'Single neuron: how a spike is made':'Một nơ-ron: xung điện được tạo ra như thế nào','Model':'Mô hình','Injected current':'Dòng điện bơm vào','Pulse start (ms)':'Bắt đầu xung (ms)','Pulse length (ms)':'Độ dài xung (ms)','Noise':'Nhiễu',
   'Na⁺ channels (gNa ×)':'Kênh Na⁺ (gNa ×)','K⁺ channels (gK ×)':'Kênh K⁺ (gK ×)','Leak (gL ×)':'Dòng rò (gL ×)','Membrane τ (ms)':'Hằng số màng τ (ms)','Threshold (mV)':'Ngưỡng (mV)','Refractory (ms)':'Thời gian trơ (ms)','Cell type preset':'Loại tế bào',
@@ -43,6 +43,14 @@ text: {
   'Task':'Nhiệm vụ','Learner':'Người học'
 },
 html: {
+  // ---------- HOME HERO (1.8) ----------
+  'homeEyebrow':'HaiEduTech · Khoa học thần kinh tương tác',
+  'homeH1':'Xem bộ não học như thế nào, <span>từ một tế bào đến cả bộ não.</span>',
+  'homeLead':'Cho một nơ-ron phát xung, xem hai tế bào học cùng nhau, chạy một mạng 12 500 nơ-ron, và theo dõi bộ não 3D khi nó học một từ mới, viết code hay đi vào giấc ngủ. Lời giải thích dễ hiểu cho người mới, mô hình thật cho nhà nghiên cứu. Miễn phí, có tiếng Anh và tiếng Việt, không thu thập dữ liệu nào.',
+  'homeCta':'<button class="btn hero-btn primary" data-go="lessons">▶ Bắt đầu 15 bài học</button><button class="btn hero-btn" data-go="live">🧠 Xem bộ não hoạt động</button><button class="btn hero-btn ghost" data-go="bench">🔬 Bàn nghiên cứu</button>',
+  'homeStats':'<li><b>15</b><span>bài cho người mới</span></li><li><b>32</b><span>kịch bản não 3D</span></li><li><b>9</b><span>công cụ nghiên cứu</span></li><li><b>EN · VI</b><span>hai ngôn ngữ</span></li>',
+  'homePaths':'<button class="hero-path" data-go="lessons"><b>🎒 Học sinh, sinh viên và người tò mò</b><span>Mười lăm bài ngắn, phần tra thuật ngữ và bài trắc nghiệm. Không cần kiến thức nền: bắt đầu từ Bài 1.</span></button><button class="hero-path" data-go="lang"><b>🧑‍🏫 Giáo viên</b><span>Cho cả lớp thấy việc luyện tập làm gì với bộ não: thẻ Lớp ngôn ngữ có chế độ trình chiếu và gợi ý bài giảng kèm nguồn.</span></button><button class="hero-path" data-go="bench"><b>🔬 Nhà nghiên cứu</b><span>Hodgkin–Huxley, Brunel 2000, Hopfield, mô hình khuếch tán trôi và nhiều hơn nữa, được kiểm tra với lý thuyết, xuất CSV và Python.</span></button>',
+  'footerText':'HaiBrainLab · phòng thí nghiệm thần kinh học tương tác · thuộc <a href="https://haiedutech.com/">HaiEduTech</a> · <a href="https://coding.haiedutech.com/">Học lập trình</a> · <a href="https://github.com/HaiNguyen-python/haibrainlab">Mã nguồn (MIT)</a>',
   // ---------- START HERE ----------
   'progressBox':'', // filled by script
   'thenTry':'Thẻ Nơ-ron → "Thử 1" và "Thử 2". Rồi Não hoạt động → "Học một từ mới".'

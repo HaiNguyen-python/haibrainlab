@@ -1,4 +1,11 @@
 # Changelog
+## 1.8.0 — 2026-12-16
+
+- New home: brain.haiedutech.com, part of HaiEduTech (CNAME, canonical address, sitemap, robots, 404 page).
+- Start here opens with a hero: what the lab is, three entry points (Start the lessons, Watch the live brain, Research bench), key numbers, and a path for students, teachers and researchers. Animated neuron-network artwork drawn in SVG; motion is switched off for reduced-motion users. Fully translated into Vietnamese.
+- three.js 0.160.0 is now served from the site itself (js/vendor/three), so the 3D brain loads faster and does not depend on a CDN. Opened as a local file, the page still uses the CDN copy.
+- Search and sharing: page description, Open Graph and Twitter card with a 1200×630 preview image, structured data (WebApplication), favicon, app icons and a web app manifest.
+- Header link back to HaiEduTech; footer links to HaiEduTech, the coding lab and the source code. On phones the header no longer stays pinned, so lessons get the whole screen.
 ## 1.7.0 — 2026-11-23
 
 - New tab 9, Research bench: nine tools that each reproduce a published result, compare with theory and export CSV. Associative memory (Hopfield 1982), synaptic competition under STDP (Song, Miller & Abbott 2000), dopamine and TD learning (Schultz, Dayan & Montague 1997), drift-diffusion decisions (Ratcliff 1978), Wilson–Cowan rhythms (1972), Kuramoto synchronisation (1975), Hodgkin–Huxley bistability with on and off switching (Guttman, Lewis & Rinzel 1980), a spike-train analyser that reads your own CSV, and a study planner with clustered designs.

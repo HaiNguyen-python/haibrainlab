@@ -1,8 +1,8 @@
 # HaiBrainLab
 
-**Live:** https://hainguyen-python.github.io/haibrainlab/ · Source: https://github.com/HaiNguyen-python/haibrainlab
+**Live:** https://brain.haiedutech.com/ (also https://hainguyen-python.github.io/haibrainlab/) · Source: https://github.com/HaiNguyen-python/haibrainlab
 
-Version 1.7.0 · MIT License · [Changelog](CHANGELOG.md) · [Methods](docs/METHODS.md) · [Content review](docs/REVIEW.md) · [Cite](CITATION.cff)
+Version 1.8.0 · MIT License · [Changelog](CHANGELOG.md) · [Methods](docs/METHODS.md) · [Content review](docs/REVIEW.md) · [Cite](CITATION.cff)
 
 An interactive neuroscience simulator for learning how the brain works, from a single ion channel up to whole-brain pathways, with classroom and research modules. Runs entirely in the browser; nothing is collected.
 
@@ -15,6 +15,9 @@ brain-lab/
   js/app.js         simulations, lessons, tabs, export, About dialog
   js/bench.js       research bench: nine tools, mean-field theory, automatic checks
   js/i18n.vi*.js    Vietnamese strings (interface, lessons, scenarios, bench)
+  js/vendor/three/  three.js 0.160.0 (MIT) and the two add-ons the 3D views use
+  img/              favicon, app icons, social preview image
+  CNAME             custom domain for GitHub Pages: brain.haiedutech.com
   docs/METHODS.md   every model's equations and parameters
   CITATION.cff, CHANGELOG.md, LICENSE
 ```
@@ -90,7 +93,7 @@ then visit http://localhost:8129.
 
 Each tab has a lesson panel with guided "Try this" experiments that set the sliders for you.
 
-The 3D brain loads three.js 0.160 from jsdelivr, so the brain map tab needs an internet connection the first time; everything else works offline.
+The 3D brain loads three.js 0.160 from the site itself (js/vendor/three). When the page is opened as a local file, browsers block local module files, so it loads the same version from jsdelivr instead; everything else works offline.
 
 ## Graphics
 

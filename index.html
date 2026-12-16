@@ -3,8 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HaiBrainLab</title>
-<link rel="stylesheet" href="css/app.css?v=1.7.0">
+<title>HaiBrainLab · Interactive neuroscience: see how the brain learns</title>
+<meta name="description" content="Free interactive neuroscience lab in English and Vietnamese: fire a neuron, watch synapses learn, run spiking networks and follow a 3D brain while it learns, sleeps and writes code. 15 beginner lessons, 32 live scenarios, 9 research tools.">
+<link rel="canonical" href="https://brain.haiedutech.com/">
+<meta name="theme-color" content="#0b0f17">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="HaiBrainLab · HaiEduTech">
+<meta property="og:title" content="HaiBrainLab · See how the brain learns">
+<meta property="og:description" content="Fire a neuron, watch synapses learn and follow a 3D brain while it learns a word, writes code or falls asleep. Free, in English and Vietnamese.">
+<meta property="og:url" content="https://brain.haiedutech.com/">
+<meta property="og:image" content="https://brain.haiedutech.com/img/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-192.png" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HaiBrainLab","url":"https://brain.haiedutech.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":["en","vi"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Interactive neuroscience simulator: neurons, synapses, spiking networks, a 3D brain map, live brain scenarios and research tools.","author":{"@type":"Person","name":"Nguyen Tran Thanh Hai"},"publisher":{"@type":"Organization","name":"HaiEduTech","url":"https://haiedutech.com/"},"license":"https://opensource.org/licenses/MIT"}</script>
+<link rel="stylesheet" href="css/app.css?v=1.8.0">
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap">
@@ -42,6 +58,7 @@
   <button class="btn small" id="aboutBtn" title="About, methods, shortcuts, citation">ⓘ About</button>
   <button class="btn small" id="noteBtn" title="Your lab notebook: notes with the context you were looking at, saved in this browser">📝 Notebook</button>
   <button class="btn small" id="libBtn" title="Every study and book the app cites, with search links">📚 Library</button>
+  <a class="btn small hetLink" href="https://haiedutech.com/" title="HaiEduTech: language and technology courses">HaiEduTech ↗</a>
   <span id="langToggle" class="langToggle" title="Language / Ngôn ngữ"><button data-lang="en">EN</button><button data-lang="vi">VI</button></span>
 </header>
 <div id="aboutDrawer" role="dialog" aria-label="About HaiBrainLab"></div>
@@ -53,6 +70,67 @@
 
 <!-- ============ START HERE ============ -->
 <section class="tab active" id="tab-start">
+<!-- ============ HOME HERO (v1.8) ============ -->
+<div class="hero" id="homeHero">
+  <div class="hero-text">
+    <p class="hero-eyebrow" id="homeEyebrow">HaiEduTech · Interactive neuroscience</p>
+    <h1 id="homeH1">See how the brain learns, <span>from one cell to the whole brain.</span></h1>
+    <p class="hero-lead" id="homeLead">Fire a neuron, watch two cells learn, run a network of 12 500 neurons, and follow a 3D brain while it learns a word, writes code or falls asleep. Plain words for beginners, real models for researchers. Free, in English and Vietnamese, and nothing is collected.</p>
+    <div class="hero-cta" id="homeCta">
+      <button class="btn hero-btn primary" data-go="lessons">▶ Start the 15 lessons</button>
+      <button class="btn hero-btn" data-go="live">🧠 Watch the live brain</button>
+      <button class="btn hero-btn ghost" data-go="bench">🔬 Research bench</button>
+    </div>
+    <ul class="hero-stats" id="homeStats">
+      <li><b>15</b><span>beginner lessons</span></li>
+      <li><b>32</b><span>3D brain scenarios</span></li>
+      <li><b>9</b><span>research tools</span></li>
+      <li><b>EN · VI</b><span>two languages</span></li>
+    </ul>
+  </div>
+  <div class="hero-art" aria-hidden="true">
+    <svg viewBox="0 0 420 340" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <radialGradient id="hgGlow" cx=".5" cy=".45" r=".55"><stop offset="0" stop-color="#4fc3f7" stop-opacity=".28"/><stop offset=".6" stop-color="#c792ea" stop-opacity=".08"/><stop offset="1" stop-color="#0b0f17" stop-opacity="0"/></radialGradient>
+        <linearGradient id="hgLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4fc3f7"/><stop offset="1" stop-color="#c792ea"/></linearGradient>
+        <linearGradient id="hgHot" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff8a65"/><stop offset="1" stop-color="#ffd166"/></linearGradient>
+      </defs>
+      <ellipse cx="210" cy="165" rx="200" ry="160" fill="url(#hgGlow)"/>
+      <path class="hg-cereb" d="M258 238 C262 268 300 282 332 268 C352 258 352 232 334 224" fill="url(#hgLine)" fill-opacity=".1" stroke="url(#hgLine)" stroke-width="2" stroke-linejoin="round"/>
+      <path class="hg-brain" d="M92 172 C84 118 126 70 184 62 C226 38 292 46 328 80 C368 100 384 150 368 192 C360 222 332 236 300 234 C288 254 260 260 240 250 C214 262 178 258 158 244 C116 246 96 214 92 172 Z" fill="url(#hgLine)" fill-opacity=".08" stroke="url(#hgLine)" stroke-width="2.4" stroke-linejoin="round"/>
+      <g fill="none" stroke="url(#hgLine)" stroke-width="1.5" stroke-opacity=".4" stroke-linecap="round"><path d="M148 196 C188 178 230 184 276 168"/><path d="M238 58 C228 96 244 128 234 166"/><path d="M130 110 C150 120 160 140 150 160"/><path d="M300 92 C292 120 312 140 300 168"/></g>
+      <path d="M246 252 C250 276 254 296 260 318" fill="none" stroke="url(#hgLine)" stroke-width="7" stroke-linecap="round" stroke-opacity=".45"/>
+      <g class="hg-links" stroke="url(#hgLine)" stroke-width="1.3" fill="none" stroke-opacity=".55">
+        <path id="hp1" d="M110 150 L160 112 L226 98 L292 118 L322 164"/>
+        <path id="hp2" d="M110 150 L150 190 L214 176 L270 206 L322 164"/>
+        <path id="hp3" d="M160 112 L214 176 L292 118"/>
+        <path id="hp4" d="M226 98 L230 140 L270 206"/>
+        <path id="hp5" d="M150 190 L230 140 L322 164"/>
+        <path id="hp6" d="M214 176 L196 232 L270 206"/>
+      </g>
+      <g class="hg-nodes">
+        <circle cx="110" cy="150" r="6"/><circle cx="160" cy="112" r="5"/><circle cx="226" cy="98" r="6"/><circle cx="292" cy="118" r="5"/>
+        <circle cx="322" cy="164" r="6"/><circle cx="150" cy="190" r="5"/><circle cx="214" cy="176" r="5"/><circle cx="270" cy="206" r="6"/>
+        <circle cx="196" cy="232" r="5"/><circle class="hg-core" cx="230" cy="140" r="9" fill="url(#hgHot)"/>
+      </g>
+      <g class="hg-pulses" fill="#ffd166">
+        <circle r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#hp1"/></animateMotion></circle>
+        <circle r="4"><animateMotion dur="3.8s" begin="1s" repeatCount="indefinite"><mpath href="#hp2"/></animateMotion></circle>
+        <circle r="3.5" fill="#4fc3f7"><animateMotion dur="2.4s" begin=".5s" repeatCount="indefinite"><mpath href="#hp3"/></animateMotion></circle>
+        <circle r="3.5" fill="#c792ea"><animateMotion dur="2.2s" begin="1.4s" repeatCount="indefinite"><mpath href="#hp4"/></animateMotion></circle>
+        <circle r="3.5"><animateMotion dur="2.8s" begin=".8s" repeatCount="indefinite"><mpath href="#hp5"/></animateMotion></circle>
+        <circle r="3.5" fill="#66d9a8"><animateMotion dur="2s" begin="1.8s" repeatCount="indefinite"><mpath href="#hp6"/></animateMotion></circle>
+      </g>
+      <path class="hg-spike" d="M20 312 L120 312 L136 312 L146 270 L156 330 L166 300 L176 312 L400 312" fill="none" stroke="url(#hgHot)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="hero-paths" id="homePaths">
+    <button class="hero-path" data-go="lessons"><b>🎒 Students and curious minds</b><span>Fifteen short lessons, a jargon buster and a quiz. No background needed: start at Lesson 1.</span></button>
+    <button class="hero-path" data-go="lang"><b>🧑‍🏫 Teachers</b><span>Show a class what practice does to the brain: the Language class tab has a presentation mode and talking points with sources.</span></button>
+    <button class="hero-path" data-go="bench"><b>🔬 Researchers</b><span>Hodgkin–Huxley, Brunel 2000, Hopfield, drift-diffusion and more, checked against theory, with CSV and Python export.</span></button>
+  </div>
+</div>
+
   <div class="intro">
     <div class="card" id="l0">
       <h2>Welcome. You need no background at all.</h2>
@@ -913,17 +991,41 @@
 </section>
 
 </main>
-<footer id="footerText">HaiBrainLab · an interactive neuroscience simulator.</footer>
+<footer id="footerText">HaiBrainLab · an interactive neuroscience simulator · part of <a href="https://haiedutech.com/">HaiEduTech</a> · <a href="https://coding.haiedutech.com/">Coding lab</a> · <a href="https://github.com/HaiNguyen-python/haibrainlab">Source code (MIT)</a></footer>
 
-<script src="js/i18n.vi.js?v=1.7.0"></script>
-<script src="js/i18n.vi.lessons.js?v=1.7.0"></script>
-<script src="js/i18n.vi.scenarios.js?v=1.7.0"></script>
-<script src="js/app.js?v=1.7.0"></script>
-<script src="js/i18n.vi.bench.js?v=1.7.0"></script>
-<script src="js/bench.js?v=1.7.0"></script>
+<script src="js/i18n.vi.js?v=1.8.0"></script>
+<script src="js/i18n.vi.lessons.js?v=1.8.0"></script>
+<script src="js/i18n.vi.scenarios.js?v=1.8.0"></script>
+<script src="js/app.js?v=1.8.0"></script>
+<script src="js/i18n.vi.bench.js?v=1.8.0"></script>
+<script src="js/bench.js?v=1.8.0"></script>
+<script>
+// Home hero buttons: jump to the lessons, or open a tab.
+document.querySelectorAll('#homeHero [data-go]').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var go = b.dataset.go;
+    if (go === 'lessons') { var l = document.getElementById('l1'); if (l) l.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+    var t = document.querySelector('#nav button[data-tab="' + go + '"]');
+    if (t) { t.click(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  });
+});
+</script>
 
 <!-- ============================================================ 3D BRAIN (three.js) -->
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script>
+// three.js is served from this site (js/vendor/three, version 0.160.0), so the 3D brain loads fast and keeps working
+// if a CDN is down. Opened as a file (double-click), browsers block local module files, so the CDN copy is used instead.
+(function () {
+  var local = location.protocol !== 'file:';
+  var map = { imports: local
+    ? { 'three': './js/vendor/three/three.module.min.js', 'three/addons/': './js/vendor/three/addons/' }
+    : { 'three': 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js', 'three/addons/': 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/' } };
+  var el = document.createElement('script');
+  el.type = 'importmap';
+  el.textContent = JSON.stringify(map);
+  document.currentScript.after(el);
+})();
+</script>
 <script type="module">
 const box=document.getElementById('brain3d');
 function fallback(e){ console.warn('3D brain unavailable, showing the 2D map instead.',e); box.style.display='none'; document.getElementById('view3dCtl').style.display='none'; document.getElementById('legend3d').style.display='none'; document.getElementById('brainSvg').style.display='';
