@@ -2,7 +2,7 @@
 
 **Live:** https://brain.haiedutech.com/ (also https://hainguyen-python.github.io/haibrainlab/) · Source: https://github.com/HaiNguyen-python/haibrainlab
 
-Version 1.8.0 · MIT License · [Changelog](CHANGELOG.md) · [Methods](docs/METHODS.md) · [Content review](docs/REVIEW.md) · [Cite](CITATION.cff)
+Version 1.9.0 · MIT License · [Changelog](CHANGELOG.md) · [Methods](docs/METHODS.md) · [Content review](docs/REVIEW.md) · [Cite](CITATION.cff)
 
 An interactive neuroscience simulator for learning how the brain works, from a single ion channel up to whole-brain pathways, with classroom and research modules. Runs entirely in the browser; nothing is collected.
 
@@ -15,6 +15,7 @@ brain-lab/
   js/app.js         simulations, lessons, tabs, export, About dialog
   js/bench.js       research bench: nine tools, mean-field theory, automatic checks
   js/i18n.vi*.js    Vietnamese strings (interface, lessons, scenarios, bench)
+  js/icons.js       line icons shown in place of emoji (shapes from Lucide, ISC licence)
   js/vendor/three/  three.js 0.160.0 (MIT) and the two add-ons the 3D views use
   img/              favicon, app icons, social preview image
   CNAME             custom domain for GitHub Pages: brain.haiedutech.com
@@ -26,7 +27,7 @@ The 3D module stays inline because browsers block module scripts loaded from `fi
 
 ## Languages
 
-EN | VI switch in the header (remembered in the browser; `index.html?lang=vi` also works). Vietnamese covers the interface, the whole Start here tab, the glossary, the quiz, the brain map, all live scenarios and the Language class. The Programming brain tab is English only, since it is research material with English references. To add a language, copy `js/i18n.vi.js` (and the lessons and scenarios files) to a new code, translate the strings, and register it in `window.I18N`.
+EN | VI switch in the header (remembered in the browser; `index.html?lang=vi` also works). Vietnamese covers the interface, the whole Start here tab, the glossary, the quiz, the brain map, all live scenarios and the Language class. Figure titles and labels follow the language too. The Programming brain tab is English only, since it is research material with English references. To add a language, copy `js/i18n.vi.js` (and the lessons and scenarios files) to a new code, translate the strings, and register it in `window.I18N`.
 
 ## Research tools
 

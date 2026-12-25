@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HaiBrainLab","url":"https://brain.haiedutech.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":["en","vi"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Interactive neuroscience simulator: neurons, synapses, spiking networks, a 3D brain map, live brain scenarios and research tools.","author":{"@type":"Person","name":"Nguyen Tran Thanh Hai"},"publisher":{"@type":"Organization","name":"HaiEduTech","url":"https://haiedutech.com/"},"license":"https://opensource.org/licenses/MIT"}</script>
-<link rel="stylesheet" href="css/app.css?v=1.8.0">
+<link rel="stylesheet" href="css/app.css?v=1.9.0">
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap">
@@ -179,7 +179,7 @@
         <li>The <b>cell body</b> adds up what the dendrites hear and decides whether to fire.</li>
         <li>The <b>axon</b> is the cable that carries the decision, sometimes a metre long (from the lower spinal cord to the toe). It ends in <b>terminals</b> that touch the next neurons.</li>
       </ul>
-      <p>Neurons never actually touch. The tiny gap where a terminal meets the next cell is a <b>synapse</b>. You have around 100 trillion of them. Lesson 3 is about them.</p>
+      <p>Neurons almost never actually touch. The tiny gap where a terminal meets the next cell is a <b>synapse</b>. You have around 100 trillion of them. Lesson 3 is about them.</p>
     </div>
 
     <div class="card lesson" id="l2">
@@ -237,9 +237,9 @@
         <tr><td>Theta</td><td>4–8</td><td>drowsy, dreaming, or your hippocampus is storing/recalling</td></tr>
         <tr><td>Alpha</td><td>8–13</td><td>relaxed, eyes closed, daydreaming</td></tr>
         <tr><td>Beta</td><td>13–30</td><td>awake and thinking</td></tr>
-        <tr><td>Gamma</td><td>30+</td><td>intensely focused, binding details into one perception</td></tr>
+        <tr><td>Gamma</td><td>30+</td><td>intensely focused; may help bind details into one perception</td></tr>
       </table>
-      <p>The balance between excitation and inhibition is everything. Too little brake and the whole network fires at once: that is an epileptic seizure. Too little gas and it goes quiet: that is anaesthesia or deep sleep.</p>
+      <p>The balance between excitation and inhibition is everything. Too little brake and the whole network fires at once: that is an epileptic seizure. Too much brake and it sinks into slow waves or near silence: that is what general anaesthetics do.</p>
       <p><b>In the app:</b> the <b>Network</b> tab runs 1000 simulated neurons. Each dot is one spike. Try removing inhibition and watch the seizure appear.</p>
     </div>
 
@@ -286,19 +286,19 @@
         <li><b>Make it meaningful.</b> Connect new facts to things you know; more connections, more retrieval routes.</li>
         <li><b>Test yourself instead of re-reading.</b> Retrieval strengthens the synapses; re-reading only feels like learning.</li>
         <li><b>Space it out.</b> Three short sessions over a week beat one long one, because each recall triggers another round of strengthening.</li>
-        <li><b>Sleep.</b> Consolidation happens then. An all-nighter deletes the night's filing.</li>
+        <li><b>Sleep.</b> Consolidation happens then. An all-nighter skips the night's filing.</li>
         <li><b>Move.</b> Exercise releases BDNF, a growth factor that helps the hippocampus form new connections.</li>
-        <li><b>Manage stress.</b> Short stress sharpens; weeks of cortisol block LTP and shrink the hippocampus.</li>
+        <li><b>Manage stress.</b> Short stress sharpens; weeks of cortisol weaken LTP and are linked to a smaller hippocampus.</li>
       </ul>
       <p><b>In the app:</b> the <b>Live brain</b> tab animates all of this. Start with "Learning a new word", then "A night of sleep".</p>
     </div>
 
     <div class="card lesson" id="l7">
       <h2>Lesson 7 · Feelings are brain states with a body attached</h2>
-      <p>Emotions are not "in the heart"; they are fast programs that prepare the body. The <b>amygdala</b> detects something important (a threat, a face, a chance) within milliseconds. It tells the <b>hypothalamus</b>, which tells the body through hormones and the <b>autonomic nervous system</b>: heart rate, breathing, sweating, digestion. The cortex then notices those body changes and the thoughts around them, and we call the whole package a feeling.</p>
+      <p>Emotions are not "in the heart"; they are fast programs that prepare the body. The <b>amygdala</b> detects something important (a threat, a face, a chance) within a fraction of a second. It tells the <b>hypothalamus</b>, which tells the body through hormones and the <b>autonomic nervous system</b>: heart rate, breathing, sweating, digestion. The cortex then notices those body changes and the thoughts around them, and we call the whole package a feeling.</p>
       <ul>
         <li><b>Fear</b> = amygdala + adrenaline + noradrenaline. Fast road (thalamus → amygdala) fires before you know why.</li>
-        <li><b>Joy / reward</b> = dopamine (wanting, "do it again") + endorphins and serotonin (liking, the warm glow).</li>
+        <li><b>Joy / reward</b> = dopamine (wanting, "do it again") + endorphins, the brain's own opioids (liking, the warm glow).</li>
         <li><b>Stress</b> = cortisol. Fine for an hour, corrosive for weeks.</li>
         <li><b>Love / bonding</b> = oxytocin + dopamine, and the amygdala going quiet.</li>
         <li><b>Calm</b> = GABA and serotonin tone, prefrontal cortex holding the amygdala down.</li>
@@ -310,7 +310,7 @@
     <div class="card lesson" id="l8">
       <h2>Lesson 8 · Your senses: from light and sound to experience</h2>
       <p><b>Seeing.</b> Light hits the retina at the back of the eye, where 120 million rods (dim light) and 6 million cones (colour) turn it into spikes. The optic nerve carries them to the thalamus and on to the visual cortex (V1) at the very back of the head. From there two streams split: a <b>"what" stream</b> down into the temporal lobe (objects, faces, words) and a <b>"where/how" stream</b> up into the parietal lobe (position, movement, reaching). About a third of your cortex works on vision.</p>
-      <p><b>Hearing.</b> The eardrum and three tiny bones push on the cochlea, a snail-shaped tube where hair cells are tuned like piano keys, high notes at one end and low at the other. That order (tonotopy) is kept all the way to the auditory cortex. You locate a sound by comparing the arrival time at the two ears, down to a few millionths of a second.</p>
+      <p><b>Hearing.</b> The eardrum and three tiny bones push on the cochlea, a snail-shaped tube where hair cells are tuned like piano keys, high notes at one end and low at the other. That order (tonotopy) is kept all the way to the auditory cortex. You locate a sound by comparing the arrival time at the two ears, down to about ten millionths of a second.</p>
       <p><b>Smell</b> is the odd one out: it skips the thalamus and goes almost directly to the amygdala and hippocampus, which is why a smell can bring back a childhood memory with its full emotion. <b>Touch</b> from the whole body is mapped on the somatosensory cortex, with huge areas for lips and fingertips and tiny ones for the back.</p>
       <p><b>Perception is prediction.</b> The brain does not passively receive; it guesses what is out there and corrects the guess with the senses. That is why optical illusions work, why you never notice the blind spot in each eye, and why you can read "tihs setnence" without trouble.</p>
       <div class="try" id="rtBox"><b>Measure your own brain's speed.</b> Click Start, wait for the box to turn green, then click it as fast as you can. Five tries.<br>
@@ -321,16 +321,16 @@
 
     <div class="card lesson" id="l9">
       <h2>Lesson 9 · Sleep and your body clock</h2>
-      <p>Two forces decide how sleepy you are. The <b>body clock</b> (a cluster of 20,000 neurons in the hypothalamus called the SCN) is set by daylight reaching the eyes and tells the pineal gland to release <b>melatonin</b> when it gets dark. <b>Sleep pressure</b> is a chemical called <b>adenosine</b> that piles up in the brain the longer you are awake and is cleared only by sleep. Caffeine works by sitting in adenosine's receptors so the brain cannot read the pressure; the adenosine is still there, which is why the crash comes later.</p>
+      <p>Two forces decide how sleepy you are. The <b>body clock</b> (a cluster of 20,000 neurons in the hypothalamus called the SCN) is set by daylight reaching the eyes and tells the pineal gland to release <b>melatonin</b> when it gets dark. <b>Sleep pressure</b> is a chemical called <b>adenosine</b> that piles up in the brain the longer you are awake and is cleared mainly during sleep. Caffeine works by sitting in adenosine's receptors so the brain cannot read the pressure; the adenosine is still there, which is why the crash comes later.</p>
       <canvas id="figSleep" height="220" class="fig"></canvas>
-      <p>Sleep runs in <b>90-minute cycles</b>: light sleep, stage 2 (with sleep spindles, when skills are stored), deep slow-wave sleep (memory filing, cleaning), then REM (dreams, emotional processing). Deep sleep dominates the first half of the night, REM the second half. Sleeping 5 hours instead of 8 does not cut each stage a little; it mostly deletes the REM.</p>
+      <p>Sleep runs in <b>90-minute cycles</b>: light sleep, stage 2 (with sleep spindles, when skills are stored), deep slow-wave sleep (memory filing, cleaning), then REM (dreams, emotional processing). Deep sleep dominates the first half of the night, REM the second half. Sleeping 5 hours instead of 8 does not cut each stage a little; it mostly cuts the REM.</p>
       <h3>What the science says works</h3>
       <ul>
         <li>Bright light within an hour of waking, dim warm light in the evening: this sets the clock.</li>
         <li>Same wake-up time every day, even weekends. The clock cares more about wake time than bedtime.</li>
-        <li>Caffeine has a half-life of 5–6 hours: a coffee at 16:00 is still a quarter-strength coffee at midnight.</li>
+        <li>Caffeine has a half-life of 5–6 hours: a coffee at noon is still a quarter-strength coffee at 23:00.</li>
         <li>Cool, dark room; body temperature must fall about 1 °C to fall asleep.</li>
-        <li>Alcohol makes you fall asleep faster but destroys REM and fragments the second half of the night.</li>
+        <li>Alcohol makes you fall asleep faster but suppresses REM and fragments the second half of the night.</li>
       </ul>
       <p><b>In the app:</b> Live brain → "A night of sleep".</p>
     </div>
@@ -340,20 +340,20 @@
       <canvas id="figLife" height="230" class="fig"></canvas>
       <ul>
         <li><b>Before birth:</b> at peak, 250,000 new neurons are made every minute. Most of the neurons of the cortex exist at birth; the cerebellum keeps adding its tiny granule cells through the first year.</li>
-        <li><b>Babies and toddlers:</b> synapses explode. A two-year-old has about twice as many synapses as an adult. The brain is deciding which ones to keep.</li>
+        <li><b>Babies and toddlers:</b> synapses explode. A two-year-old has up to twice as many synapses as an adult. The brain is deciding which ones to keep.</li>
         <li><b>Childhood:</b> "use it or lose it". Connections that are used get myelin and survive; unused ones are pruned. This is why early languages, music and sports feel effortless later.</li>
-        <li><b>Teenagers:</b> the reward system (dopamine) is fully switched on by about 13, but the prefrontal cortex, which does the braking, keeps maturing until about 25. The gap is biological, not laziness. Teens also have a later body clock, so early school starts fight their biology.</li>
-        <li><b>Adults:</b> plasticity never stops. London taxi drivers grow the back of their hippocampus memorising the city; musicians enlarge their motor and auditory cortex; learning a language in your 30s still thickens cortex.</li>
+        <li><b>Teenagers:</b> the reward system (dopamine) is fully switched on by about 13, but the prefrontal cortex, which does the braking, keeps maturing into the mid-twenties. The gap is biological, not laziness. Teens also have a later body clock, so early school starts fight their biology.</li>
+        <li><b>Adults:</b> plasticity never stops. London taxi drivers grow the back of their hippocampus memorising the city; musicians enlarge their motor and auditory cortex; learning a language as an adult still measurably changes the cortex.</li>
         <li><b>Older age:</b> processing speed and working memory slow, but vocabulary, knowledge and emotional stability keep improving into the 70s. Exercise, learning, sleep and social contact build "cognitive reserve", which delays the effects of brain ageing by years.</li>
       </ul>
     </div>
 
     <div class="card lesson" id="l11">
       <h2>Lesson 11 · Language and the bilingual brain</h2>
-      <p>Language runs on a left-hemisphere network: <b>Wernicke's area</b> (temporal lobe) understands words, <b>Broca's area</b> (frontal lobe) assembles speech, a thick cable called the <b>arcuate fasciculus</b> connects them, the angular gyrus handles reading, and motor cortex drives the tongue and lips. Damage to Wernicke's area gives fluent speech without meaning; damage to Broca's gives meaning without fluency.</p>
+      <p>Language runs on a left-hemisphere network: <b>Wernicke's area</b> (temporal lobe) understands words, <b>Broca's area</b> (frontal lobe) assembles speech, a thick cable called the <b>arcuate fasciculus</b> connects them, the angular gyrus and a word-recognition area under the temporal lobe handle reading, and motor cortex drives the tongue and lips. Damage to Wernicke's area gives fluent speech without meaning; damage to Broca's gives meaning without fluency.</p>
       <p><b>Learning a second language</b> reuses the same network. At first the prefrontal cortex works hard to suppress the first language and hold rules in working memory; with practice the new language becomes automatic, handled increasingly by the basal ganglia like any skill. In adults who learned a language intensively, the hippocampus and the language cortex measurably thicken within months.</p>
       <p><b>Why children sound native and adults keep an accent:</b> the sound categories of the first language are carved in during the first year, and the mouth movements become motor habits. Adults can still improve pronunciation a lot, but it needs explicit feedback and deliberate motor practice, like a sport.</p>
-      <p><b>Benefits:</b> bilingual people constantly practise choosing between languages, which trains executive control, and on average they show dementia symptoms about four years later than monolinguals with the same disease.</p>
+      <p><b>Benefits:</b> bilingual people constantly practise choosing between languages, which trains executive control, and on average they show dementia symptoms about four years later than monolinguals with the same disease (found in several studies, though not in all).</p>
       <h3>How to use this when you study a language</h3>
       <ul>
         <li>Listen and read a lot of material you mostly understand: the network learns patterns from input, not from rules alone.</li>
@@ -369,12 +369,12 @@
       <table class="tbl">
         <tr><th>Substance</th><th>What it does in the brain</th><th>Consequence</th></tr>
         <tr><td><b>Caffeine</b></td><td>blocks adenosine receptors</td><td>feels alert; sleep pressure hidden, not removed; half-life 5–6 h</td></tr>
-        <tr><td><b>Alcohol</b></td><td>boosts GABA (brake) and blocks NMDA receptors (learning)</td><td>relaxed and clumsy; the hippocampus cannot store new memories (blackouts); REM sleep suppressed</td></tr>
+        <tr><td><b>Alcohol</b></td><td>boosts GABA (brake) and blocks NMDA receptors (learning)</td><td>relaxed and clumsy; at high doses the hippocampus stops storing new memories (blackouts); REM sleep suppressed</td></tr>
         <tr><td><b>Nicotine</b></td><td>activates acetylcholine receptors, releases dopamine</td><td>brief focus; strong addiction because the reward system is hit directly</td></tr>
-        <tr><td><b>Sugar, fast food</b></td><td>dopamine in the reward circuit</td><td>wanting more; repeated use dulls the response (tolerance)</td></tr>
-        <tr><td><b>Antidepressants (SSRIs)</b></td><td>keep serotonin in the synapse longer</td><td>mood lifts after 2–6 weeks, because the real effect is slow regrowth of synapses, not the serotonin itself</td></tr>
+        <tr><td><b>Sugar, fast food</b></td><td>dopamine in the reward circuit</td><td>wanting more; whether repeated use dulls the response, as drugs do, is still debated</td></tr>
+        <tr><td><b>Antidepressants (SSRIs)</b></td><td>keep serotonin in the synapse longer</td><td>mood lifts after 2–6 weeks; the leading explanation is that the real effect is slow regrowth of synapses, not the serotonin level itself</td></tr>
         <tr><td><b>Painkillers (opioids)</b></td><td>mimic endorphins</td><td>pain relief and pleasure; tolerance and addiction risk</td></tr>
-        <tr><td><b>Anaesthetics, sleeping pills</b></td><td>boost GABA</td><td>cortex-wide silence; sleeping pills give sedation, not natural sleep stages</td></tr>
+        <tr><td><b>Anaesthetics, sleeping pills</b></td><td>most of them boost GABA</td><td>consciousness is switched off; sleeping pills give sedation, not natural sleep stages</td></tr>
         <tr><td><b>Stimulants (ADHD medicines)</b></td><td>raise dopamine and noradrenaline in prefrontal cortex</td><td>better focus and impulse control when prefrontal signalling is low</td></tr>
       </table>
       <p><b>Addiction</b> is the reward system being hijacked. Drugs release far more dopamine than any natural reward, so the brain learns "this matters most", cuts its own dopamine receptors (so normal life feels flat), and prefrontal control weakens. "Wanting" grows while "liking" shrinks. Recovery is possible because the same plasticity that built the habit can rebuild, but it takes months, and cues (places, people) keep their power for years.</p>
@@ -391,10 +391,10 @@
         <tr><td><b>Depression</b></td><td>reward circuit and prefrontal activity low, stress system high, rumination loops; synapses shrink and regrow with treatment</td><td>prefrontal, nucleus accumbens, hippocampus</td></tr>
         <tr><td><b>Anxiety disorders</b></td><td>amygdala over-reactive, prefrontal braking weak; the fear system learns too well</td><td>amygdala, prefrontal</td></tr>
         <tr><td><b>ADHD</b></td><td>lower dopamine and noradrenaline signalling in prefrontal circuits: attention, waiting and planning cost more effort</td><td>prefrontal, basal ganglia</td></tr>
-        <tr><td><b>Migraine</b></td><td>a slow wave of over-excitation then silence crosses the cortex (the aura), and the trigeminal nerve inflames blood vessels (the pain)</td><td>occipital cortex, brainstem</td></tr>
+        <tr><td><b>Migraine</b></td><td>a slow wave of over-excitation then silence crosses the cortex (the aura, in about one in three people), and the trigeminal nerve sensitises the brain's coverings and blood vessels (the pain)</td><td>occipital cortex, brainstem</td></tr>
         <tr><td><b>Concussion</b></td><td>axons stretched by sudden movement; symptoms come from disrupted signalling, not usually bleeding; rest and gradual return</td><td>diffuse</td></tr>
       </table>
-      <p>Most of these are the normal mechanisms in this app pushed out of balance: too much excitation, too little dopamine, a stress system stuck on. That is why understanding the healthy brain is the start of understanding every one of them.</p>
+      <p>Most of these are the normal mechanisms in this app pushed out of balance: too much excitation, too little dopamine, a stress system stuck on. That is why understanding the healthy brain is the start of understanding every one of them. These one-line summaries are simplified: the causes of depression, anxiety and ADHD in particular are still being worked out.</p>
     </div>
 
     <div class="card lesson" id="l14">
@@ -405,7 +405,7 @@
         <tr><td><b>EEG</b></td><td>summed electrical rhythms through the scalp</td><td>millisecond timing; poor at saying where</td></tr>
         <tr><td><b>fMRI</b></td><td>changes in blood flow, a proxy for activity</td><td>millimetre location; slow (seconds); "lights up" means more blood, not "the centre of"</td></tr>
         <tr><td><b>Lesion studies</b></td><td>what is lost when a region is damaged (Gage, H.M.)</td><td>tells you a region is necessary, not what it computes</td></tr>
-        <tr><td><b>TMS</b></td><td>a magnetic pulse briefly switches a patch of cortex off</td><td>shows cause, not just correlation, in healthy people</td></tr>
+        <tr><td><b>TMS</b></td><td>a magnetic pulse briefly disrupts (or excites) a patch of cortex</td><td>shows cause, not just correlation, in healthy people</td></tr>
         <tr><td><b>Optogenetics</b></td><td>neurons engineered to fire when hit by light (animals)</td><td>control of exact cell types; a revolution since 2005</td></tr>
         <tr><td><b>Calcium imaging</b></td><td>flashes of light from thousands of active neurons at once</td><td>sees whole circuits in action</td></tr>
         <tr><td><b>Connectomics</b></td><td>every synapse, mapped with electron microscopes</td><td>a worm (302 neurons, 1986), a fruit fly (140,000 neurons, 2024); a human brain is still far off</td></tr>
@@ -423,12 +423,12 @@
       <h2>Lesson 15 · The experiments that built neuroscience</h2>
       <ul class="timeline">
         <li><b>1780s · Galvani</b> makes a frog's leg twitch with electricity: nerves are electrical.</li>
-        <li><b>1848 · Phineas Gage</b> survives an iron rod through his frontal lobe; his personality changes. The frontal lobe does self-control.</li>
+        <li><b>1848 · Phineas Gage</b> survives an iron rod through his frontal lobe; by the reports of the time his personality changes: the first hint that the frontal lobe does self-control.</li>
         <li><b>1861 · Paul Broca</b> finds a patient who understands but cannot speak, with damage in the left frontal lobe.</li>
-        <li><b>1906 · Cajal and Golgi</b> share a Nobel Prize: the brain is made of separate cells (neurons), not one continuous net.</li>
+        <li><b>1906 · Cajal and Golgi</b> share a Nobel Prize. Using Golgi's stain, Cajal showed that the brain is made of separate cells (neurons), not one continuous net.</li>
         <li><b>1921 · Otto Loewi</b> dreams the experiment that proves neurons communicate with chemicals, using two frog hearts.</li>
         <li><b>1952 · Hodgkin and Huxley</b> explain the spike with sodium and potassium channels in the squid giant axon (Neuron tab).</li>
-        <li><b>1953 · Patient H.M.</b> loses both hippocampi in surgery and can never form new memories again; memory has parts.</li>
+        <li><b>1953 · Patient H.M.</b> has most of both hippocampi removed in surgery and can no longer form new memories of facts and events, yet still learns skills; memory has parts.</li>
         <li><b>1959 · Hubel and Wiesel</b> find neurons in the visual cortex that respond only to edges at one angle: the cortex builds vision from features.</li>
         <li><b>1960s · Roger Sperry</b> studies split-brain patients: two hemispheres, two somewhat different minds.</li>
         <li><b>1971 · John O'Keefe</b> discovers place cells in the hippocampus: an inner map. Nobel Prize 2014, with the Mosers' grid cells.</li>
@@ -445,7 +445,7 @@
         <tr><th>Myth</th><th>Fact</th></tr>
         <tr><td>"We use only 10% of our brain."</td><td>You use virtually all of it, every day. Brain scans show no silent 90%. A damaged area almost always causes a deficit.</td></tr>
         <tr><td>"People are left-brained or right-brained."</td><td>Some functions lean to one side (language is usually left), but every task uses both halves, connected by the corpus callosum.</td></tr>
-        <tr><td>"Brain cells cannot grow back."</td><td>Synapses change all your life, and the hippocampus produces some new neurons even in adults. Learning physically reshapes the brain.</td></tr>
+        <tr><td>"Brain cells cannot grow back."</td><td>Synapses change all your life, and the hippocampus probably keeps producing some new neurons in adults (how many is still debated). Learning physically reshapes the brain.</td></tr>
         <tr><td>"I can multitask."</td><td>The brain switches, it does not share. Each switch costs time and errors, and little is remembered.</td></tr>
         <tr><td>"Learning styles: I am a visual learner."</td><td>Decades of tests find no benefit from matching teaching to a claimed style. What works for everyone: attention, meaning, retrieval, spacing, sleep.</td></tr>
         <tr><td>"Memory is like a video recording."</td><td>It is a reconstruction, rebuilt each time from pieces, and it can be edited by the rebuilding.</td></tr>
@@ -585,7 +585,7 @@
     </div>
     <div class="card">
       <h2>Plasticity: spike-timing-dependent plasticity (STDP)</h2>
-      <p style="color:var(--muted);margin:0 0 8px;font-size:13px">"Cells that fire together wire together" has a timing rule. If the presynaptic cell fires just <i>before</i> the postsynaptic cell, the synapse strengthens (LTP). If it fires just <i>after</i>, the synapse weakens (LTD).</p>
+      <p id="stdpNote" style="color:var(--muted);margin:0 0 8px;font-size:13px">"Cells that fire together wire together" has a timing rule. If the presynaptic cell fires just <i>before</i> the postsynaptic cell, the synapse strengthens (LTP). If it fires just <i>after</i>, the synapse weakens (LTD).</p>
       <div class="synWrap">
         <div>
           <canvas id="stdpWin" height="200"></canvas>
@@ -993,12 +993,13 @@
 </main>
 <footer id="footerText">HaiBrainLab · an interactive neuroscience simulator · part of <a href="https://haiedutech.com/">HaiEduTech</a> · <a href="https://coding.haiedutech.com/">Coding lab</a> · <a href="https://github.com/HaiNguyen-python/haibrainlab">Source code (MIT)</a></footer>
 
-<script src="js/i18n.vi.js?v=1.8.0"></script>
-<script src="js/i18n.vi.lessons.js?v=1.8.0"></script>
-<script src="js/i18n.vi.scenarios.js?v=1.8.0"></script>
-<script src="js/app.js?v=1.8.0"></script>
-<script src="js/i18n.vi.bench.js?v=1.8.0"></script>
-<script src="js/bench.js?v=1.8.0"></script>
+<script src="js/i18n.vi.js?v=1.9.0"></script>
+<script src="js/i18n.vi.lessons.js?v=1.9.0"></script>
+<script src="js/i18n.vi.scenarios.js?v=1.9.0"></script>
+<script src="js/app.js?v=1.9.0"></script>
+<script src="js/i18n.vi.bench.js?v=1.9.0"></script>
+<script src="js/bench.js?v=1.9.0"></script>
+<script src="js/icons.js?v=1.9.0"></script>
 <script>
 // Home hero buttons: jump to the lessons, or open a tab.
 document.querySelectorAll('#homeHero [data-go]').forEach(function (b) {
@@ -1138,10 +1139,10 @@ function buildMap(){
   window.brain3d={update(s){ state=s; recolor(); }}; window.brain3d.update(window.regionState());
   const legend=document.getElementById('legend3d');
   function renderLegend(){ const sw=(col,txt)=>`<span><i style="background:${col}"></i>${txt}</span>`; let h='';
-    if(mode==='lobes'){ h=Object.entries(LOBECOL).map(([k,v])=>sw(v,REGIONS.find(r=>r.id===k).name)).join('')+sw('#5fa8d3','Cerebellum')+sw('#c9a66b','Brainstem')+(xray?sw('#f4a261','Thalamus')+sw('#e76f51','Basal ganglia')+sw('#2a9d8f','Hippocampus')+sw('#e63946','Amygdala')+sw('#ffb703','Hypothalamus'):''); }
+    if(mode==='lobes'){ h=Object.entries(LOBECOL).map(([k,v])=>sw(v,REGIONS.find(r=>r.id===k).name)).join('')+sw('#5fa8d3',t('lgCerebellum','Cerebellum'))+sw('#c9a66b',t('lgBrainstem','Brainstem'))+(xray?sw('#f4a261',t('lgThalamus','Thalamus'))+sw('#e76f51',t('lgBasal','Basal ganglia'))+sw('#2a9d8f',t('lgHippocampus','Hippocampus'))+sw('#e63946',t('lgAmygdala','Amygdala'))+sw('#ffb703',t('lgHypothalamus','Hypothalamus')):''); }
     else if(mode==='areas'){ h=AREA_KEYS.map(k=>sw(AREAS[k].col,`${AREAS[k].name} <span style="opacity:.7">${AREAS[k].ba}</span>`)).join(''); }
-    else h='<span>Plain mode shows the surface only: gyri (ridges) and sulci (grooves) with no overlay.</span>';
-    h+='<span class="note">Model scale: 1 unit ≈ 8 cm. An adult human brain is about 17 cm long, 14 cm wide, 1.3–1.4 kg, ~86 billion neurons, 16 billion of them in the cortex. Boundaries here are schematic approximations of the real sulci. Language areas are shown on the left hemisphere, as in ~95% of right-handed people.</span>';
+    else h='<span>'+t('lgPlain','Plain mode shows the surface only: gyri (ridges) and sulci (grooves) with no overlay.')+'</span>';
+    h+='<span class="note">'+t('lgScale','Model scale: 1 unit ≈ 8 cm. An adult human brain is about 17 cm long, 14 cm wide, 1.3–1.4 kg, ~86 billion neurons, 16 billion of them in the cortex. Boundaries here are schematic approximations of the real sulci. Language areas are shown on the left hemisphere, as in ~95% of right-handed people.')+'</span>';
     legend.innerHTML=h; }
   const modeEl=document.getElementById('mode3d'); modeEl.addEventListener('change',()=>{ mode=modeEl.value; recolor(); renderLegend(); });
   const xrayEl=document.getElementById('xray3d'), sulciEl=document.getElementById('sulci3d'), halfEl=document.getElementById('halfl3d'), spinEl=document.getElementById('spin3d'); let xray=false;
@@ -1177,9 +1178,9 @@ function buildMap(){
   const sv=(p,side)=>{ const v=surfV(p,side); return [v.x,v.y,v.z]; };
   const AANCH={m1:onSphere(0.6,csZf(0.6)+0.07),s1:onSphere(0.22,csZf(0.22)-0.07),pm:onSphere(0.74,csZf(0.74)+0.22),pfc:onSphere(0.3,0.78),broca:onSphere(-0.1,0.55),ppc:onSphere(0.4,-0.42),v1:onSphere(0.05,-0.97),v2:onSphere(0.15,-0.76),a1:onSphere(-0.17,0.05),wern:onSphere(-0.11,-0.3),ta:onSphere(-0.42,0.02)};
   for(const k in AANCH){ const leftOnly=(k==='broca'||k==='wern'); addLabel(AREAS[k].name.replace(/ cortex/,'').replace('Premotor and supplementary motor','Premotor / SMA'),'area',sv(AANCH[k],-1),()=>mode==='areas'&&!xray,!leftOnly); }
-  addLabel('central sulcus','sulcus',sv(onSphere(0.5,csZf(0.5)),1),()=>sulciEl.checked&&!xray);
-  addLabel('lateral (Sylvian) sulcus','sulcus',sv(onSphere(lsYf(0.15),0.15),1),()=>sulciEl.checked&&!xray);
-  addLabel('parieto-occipital sulcus','sulcus',sv(onSphere(0.3,POZ),1),()=>sulciEl.checked&&!xray);
+  addLabel(t('sulC','central sulcus'),'sulcus',sv(onSphere(0.5,csZf(0.5)),1),()=>sulciEl.checked&&!xray);
+  addLabel(t('sulL','lateral (Sylvian) sulcus'),'sulcus',sv(onSphere(lsYf(0.15),0.15),1),()=>sulciEl.checked&&!xray);
+  addLabel(t('sulPO','parieto-occipital sulcus'),'sulcus',sv(onSphere(0.3,POZ),1),()=>sulciEl.checked&&!xray);
   const center=new THREE.Vector3(0,-0.15,-0.1), t1=new THREE.Vector3(), t2=new THREE.Vector3(), t3=new THREE.Vector3();
   function updateLabels(){ const w=box.clientWidth,h=box.clientHeight;
     for(const lb of LABELS){ const el=lb.el; if(!lb.show()){ el.style.display='none'; continue; } let best=-9,bx=0,by=0; const a=lb.a;
@@ -1262,9 +1263,9 @@ const SCENARIOS=tr('SCENARIOS',[
  {id:'sleep',name:'A night of sleep',take:'Sleep is not downtime. Deep sleep moves memories to cortex and trims weak synapses, REM processes emotions, and the glymphatic system washes out waste. Short sleep means weaker learning tomorrow.',steps:[
   {t:'1. Falling asleep',d:'A sleep switch in the hypothalamus (VLPO) inhibits the brainstem arousal centres. Noradrenaline, serotonin and acetylcholine fall, and the thalamus stops relaying most sensory input to the cortex.',micro:'inhibit',act:['hyp','stem','thal'],dim:['pfc','lc'],flow:[['hyp','stem','#9b8fd9'],['hyp','lc','#9b8fd9']],chem:{ach:.2,na:.15,ser:.2,gaba:.7},rhythm:'alpha',syn:'inhibit'},
   {t:'2. Deep sleep: replay',d:'The whole cortex rolls in 1 Hz slow waves. Between them the hippocampus fires sharp-wave ripples that replay the day’s experiences 10–20× faster, sending them to the cortex for long-term storage.',micro:'replay',act:['hip','pfc','ppc','v1'],flow:[['hip','pfc'],['hip','ppc'],['hip','v1']],chem:{ach:.05,na:.05,ser:.1,gaba:.7},rhythm:'delta',syn:'replay'},
-  {t:'3. Synaptic downscaling',d:'Synapses grew all day; now they are trimmed back proportionally. Weak, unimportant connections are pruned by microglia, strong ones survive. Signal-to-noise improves: this is why you forget trivia but keep what mattered.',micro:'prune',act:['pfc','ppc','v1','a1'],flow:[],chem:{ach:.05,na:.05},rhythm:'delta',syn:'prune'},
-  {t:'4. Washing the brain',d:'In deep sleep the space between cells widens and cerebrospinal fluid flows through the tissue (the glymphatic system), flushing out waste such as beta-amyloid. Adenosine, the "sleep pressure" molecule, is cleared.',micro:'idle',act:['stem'],flow:[['stem','pfc','#4fc3f7'],['stem','ppc','#4fc3f7'],['stem','v1','#4fc3f7'],['stem','cb','#4fc3f7']],chem:{ach:.05,na:.05,gaba:.6},rhythm:'delta'},
-  {t:'5. REM sleep: dreams',d:'Acetylcholine returns and the cortex becomes as active as when awake, but noradrenaline stays at zero. The amygdala, hippocampus and visual cortex are busy while prefrontal cortex is quiet: vivid, emotional, illogical dreams. Emotional memories are processed and softened.',micro:'replay',act:['amy','hip','v1','thal'],dim:['pfc','lc'],flow:[['stem','thal'],['thal','v1'],['amy','hip'],['hip','v1']],chem:{ach:.9,na:0,ser:0,gaba:.6},rhythm:'theta',syn:'replay'}]},
+  {t:'3. Synaptic downscaling',d:'Synapses grew all day; now most of them are scaled back while the strongest are spared (the synaptic homeostasis hypothesis, shown most clearly in mice). Signal-to-noise improves: this is probably why you forget trivia but keep what mattered.',micro:'prune',act:['pfc','ppc','v1','a1'],flow:[],chem:{ach:.05,na:.05},rhythm:'delta',syn:'prune'},
+  {t:'4. Washing the brain',d:'In mouse studies the space between cells widens in deep sleep and cerebrospinal fluid flows through the tissue (the glymphatic system), flushing out waste such as beta-amyloid; how strongly this happens in people is still being tested. Adenosine, the "sleep pressure" molecule, is cleared.',micro:'idle',act:['stem'],flow:[['stem','pfc','#4fc3f7'],['stem','ppc','#4fc3f7'],['stem','v1','#4fc3f7'],['stem','cb','#4fc3f7']],chem:{ach:.05,na:.05,gaba:.6},rhythm:'delta'},
+  {t:'5. REM sleep: dreams',d:'Acetylcholine returns and the cortex becomes as active as when awake, but noradrenaline stays at zero. The amygdala, hippocampus and visual cortex are busy while prefrontal cortex is quiet: vivid, emotional, illogical dreams. Emotional memories seem to be reprocessed, with some of their sting taken off.',micro:'replay',act:['amy','hip','v1','thal'],dim:['pfc','lc'],flow:[['stem','thal'],['thal','v1'],['amy','hip'],['hip','v1']],chem:{ach:.9,na:0,ser:0,gaba:.6},rhythm:'theta',syn:'replay'}]},
  {id:'recall',name:'Remembering where you parked the car',take:'A memory is not played back like a video; it is rebuilt from fragments each time, and each rebuild can change it. That is why retrieval practice strengthens memory, and why eyewitness memory can be wrong.',steps:[
   {t:'1. The cue',d:'You walk out of the shop and ask yourself: where is the car? Prefrontal cortex formulates the search and sends the cue to the hippocampus.',micro:'idle',act:['pfc','hip'],flow:[['pfc','hip']],chem:{ach:.7,na:.5},rhythm:'beta'},
   {t:'2. Pattern completion',d:'From the partial cue (shop, parking) the hippocampus (area CA3, a recurrent network) completes the full pattern of the original episode: the row, the pillar, the sound of the door locking.',micro:'replay',act:['hip'],flow:[['hip','hip']],chem:{ach:.7},rhythm:'theta',syn:'replay'},
@@ -1281,15 +1282,15 @@ const SCENARIOS=tr('SCENARIOS',[
   {t:'2. The reward circuit lights up',d:'Dopamine floods the nucleus accumbens and prefrontal cortex. This is "wanting": energy, motivation, the urge to tell someone.',micro:'tag',act:['vta','nacc','pfc'],flow:[['vta','nacc','#ffd166'],['vta','pfc','#ffd166'],['nacc','pfc']],chem:{da:1,na:.6},rhythm:'beta',syn:'tag'},
   {t:'3. The warm feeling',d:'Opioid "hedonic hotspots" in the nucleus accumbens release endorphins, and serotonin rises: this is "liking", the pleasant glow itself. The insula senses the body feeling light and warm.',micro:'idle',act:['nacc','ins','hyp'],flow:[['nacc','ins'],['hyp','body','#f4a6c1']],chem:{endo:.8,ser:.7,da:.8},rhythm:'alpha'},
   {t:'4. Learning what worked',d:'Dopamine strengthens the synapses in the basal ganglia and prefrontal cortex that led to this outcome. You will study the same way again: reward is how the brain chooses future behaviour.',micro:'tag',act:['bg','pfc','hip'],flow:[['vta','bg','#ffd166'],['pfc','hip']],chem:{da:.8},rhythm:'beta',syn:'tag'},
-  {t:'5. Expressing it',d:'Motor cortex and brainstem drive a smile and a laugh; oxytocin rises when you share the news. Joy is contagious because mirror systems in the observer’s brain echo the expression.',micro:'idle',act:['m1','stem','body'],flow:[['m1','stem'],['stem','body']],chem:{da:.6,endo:.6,oxy:.6},rhythm:'alpha'}]},
+  {t:'5. Expressing it',d:'Motor cortex and brainstem drive a smile and a laugh; oxytocin rises when you share the news. Joy is contagious partly because the observer’s brain echoes the expression it sees.',micro:'idle',act:['m1','stem','body'],flow:[['m1','stem'],['stem','body']],chem:{da:.6,endo:.6,oxy:.6},rhythm:'alpha'}]},
  {id:'stress',name:'Chronic stress (weeks of deadlines)',take:'Short stress sharpens you; weeks of it rewire you. Cortisol makes the amygdala louder, the prefrontal cortex weaker and the hippocampus smaller, so learning gets harder exactly when you need it. Sleep, exercise, people and finishing things reverse it.',steps:[
   {t:'1. The HPA axis',d:'The hypothalamus releases CRH, the pituitary releases ACTH, and the adrenal glands release cortisol into the blood. In the short term cortisol mobilises energy and sharpens memory for the threat.',micro:'idle',act:['hyp','stem','body'],flow:[['amy','hyp','#ff6b81'],['hyp','body','#ff6b81'],['body','hip','#ff6b81']],chem:{cort:.8,na:.7},rhythm:'beta'},
   {t:'2. Amygdala up, prefrontal down',d:'Weeks of cortisol make amygdala neurons grow more branches and fire more easily, while prefrontal dendrites retract. Result: irritability, worry, poor focus and weaker control over the alarm.',micro:'stress',act:['amy'],dim:['pfc'],flow:[['amy','hyp','#ff6b81']],chem:{cort:.8,na:.8,ser:.4,da:.3},rhythm:'beta',syn:'stress'},
-  {t:'3. The hippocampus suffers',d:'Cortisol blocks LTP, shrinks hippocampal dendrites and stops neurogenesis. Learning is harder and memory gets patchy, which adds to the stress: a vicious circle.',micro:'stress',act:['hip'],flow:[['body','hip','#ff6b81']],chem:{cort:.9,ser:.3,ach:.4},rhythm:'beta',syn:'stress'},
-  {t:'4. Recovery',d:'Sleep, exercise, time with people, and finishing or dropping tasks lower cortisol. Within weeks dendrites regrow, neurogenesis restarts and prefrontal control returns. The changes are reversible.',micro:'ltp',act:['pfc','hip','hyp'],dim:['amy'],flow:[['pfc','amy','#9b8fd9'],['body','hip','#66d9a8']],chem:{cort:.3,ser:.7,oxy:.6,gaba:.6,da:.5},rhythm:'alpha',syn:'ltp'}]},
+  {t:'3. The hippocampus suffers',d:'In animal studies, long exposure to cortisol weakens LTP, shrinks hippocampal dendrites and slows the birth of new neurons; in people, long stress is linked to a smaller hippocampus. Learning is harder and memory gets patchy, which adds to the stress: a vicious circle.',micro:'stress',act:['hip'],flow:[['body','hip','#ff6b81']],chem:{cort:.9,ser:.3,ach:.4},rhythm:'beta',syn:'stress'},
+  {t:'4. Recovery',d:'Sleep, exercise, time with people, and finishing or dropping tasks lower cortisol. In animals the dendrites regrow within weeks, and in people prefrontal control returns too. The changes are largely reversible.',micro:'ltp',act:['pfc','hip','hyp'],dim:['amy'],flow:[['pfc','amy','#9b8fd9'],['body','hip','#66d9a8']],chem:{cort:.3,ser:.7,oxy:.6,gaba:.6,da:.5},rhythm:'alpha',syn:'ltp'}]},
  {id:'love',name:'Love and bonding (a hug from someone you trust)',take:'Bonding runs on oxytocin plus dopamine: the person becomes rewarding and the alarm system quietens. Safe relationships are a biological stress regulator, which is why social support protects memory and health.',steps:[
   {t:'1. Gentle touch',d:'Slow, warm touch activates special C-tactile fibres in the skin. The signal reaches the somatosensory cortex and especially the insula, which registers it as pleasant.',micro:'idle',act:['body','thal','s1','ins'],flow:[['body','thal'],['thal','s1'],['s1','ins']],chem:{na:.4},rhythm:'alpha'},
-  {t:'2. Oxytocin release',d:'The hypothalamus releases oxytocin into the brain and the bloodstream. Oxytocin increases trust and the sense of safety.',micro:'idle',act:['hyp'],flow:[['ins','hyp','#f4a6c1'],['hyp','body','#f4a6c1']],chem:{oxy:1},rhythm:'alpha'},
+  {t:'2. Oxytocin release',d:'The hypothalamus releases oxytocin into the brain and the bloodstream. Oxytocin supports bonding and the sense of safety.',micro:'idle',act:['hyp'],flow:[['ins','hyp','#f4a6c1'],['hyp','body','#f4a6c1']],chem:{oxy:1},rhythm:'alpha'},
   {t:'3. The person becomes rewarding',d:'Oxytocin and dopamine meet in the nucleus accumbens. Being with this person now feels rewarding; this is how attachments form, in adults as in infants.',micro:'tag',act:['vta','nacc','hyp'],flow:[['vta','nacc','#ffd166'],['hyp','nacc','#f4a6c1']],chem:{oxy:1,da:.7},rhythm:'alpha',syn:'tag'},
   {t:'4. The alarm goes quiet',d:'Oxytocin dampens the amygdala, cortisol drops and the vagus nerve slows the heart. Stress is literally regulated by safe relationships.',micro:'inhibit',act:['stem'],dim:['amy'],flow:[['hyp','amy','#f4a6c1'],['stem','body','#4fc3f7']],chem:{oxy:.9,cort:.2,na:.3,gaba:.6,ser:.7},rhythm:'alpha',syn:'inhibit'},
   {t:'5. Stored as "safe"',d:'The hippocampus and amygdala store this person and place as safe. Next time, a glance or a voice is enough to release the same calm.',micro:'tag',act:['hip','amy','nacc'],flow:[['nacc','hip','#ffd166'],['ins','amy']],chem:{oxy:.7,da:.5,ser:.7},rhythm:'theta',syn:'tag'}]},
@@ -1304,11 +1305,11 @@ const SCENARIOS=tr('SCENARIOS',[
   {t:'3. Anticipation',d:'Seconds before the favourite moment, dopamine rises in the caudate (basal ganglia): the brain is "wanting" the climax it predicts.',micro:'tag',act:['vta','bg','pfc'],flow:[['vta','bg','#ffd166'],['pfc','bg']],chem:{da:.7},rhythm:'beta',syn:'tag'},
   {t:'4. Chills',d:'At the peak, dopamine surges in the nucleus accumbens and the sympathetic system fires: goosebumps, a shiver down the spine, a faster heart. Endorphins add the warmth.',micro:'tag',act:['nacc','stem','body'],flow:[['vta','nacc','#ffd166'],['stem','body','#ff8a65']],chem:{da:1,endo:.7,na:.6},rhythm:'gamma',syn:'tag'},
   {t:'5. Moving to the beat',d:'Even sitting still, motor cortex, basal ganglia and cerebellum lock onto the beat (entrainment). This link between hearing and movement is why music helps walking in Parkinson’s disease.',micro:'idle',act:['a1','m1','bg','cb'],flow:[['a1','m1'],['m1','cb'],['cb','m1'],['bg','m1']],chem:{da:.7,na:.5},rhythm:'beta'}]},
- {id:'exercise',name:'A 30-minute run',take:'Exercise is the most reliable brain booster known: it raises BDNF, grows new hippocampal neurons, improves mood through endorphins and serotonin, and sharpens prefrontal cortex for hours. A run before studying is not wasted time.',steps:[
+ {id:'exercise',name:'A 30-minute run',take:'Exercise is one of the best-supported brain boosters: it raises BDNF, supports the hippocampus, improves mood through endorphins and serotonin, and sharpens prefrontal cortex for hours. A run before studying is not wasted time.',steps:[
   {t:'1. Moving',d:'Motor cortex drives the legs through the brainstem and spinal cord; the cerebellum and basal ganglia keep the rhythm smooth and automatic.',micro:'idle',act:['m1','cb','bg','stem','body'],flow:[['m1','stem'],['stem','body'],['body','cb'],['cb','m1']],chem:{na:.7,da:.5},rhythm:'beta'},
   {t:'2. Body signals',d:'Heart rate, breathing and temperature are monitored by the brainstem and hypothalamus; the insula builds the feeling of effort and warmth.',micro:'idle',act:['body','stem','hyp','ins'],flow:[['body','stem'],['stem','hyp'],['stem','ins']],chem:{na:.8,cort:.4},rhythm:'beta'},
   {t:'3. Runner’s high',d:'Endorphins and endocannabinoids rise, together with serotonin, dopamine and noradrenaline. Pain fades, mood lifts, worry quietens.',micro:'idle',act:['vta','lc','nacc','pfc'],flow:[['vta','nacc','#ffd166'],['lc','pfc','#ff8a65'],['stem','pfc','#4fc3f7']],chem:{endo:.9,ser:.8,da:.7,na:.7},rhythm:'alpha'},
-  {t:'4. BDNF: fertiliser for neurons',d:'Muscles and brain release BDNF (brain-derived neurotrophic factor). In the hippocampus it drives the birth of new neurons and strengthens synapses: regular exercise measurably increases hippocampal volume and memory.',micro:'ltp',act:['hip'],flow:[['body','hip','#66d9a8']],chem:{endo:.7,ser:.8,da:.6},rhythm:'alpha',syn:'ltp'},
+  {t:'4. BDNF: fertiliser for neurons',d:'Muscles and brain release BDNF (brain-derived neurotrophic factor). In the hippocampus it strengthens synapses and, in animals, drives the birth of new neurons. In one well-known trial, a year of regular walking increased hippocampal volume and memory in older adults.',micro:'ltp',act:['hip'],flow:[['body','hip','#66d9a8']],chem:{endo:.7,ser:.8,da:.6},rhythm:'alpha',syn:'ltp'},
   {t:'5. The afterglow',d:'For the next hours prefrontal cortex works better: attention, planning and impulse control all improve, and cortisol resets lower. Good time to learn something.',micro:'idle',act:['pfc','ppc'],flow:[['hip','pfc']],chem:{cort:.25,ser:.7,da:.6,na:.5},rhythm:'beta'}]},
  {id:'sad',name:'Sadness and grief',take:'Sadness is a normal, adaptive state that lowers energy, pulls attention inward and signals others that you need support. It passes with time, sleep, talking and reappraisal. When the same circuit stays stuck for months it becomes depression, which is treatable.',steps:[
   {t:'1. Registering the loss',d:'Prefrontal cortex and the anterior cingulate process the meaning of what was lost; the insula registers the heaviness in the chest and the lump in the throat.',micro:'idle',act:['pfc','acc','ins'],flow:[['v1','pfc'],['pfc','acc'],['acc','ins']],chem:{na:.5,ser:.4},rhythm:'alpha'},
@@ -1321,12 +1322,12 @@ const SCENARIOS=tr('SCENARIOS',[
   {t:'2. Holding it in mind',d:'The prefrontal cortex works at full power to hold the sounds in working memory while Broca’s area tries to assemble a motor plan for them. This is where it feels hard.',micro:'idle',act:['pfc','broca','a1'],flow:[['a1','pfc'],['pfc','broca'],['broca','pfc']],chem:{na:.8,ach:.85},rhythm:'gamma'},
   {t:'3. Saying it, badly',d:'Motor cortex drives the tongue and lips with a clumsy first attempt. The ears and the somatosensory cortex report back, and the cerebellum computes the difference between what you meant and what came out.',micro:'prune',act:['broca','m1','body','s1','cb'],flow:[['broca','m1'],['m1','body'],['body','s1'],['ear','a1'],['s1','cb'],['cb','m1']],chem:{na:.8},rhythm:'beta',syn:'prune'},
   {t:'4. Meaning and binding',d:'The picture of a book reaches the visual cortex; Wernicke’s area links sound and meaning; the hippocampus binds sound, picture, classroom and teacher into one episode and starts strengthening synapses (LTP).',micro:'ltp',act:['v1','wern','hip','a1'],flow:[['eye','v1'],['v1','wern'],['a1','wern'],['wern','hip'],['v1','hip']],chem:{da:.5,ach:.85},rhythm:'theta',syn:'ltp'},
-  {t:'5. Tonight',d:'In deep sleep the hippocampus replays "kirja" to the auditory and language cortex. Without sleep, most of today’s words are lost. With sleep and one recall tomorrow, the word starts its journey into the cortex.',micro:'replay',act:['hip','a1','wern'],dim:['pfc'],flow:[['hip','a1'],['hip','wern']],chem:{ach:.1,na:.1,ser:.1},rhythm:'delta',syn:'replay'}]},
+  {t:'5. Tonight',d:'In deep sleep the hippocampus replays "kirja" to the auditory and language cortex. Without sleep, far fewer of today’s words survive. With sleep and one recall tomorrow, the word starts its journey into the cortex.',micro:'replay',act:['hip','a1','wern'],dim:['pfc'],flow:[['hip','a1'],['hip','wern']],chem:{ach:.1,na:.1,ser:.1},rhythm:'delta',syn:'replay'}]},
  {id:'lang2',name:'Learning a language, one year later: speaking fluently',take:'After a year of frequent practice the same network runs fast and automatic: the basal ganglia and cerebellum carry the speech, the prefrontal cortex is free to think, and the cortex itself is thicker and better insulated. Every one of those changes came from a short session repeated.',steps:[
   {t:'1. Instant recognition',d:'The auditory cortex has retuned to the new sounds; the word is recognised in a fraction of a second and Wernicke’s area delivers the meaning before you notice.',micro:'idle',act:['ear','thal','a1','wern'],flow:[['ear','thal'],['thal','a1'],['a1','wern']],chem:{na:.4,ach:.5},rhythm:'beta'},
   {t:'2. The fast cable',d:'Wernicke’s and Broca’s areas talk directly through the arcuate fasciculus, a thick myelinated bundle. The prefrontal cortex is only lightly involved: it plans what to say, not how.',micro:'myelin',act:['wern','broca'],dim:['pfc'],flow:[['wern','broca'],['broca','wern']],chem:{na:.4},rhythm:'beta',syn:'myelin'},
   {t:'3. Automatic speech',d:'The basal ganglia and cerebellum run the practised motor programmes. Grammar patterns and pronunciation come out by themselves, as a habit, while you think about the next idea.',micro:'myelin',act:['bg','broca','m1','cb','body'],flow:[['bg','broca'],['broca','m1'],['cb','m1'],['m1','body']],chem:{da:.5,na:.4},rhythm:'alpha',syn:'myelin'},
-  {t:'4. The executive bonus',d:'Choosing one language and suppressing the other is practised hundreds of times a day. The anterior cingulate and prefrontal cortex that do this become stronger: a benefit that shows up in attention and control outside language too.',micro:'ltp',act:['acc','pfc','bg'],flow:[['acc','pfc'],['pfc','bg']],chem:{da:.5,na:.5},rhythm:'beta',syn:'ltp'},
+  {t:'4. The executive bonus',d:'Choosing one language and suppressing the other is practised hundreds of times a day. The anterior cingulate and prefrontal cortex that do this become stronger: a benefit that may carry over to attention and control outside language (how large it is in everyday life is still debated).',micro:'ltp',act:['acc','pfc','bg'],flow:[['acc','pfc'],['pfc','bg']],chem:{da:.5,na:.5},rhythm:'beta',syn:'ltp'},
   {t:'5. What the year built',d:'Language cortex and hippocampus are measurably thicker, the cables carry more myelin, and the hippocampus is now needed only for new, rare words. The network looks almost like a native speaker’s, built from short sessions, sleep and thousands of recalls.',micro:'tag',act:['wern','broca','hip','a1'],flow:[['hip','wern','#ffd166'],['hip','a1','#ffd166']],chem:{da:.6,ser:.6},rhythm:'alpha',syn:'tag'}]},
  {id:'code_read',name:'Programming: reading code to understand it (novice)',take:'Novices read code with the brain’s general-purpose executive network and its language regions running at full load; there is no special "code area". Each example that is genuinely understood leaves a chunk. Teaching that lowers extraneous load (clean examples, subgoal labels) and makes students trace, predict and explain builds those chunks fastest.',steps:[
   {t:'1. Eyes on the code',d:'The eyes scan the screen; the visual cortex and the word-form area read identifiers and symbols. Eye-tracking shows novices reading almost line by line, while experts jump between beacons such as function names and loop headers.',micro:'idle',act:['eye','v1','ppc'],flow:[['eye','v1'],['v1','ppc']],chem:{na:.6,ach:.7},rhythm:'beta'},
@@ -1367,17 +1368,17 @@ const SCENARIOS=tr('SCENARIOS',[
   {t:'1. The threat',d:'The exam hall reads as a social threat. The amygdala alerts the hypothalamus; within seconds adrenaline raises the heart rate, and within minutes cortisol follows via the pituitary and adrenal glands.',micro:'idle',act:['amy','hyp','stem','body'],flow:[['amy','hyp','#ff6b81'],['hyp','stem','#ff6b81'],['stem','body','#ff6b81']],chem:{na:.9,cort:.7},rhythm:'beta'},
   {t:'2. Working memory shrinks',d:'High noradrenaline and cortisol impair the dorsolateral prefrontal cortex: it works best at moderate arousal (an inverted U). Working memory narrows, and cortisol interferes with hippocampal retrieval, so the formula you knew last night will not come.',micro:'idle',act:['lc','amy'],dim:['pfc','hip'],flow:[['lc','pfc','#ff8a65'],['amy','pfc','#ff6b81']],chem:{na:.95,cort:.75,ach:.4},rhythm:'gamma'},
   {t:'3. The spiral',d:'The anterior cingulate registers "I am failing", which the amygdala treats as more threat; the default mode network starts rehearsing the consequences. Attention is now on the fear, not the question.',micro:'idle',act:['acc','amy','dmn'],dim:['pfc'],flow:[['acc','amy','#ff6b81'],['amy','dmn','#ff6b81']],chem:{cort:.8,na:.95,ser:.35},rhythm:'beta'},
-  {t:'4. Resetting the system',d:'A long slow exhale drives the vagus nerve and the parasympathetic brake; relabelling the feeling as excitement, and looking away from the page for twenty seconds, lets prefrontal blood flow recover. Retrieval from the hippocampus reopens and the answer surfaces.',micro:'inhibit',act:['stem','pfc','hip'],dim:['amy'],flow:[['stem','body','#4fc3f7'],['pfc','amy','#9b8fd9'],['pfc','hip']],chem:{gaba:.7,na:.6,cort:.55},rhythm:'alpha',syn:'inhibit'},
+  {t:'4. Resetting the system',d:'A long slow exhale drives the vagus nerve and the parasympathetic brake; relabelling the feeling as excitement, and looking away from the page for twenty seconds, gives the prefrontal cortex a moment to come back online. Retrieval from the hippocampus reopens and the answer surfaces.',micro:'inhibit',act:['stem','pfc','hip'],dim:['amy'],flow:[['stem','body','#4fc3f7'],['pfc','amy','#9b8fd9'],['pfc','hip']],chem:{gaba:.7,na:.6,cort:.55},rhythm:'alpha',syn:'inhibit'},
   {t:'5. Afterwards',d:'The amygdala stores the exam as a vivid, emotional memory. Practising under mild pressure, with timed mock tests, habituates the alarm so that next time the arousal stays in the useful middle of the curve.',micro:'tag',act:['amy','hip','pfc'],flow:[['amy','hip'],['pfc','amy','#9b8fd9']],chem:{cort:.4,na:.5},rhythm:'beta',syn:'tag'}]},
  {id:'multitask',name:'Studying with your phone next to you',take:'The brain does not multitask; it switches, and every switch costs time, accuracy and encoding depth. Notifications exploit the dopamine system\u2019s love of unpredictable rewards. Put the phone in another room and the executive network keeps its full capacity.',steps:[
   {t:'1. The buzz',d:'A notification reaches the auditory and visual cortex. The salience network (insula and anterior cingulate) flags it, and because messages are unpredictable rewards, the dopamine system makes them hard to ignore.',micro:'idle',act:['ear','eye','a1','v1','ins','acc','vta'],flow:[['ear','a1'],['a1','ins'],['ins','acc'],['vta','nacc','#ffd166']],chem:{da:.6,na:.6},rhythm:'beta'},
   {t:'2. The switch',d:'Prefrontal cortex unloads the study material from working memory and loads the conversation. Each switch costs a few hundred milliseconds, and "attention residue" from the message lingers for minutes.',micro:'idle',act:['pfc','bg','dmn'],flow:[['acc','pfc'],['pfc','bg'],['dmn','pfc']],chem:{na:.6,ach:.5},rhythm:'beta'},
   {t:'3. Back to the book',d:'Working memory has to be refilled from scratch. Encoding in the hippocampus is shallower after interruptions: interrupted study takes longer and is remembered worse.',micro:'idle',act:['pfc','v1','wern'],dim:['hip'],flow:[['v1','wern'],['wern','pfc']],chem:{ach:.5,da:.4},rhythm:'beta'},
-  {t:'4. The quiet fix',d:'Even a silent phone on the desk draws capacity: people with their phone in another room did better on working-memory tests (Ward et al. 2017). Out of sight is the cheapest focus tool there is.',micro:'ltp',act:['pfc','ppc','hip'],flow:[['pfc','ppc'],['pfc','hip']],chem:{ach:.8,na:.65,da:.5},rhythm:'gamma',syn:'ltp'}]},
+  {t:'4. The quiet fix',d:'Even a silent phone on the desk draws capacity: people with their phone in another room did better on working-memory tests (Ward et al. 2017; later studies find a smaller effect). Out of sight is the cheapest focus tool there is.',micro:'ltp',act:['pfc','ppc','hip'],flow:[['pfc','ppc'],['pfc','hip']],chem:{ach:.8,na:.65,da:.5},rhythm:'gamma',syn:'ltp'}]},
  {id:'scroll',name:'Scrolling social media',take:'Feeds are built on the reward schedule the dopamine system responds to most, and the striatum turns the behaviour into a habit that runs without a decision. The same habit machinery can be retrained: change the cues, add friction, give the thumb something else to do.',steps:[
   {t:'1. The slot machine',d:'Every swipe might deliver something good. Dopamine neurons fire most for unpredictable rewards, exactly the schedule a feed provides, so the urge to keep scrolling is strongest when the content is mixed.',micro:'idle',act:['eye','v1','vta','nacc'],flow:[['eye','v1'],['v1','nacc'],['vta','nacc','#ffd166']],chem:{da:.75,na:.5},rhythm:'beta'},
   {t:'2. A habit forms',d:'Cue (boredom, a free moment), routine (open the app), reward: the striatum stores the loop. With repetition the dorsolateral striatum takes over and the thumb opens the app before you decide to.',micro:'myelin',act:['bg','hand','nacc'],flow:[['nacc','bg'],['bg','m1'],['m1','hand']],chem:{da:.6},rhythm:'alpha',syn:'myelin'},
-  {t:'3. Comparing yourself',d:'Medial prefrontal and anterior cingulate cortex process social standing; likes act as social reward, while upward comparison lowers mood and serotonin tone. The insula registers the unease.',micro:'idle',act:['pfc','acc','ins'],flow:[['v1','pfc'],['pfc','acc'],['acc','ins']],chem:{ser:.4,da:.5,cort:.45},rhythm:'beta'},
+  {t:'3. Comparing yourself',d:'Medial prefrontal and anterior cingulate cortex process social standing; likes act as social reward, while upward comparison lowers mood. The insula registers the unease.',micro:'idle',act:['pfc','acc','ins'],flow:[['v1','pfc'],['pfc','acc'],['acc','ins']],chem:{ser:.4,da:.5,cort:.45},rhythm:'beta'},
   {t:'4. The bill at night',d:'Bright screen light and arousal delay melatonin in the hypothalamus; fragmented attention carries into the next day, with lower working-memory capacity and mood.',micro:'idle',act:['hyp','lc'],dim:['pfc'],flow:[['eye','hyp'],['lc','pfc','#ff8a65']],chem:{ach:.4,na:.55,ser:.4},rhythm:'beta'},
   {t:'5. Rewiring the loop',d:'Habits are broken by changing cues and adding friction: no phone in the bedroom, apps off the home screen, a replacement routine. The prefrontal cortex can override the striatum, and after weeks the cue loses its pull.',micro:'inhibit',act:['pfc','bg'],flow:[['pfc','bg','#9b8fd9']],chem:{gaba:.6,da:.5},rhythm:'alpha',syn:'inhibit'}]},
  {id:'pain',name:'Stubbing your toe',take:'Pain is two things: a sensory signal through the thalamus to somatosensory cortex, and an emotional alarm in the cingulate and insula. The second is adjustable by expectation, attention and the brain\u2019s own opioids, which is why placebo, distraction and rubbing work.',steps:[
@@ -1405,7 +1406,7 @@ const SCENARIOS=tr('SCENARIOS',[
  {id:'hunger',name:'Getting hungry, then eating',take:'Hunger is a hypothalamic computation fed by gut hormones and glucose, then amplified by the dopamine system when food cues appear. Eating slowly lets the satiety signal catch up; sleeping enough keeps the hormones honest.',steps:[
   {t:'1. The body speaks',d:'An empty stomach releases ghrelin; blood glucose dips. The hypothalamus reads both and generates hunger; the insula registers the feeling in the gut.',micro:'idle',act:['body','hyp','ins'],flow:[['body','hyp'],['hyp','ins']],chem:{na:.5},rhythm:'beta'},
   {t:'2. Food on the mind',d:'Seeing or smelling food sends dopamine into the nucleus accumbens: wanting. Attention narrows to food cues, and hunger makes prefrontal self-control harder, which is what "hangry" means (how much blood glucose itself contributes is debated).',micro:'idle',act:['eye','olf','nacc','vta'],dim:['pfc'],flow:[['eye','v1'],['olf','nacc'],['vta','nacc','#ffd166']],chem:{da:.75,na:.6,cort:.45},rhythm:'beta'},
-  {t:'3. Eating',d:'Taste and texture are processed in the insula; opioid hotspots in the accumbens produce liking. Stomach stretch and gut hormones (CCK, then leptin) tell the hypothalamus to stop, but the message takes about twenty minutes to arrive.',micro:'idle',act:['ins','nacc','hyp','body'],flow:[['body','hyp'],['ins','nacc']],chem:{endo:.6,da:.6},rhythm:'alpha'},
+  {t:'3. Eating',d:'Taste and texture are processed in the insula; opioid hotspots in the accumbens produce liking. Stomach stretch and gut hormones (CCK, GLP-1 and PYY) tell the hypothalamus to stop, but the message takes about twenty minutes to arrive.',micro:'idle',act:['ins','nacc','hyp','body'],flow:[['body','hyp'],['ins','nacc']],chem:{endo:.6,da:.6},rhythm:'alpha'},
   {t:'4. Satisfied, and sleepy',d:'Insulin and serotonin rise, arousal falls, and the hypothalamus switches hunger off. Sleep loss raises ghrelin and lowers leptin, which is why tired brains eat more; emotional eating uses the reward circuit to soothe the amygdala.',micro:'idle',act:['hyp','stem'],dim:['amy'],flow:[['hyp','stem']],chem:{ser:.7,na:.35,endo:.5},rhythm:'alpha'}]},
  {id:'empathy',name:'Seeing a friend get hurt',take:'Empathy runs on shared emotional circuits (cingulate and insula) plus a mentalising network (temporoparietal junction and medial prefrontal cortex). Oxytocin and reward push toward helping; prefrontal regulation keeps the feeling from tipping into distress.',steps:[
   {t:'1. Feeling it with them',d:'Watching someone in pain activates the observer\u2019s anterior cingulate and insula, the emotional part of the pain system, and much less the somatosensory cortex: you share mostly the feeling, not the sensation.',micro:'idle',act:['eye','v1','acc','ins'],flow:[['eye','v1'],['v1','acc'],['acc','ins']],chem:{na:.6},rhythm:'beta'},
@@ -1422,11 +1423,11 @@ const SCENARIOS=tr('SCENARIOS',[
   {t:'2. One synapse from emotion',d:'The olfactory cortex connects almost directly to the amygdala and the hippocampus, so a smell reaches the emotion and memory systems before it is consciously named.',micro:'idle',act:['olf','amy','hip'],flow:[['olf','amy'],['olf','hip']],chem:{na:.55,da:.45},rhythm:'theta'},
   {t:'3. The kitchen returns',d:'The hippocampus pattern-completes the whole scene: the kitchen, the voice, the feeling of being eight. Smell-cued memories are more emotional and older than word-cued ones, peaking in the first decade of life.',micro:'replay',act:['hip','v1','ins','amy'],flow:[['hip','v1'],['hip','ins'],['amy','ins']],chem:{oxy:.4,ser:.6,da:.5},rhythm:'theta',syn:'replay'},
   {t:'4. Why it matters',d:'This ancient direct wiring is why smell is used in reminiscence therapy for dementia, and why losing the sense of smell is an early warning sign in Parkinson\u2019s and Alzheimer\u2019s disease.',micro:'idle',act:['olf','hip','pfc'],flow:[['olf','pfc']],chem:{na:.4},rhythm:'alpha'}]},
- {id:'meditate',name:'Meditation (10 minutes of breath focus)',take:'Meditation is attention training: notice the wandering, return to the breath, repeat. Over weeks it strengthens prefrontal control over the amygdala, lowers cortisol and quietens the default mode network, measurably.',steps:[
+ {id:'meditate',name:'Meditation (10 minutes of breath focus)',take:'Meditation is attention training: notice the wandering, return to the breath, repeat. Over weeks, studies find better control of attention, a calmer amygdala response and a quieter default mode network; the effects are real but modest.',steps:[
   {t:'1. Attention on the breath',d:'Prefrontal cortex and the anterior cingulate hold attention on the breath; the insula tracks the body signal. Alpha rhythm spreads over the cortex.',micro:'idle',act:['pfc','acc','ins','body'],flow:[['body','ins'],['ins','acc'],['acc','pfc']],chem:{na:.4,ach:.6,gaba:.6},rhythm:'alpha'},
   {t:'2. The mind wanders',d:'Within seconds the default mode network takes over: plans, memories, self-talk. This is normal; it happens roughly half of waking life.',micro:'idle',act:['dmn','hip'],dim:['pfc'],flow:[['hip','dmn'],['dmn','dmn']],chem:{na:.3,ach:.5},rhythm:'alpha'},
   {t:'3. Noticing and returning',d:'The salience network (anterior cingulate + insula) detects the wandering; prefrontal cortex re-engages and quietens the default mode network. Each return is one "repetition" of the attention muscle.',micro:'inhibit',act:['acc','ins','pfc'],dim:['dmn'],flow:[['acc','pfc'],['pfc','dmn','#9b8fd9']],chem:{na:.4,ach:.6,gaba:.7},rhythm:'theta',syn:'inhibit'},
-  {t:'4. Weeks later',d:'Regular practice thickens prefrontal and insular cortex, strengthens prefrontal–amygdala connections, shrinks amygdala reactivity and lowers resting cortisol. GABA and serotonin tone rise: calmer baseline, faster recovery from stress.',micro:'ltp',act:['pfc','ins'],dim:['amy'],flow:[['pfc','amy','#9b8fd9']],chem:{gaba:.8,cort:.25,ser:.7,na:.35},rhythm:'alpha',syn:'ltp'}]}
+  {t:'4. Weeks later',d:'After some weeks of regular practice, studies report a smaller amygdala reaction to stress and stronger prefrontal–amygdala connections: a calmer baseline and faster recovery. Early reports that the cortex itself gets thicker have not held up in larger trials.',micro:'ltp',act:['pfc','ins'],dim:['amy'],flow:[['pfc','amy','#9b8fd9']],chem:{gaba:.8,cort:.25,ser:.7,na:.35},rhythm:'alpha',syn:'ltp'}]}
 ]);
 
 function buildLive(){

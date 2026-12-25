@@ -1,4 +1,11 @@
 # Changelog
+## 1.9.0 — 2026-12-25
+
+- Content review of all 15 lessons, the quiz, the glossary, the "Did you know" facts, the brain map and the 32 live-brain scenarios, in English and Vietnamese: about 60 statements tightened where the text said more than the evidence does (see docs/REVIEW.md). Examples: adult neurogenesis in humans is described as debated; the "sleep washes the brain" and "synapses shrink at night" findings are marked as mouse studies; the weeks-long delay of antidepressants is given as the leading explanation, not a fact; meditation no longer claims a thicker cortex; the caffeine example now matches its half-life (noon coffee, a quarter left at 23:00); meal satiety hormones are CCK, GLP-1 and PYY, not leptin.
+- Icons: the emoji in buttons, headings, badges and the research-bench menu are replaced by line icons in the text colour (js/icons.js, shapes from Lucide), so the interface looks the same on every device. The three-colour gradient on the headline and wordmark is now the plain accent colour.
+- Vietnamese: figure titles, legends and axis labels drawn on canvases now follow the page language (a `chart` dictionary applied to canvas text), and the remaining English read-outs are translated: neuron, synapse and network read-outs, the STDP note, the brain-map legend, sulcus labels and scale note, the find-the-region game and the practice-simulator results. The Programming brain tab stays in English.
+- Footer: the version line no longer replaces the links to HaiEduTech, the coding lab and the source code; both are shown, in both languages.
+- Phones: the Network, Brain map, Live brain and Programming brain tabs no longer run wider than the screen. Long figure titles shrink to fit, and on short charts the legend is left out when it would sit on top of the title.
 ## 1.8.0 — 2026-12-16
 
 - New home: brain.haiedutech.com, part of HaiEduTech (CNAME, canonical address, sitemap, robots, 404 page).

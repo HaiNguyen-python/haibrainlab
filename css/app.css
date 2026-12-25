@@ -10,7 +10,7 @@ header{display:flex;align-items:center;gap:18px;padding:12px 20px;border-bottom:
 .logo{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:6px}
 .logomark{width:42px;height:42px;filter:drop-shadow(0 2px 8px rgba(79,195,247,.25))}
 .wordmark{font-family:Outfit,var(--font);font-weight:700;font-size:22px;letter-spacing:.2px;color:#fff;line-height:1}
-.wordmark em{font-style:normal;background:linear-gradient(90deg,#4fc3f7,#c792ea);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wordmark em{font-style:normal;color:var(--accent)}
 .wordmark small{display:block;font-family:var(--font);font-size:10px;letter-spacing:1.9px;text-transform:uppercase;color:var(--muted);font-weight:600;margin-top:4px}
 .card h2,#liveOverlay b{font-family:Outfit,var(--font);font-weight:700;letter-spacing:.1px}
 nav{display:flex;gap:4px;flex-wrap:wrap}
@@ -22,7 +22,7 @@ nav button.active{color:var(--text);background:var(--panel2);border-color:var(--
 main{max-width:1400px;margin:0 auto;padding:16px}
 .tab{display:none}
 .tab.active{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:16px}
-@media (max-width:1000px){.tab.active{grid-template-columns:1fr}}
+@media (max-width:1000px){.tab.active{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:14px}
 .card h2{margin:0 0 8px;font-size:16px}
 .card h3{margin:14px 0 6px;font-size:14px;color:var(--accent)}
@@ -36,8 +36,8 @@ button.btn:hover{border-color:var(--accent)}
 button.btn.primary{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:600}
 button.btn.small{padding:4px 9px;font-size:13px}
 canvas{width:100%;display:block;border-radius:8px;background:#0a0e16}
-.readout{display:flex;gap:16px;flex-wrap:wrap;font-family:var(--mono);font-size:13px;color:var(--muted);margin-top:8px}
-.readout b{color:var(--text)}
+.readout{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
+.readout b{color:var(--text);font-family:var(--mono)}
 aside .card{position:sticky;top:70px}
 .lesson p{margin:6px 0;color:#c9d2e3}
 .lesson ul{padding-left:18px;margin:6px 0;color:#c9d2e3}
@@ -233,7 +233,7 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
   background:radial-gradient(120% 140% at 100% 0%,rgba(199,146,234,.16),transparent 55%),radial-gradient(90% 120% at 0% 100%,rgba(79,195,247,.14),transparent 60%),linear-gradient(180deg,#131b2d,#0e1422)}
 .hero-eyebrow{margin:0 0 10px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--accent);font-weight:600}
 .hero h1{font-family:Outfit,var(--font);font-weight:700;font-size:clamp(28px,4.1vw,50px);line-height:1.06;margin:0 0 14px;letter-spacing:-.5px}
-.hero h1 span{display:block;background:linear-gradient(90deg,#4fc3f7,#c792ea 55%,#ff8a65);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{display:block;color:var(--accent)}
 .hero-lead{font-size:16.5px;line-height:1.55;color:#c3cde0;max-width:620px;margin:0 0 20px}
 .hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .btn.hero-btn{font-size:15px;padding:11px 18px;border-radius:11px;font-weight:600}
@@ -267,3 +267,13 @@ footer a{color:var(--muted)} footer a:hover{color:var(--text)}
 .hero-path{display:flex;flex-direction:column;justify-content:flex-start}
 .hero-paths .hero-path{align-self:stretch}
 @media (max-width:700px){header{position:static}header .btn.small{padding:4px 8px;font-size:12px}}
+
+/* Line icons (js/icons.js puts them in place of emoji) */
+.ico{width:1.06em;height:1.06em;display:inline-block;vertical-align:-.17em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hero-paths h3 .ico,.fact b .ico,.try b .ico{color:var(--accent)}
+.bchips button .ico{width:1.15em;height:1.15em;color:var(--accent)}
+
+/* Narrow screens: nothing may push the page wider than the screen */
+.tab>div,.tab>aside{min-width:0}
+select{max-width:100%}
+@media (max-width:1000px){.card{overflow-wrap:anywhere}.card>.tbl,.card>table{display:block;overflow-x:auto;max-width:100%}}

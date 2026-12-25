@@ -79,3 +79,30 @@ Every tool was run in the browser and compared with theory or with the source pa
 - **Spike-train analyser.** Poisson demo: CV 0.99, CV2 0.99, Fano 0.98. Gamma order 8: CV 0.35 (theory 0.354). The shared 10 Hz rhythm leaves CV at 1.00 and the Fano factor at 1.12 but gives a pairwise correlation of 0.118 with a 50 ms window and about zero with a 100 ms window; the lesson was rewritten around this.
 - **Study planner.** 64, 26 and 394 per group for d = 0.5, 0.8 and 0.2 (Cohen's table: 64, 26, 393).
 - **Python export.** Exported scripts for the three neuron models reproduce the browser's spike times to two decimals.
+
+## Content and accuracy review, v1.9.0 (2026-12-25)
+
+All learner-facing text was re-read against the literature: the 15 lessons, quiz pool and quick checks, glossary, facts, brain-map notes and the 32 scenarios. The simulations and the research bench were not changed (their checks are above). The same corrections were made in the Vietnamese text.
+
+Corrected because the statement was wrong:
+- **Caffeine.** "A coffee at 16:00 is still a quarter-strength coffee at midnight" does not follow from a half-life of 5 to 6 hours (8 hours leaves about a third). Now: a coffee at noon is a quarter-strength coffee at 23:00.
+- **Feeling full.** The meal-to-meal signals are CCK, GLP-1 and PYY. Leptin reports fat stores over days, so "CCK, then leptin" was replaced.
+- **Liking.** The warm glow of reward is opioid, not serotonin (Berridge & Kringelbach 2015). Lesson 7 no longer lists serotonin under "liking".
+- **Scrolling.** "Upward comparison lowers serotonin tone" has no direct evidence; it now says it lowers mood.
+- **Brain power.** The brain uses about 20 watts; it does not "generate" them.
+
+Tightened because the text was stronger than the evidence:
+- **Adult neurogenesis** (myths table, glossary, stress and exercise scenarios): solid in rodents, disputed in adult humans (Sorrells et al. 2018; Boldrini et al. 2018; Moreno-Jiménez et al. 2019).
+- **Sleep.** Overnight synapse shrinkage of about 18 % is a mouse finding (de Vivo et al. 2017), and pruning "by microglia" was removed. Glymphatic clearance in sleep is also a mouse finding (Xie et al. 2013) and is still being tested in people. "An all-nighter deletes the night's filing" became "skips". Adenosine is cleared mainly, not only, during sleep.
+- **Stress.** Dendritic shrinkage, weaker LTP and less neurogenesis come from animal work; in people, long stress is linked to a smaller hippocampus.
+- **Antidepressants.** Slow synaptic regrowth is the leading explanation for the delay, not an established fact (lesson 12, quiz).
+- **Meditation.** Reports of thicker cortex after eight weeks did not replicate in a larger trial (Kral et al. 2022); the scenario now describes attention and amygdala findings and calls the effects modest.
+- **Exercise.** Hippocampal growth is cited as one trial in older adults (Erickson et al. 2011), not as a general result.
+- **Bilingualism.** The four-year delay in dementia symptoms (Bialystok et al. 2007) is marked as found in several studies but not all, and transfer of executive control as debated.
+- **Oxytocin.** "Increases trust" (Kosfeld et al. 2005) has not replicated well (Nave et al. 2015); the scenario now says it supports bonding and the sense of safety.
+- **Amygdala timing.** "Within milliseconds" became "within a fraction of a second" (lesson 7, quiz, glossary). The fear pathway keeps its rat figure of about 12 ms, labelled as such.
+- **Smartphone on the desk** (Ward et al. 2017): later studies find a smaller effect; noted.
+- **History.** Gage's personality change is given "by the reports of the time"; Cajal, not Golgi, argued for separate cells; H.M. kept the ability to learn skills.
+- Smaller wording: neurons "almost never" touch (gap junctions exist); gamma "may help" binding; too much inhibition, not "too little gas", gives anaesthesia; synapse numbers at age two "up to twice" the adult number; prefrontal maturation "into the mid-twenties"; TMS "disrupts or excites"; migraine aura in about one in three people; most, not all, anaesthetics act on GABA; alcohol blackouts at high doses; sugar "tolerance" marked as debated; temporal-lobe stimulation evokes memories in a small minority of patients; juggling adds grey matter "measurably"; sound localisation to about ten millionths of a second; a closing line under the disorders table says the summaries are simplified.
+
+Checked and kept: 86 billion neurons and about as many glia (Azevedo et al. 2009); 69 billion of them in the cerebellum; about 10^14 synapses; resting potential, threshold, refractory period; Hodgkin–Huxley 1952 and the 1963 prize; 20 nm cleft; four in five cortical synapses excitatory; EEG bands; SCN of about 20 000 neurons; rods and cones; reaction-time budget; 250 000 neurons a minute before birth; taxi drivers (Maguire et al. 2000); three months of language study (Mårtensson et al. 2012); infant sound categories (Kuhl); FAST for stroke; fly connectome of about 140 000 neurons (2024); loss aversion; 66 days for a habit (Lally et al. 2010); mind wandering about half of waking time; gate control and placebo opioids; the insight gamma burst (Jung-Beeman et al. 2004).

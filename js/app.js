@@ -7,11 +7,15 @@ const LANG=(()=>{ try{ const q=new URLSearchParams(location.search).get('lang');
 const T=(window.I18N&&window.I18N[LANG])||null;
 function t(key,fallback){ return (T&&T.ui&&T.ui[key]!==undefined)?T.ui[key]:fallback; }
 function tr(name,val){ if(!T||!T.data||T.data[name]===undefined) return val; const v=T.data[name]; return typeof v==='function'?v(val):v; }
+// Figure titles, legends and labels drawn on a canvas go through the T.chart dictionary (exact match), so figures follow the page language.
+if(T&&T.chart){ const CP=CanvasRenderingContext2D.prototype, _ft=CP.fillText, _mt=CP.measureText; const cl=s=>(typeof s==='string'&&T.chart[s]!==undefined)?T.chart[s]:s; CP.fillText=function(s,...a){ return _ft.call(this,cl(s),...a); }; CP.measureText=function(s){ return _mt.call(this,cl(s)); }; }
 function applyTextMap(){ if(!T||!T.text) return; const sel='nav button, h1, h2, h3, label, button, option, .pill, th, .pathgrid b, .pathgrid span, .keyfacts b, .toc a, .scale span, #liveOverlay b, #liveOverlay span, .ctl label, .scale';
   document.querySelectorAll(sel).forEach(el=>{ const kids=[...el.childNodes]; const txtNodes=kids.filter(n=>n.nodeType===3&&n.textContent.trim());
     if(kids.length===1&&txtNodes.length===1){ const k=el.textContent.trim(); if(T.text[k]!==undefined) el.textContent=T.text[k]; }
     else if(txtNodes.length){ txtNodes.forEach(n=>{ const k=n.textContent.trim(); if(T.text[k]!==undefined) n.textContent=n.textContent.replace(k,T.text[k]); }); }
-    if(el.title&&T.text[el.title]) el.title=T.text[el.title]; if(el.placeholder&&T.text[el.placeholder]) el.placeholder=T.text[el.placeholder]; }); }
+    if(el.title&&T.text[el.title]) el.title=T.text[el.title]; if(el.placeholder&&T.text[el.placeholder]) el.placeholder=T.text[el.placeholder]; });
+  // second pass: loose text nodes outside the selector (read-outs, notes, hints). The Programming brain tab stays in English.
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); for(let n=w.nextNode();n;n=w.nextNode()){ const p=n.parentElement; if(!p||p.closest('script,style,textarea,#tab-code')) continue; const k=n.nodeValue.trim(); if(k&&T.text[k]!==undefined) n.nodeValue=n.nodeValue.replace(k,T.text[k]); } }
 function applyI18N(phase){ if(!T) return; document.documentElement.lang=LANG; const map=phase==='early'?T.html:T.late; if(map) for(const id in map){ const el=$(id); if(el) el.innerHTML=map[id]; } if(phase==='early') applyTextMap(); }
 applyI18N('early');
 window.setLang=l=>{ try{ localStorage.setItem('brainlab.lang',l); }catch(e){} try{ const u=new URL(location.href); if(u.searchParams.has('lang')){ u.searchParams.set('lang',l); location.href=u.toString(); return; } }catch(e){} location.reload(); };
@@ -25,6 +29,8 @@ function setRange(id,v){ const el=$(id); el.value=v; el.dispatchEvent(new Event(
 // Resizes the backing store only when the CSS size really changed (rounded, so fractional device pixel ratios such as 1.25 never cause a resize every frame).
 function setupCanvas(c){ const r=c.getBoundingClientRect(); const dpr=window.devicePixelRatio||1; const w=Math.max(10,Math.floor(r.width)); if(c._h===undefined) c._h=c.height; const h=c._h; const W=Math.round(w*dpr), Hh=Math.round(h*dpr); if(c.width!==W||c.height!==Hh){ c.width=W; c.height=Hh; c.style.height=h+'px'; } const ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); return {ctx,w,h}; }
 
+// Shrinks the font until the text fits maxW (narrow phone canvases); leaves ctx.font set.
+function fitFont(ctx,text,maxW,weight,size,fam,min=8.5){ let s=size; ctx.font=`${weight} ${s}px ${fam}`; while(s>min&&ctx.measureText(text).width>maxW){ s-=0.5; ctx.font=`${weight} ${s}px ${fam}`; } }
 // generic line plot: series = [{data, x?, color, width, label, fill?, dash?}], x axis in [x0,x1], y in [y0,y1]
 // opts: title, xlabel, hlines[{y,color,label}], vspans[{a,b,color}], bands[{a,b,color,label}], annotations[{x,y,text,dx,dy,color}], cursor (x value)
 function plot(c, series, opts){
@@ -48,10 +54,13 @@ function plot(c, series, opts){
     trace(); ctx.strokeStyle=s.color; ctx.lineWidth=s.width||1.6; if(s.dash) ctx.setLineDash(s.dash); ctx.shadowColor=s.color; ctx.shadowBlur=s.glow===false?0:5; ctx.stroke(); ctx.shadowBlur=0; ctx.setLineDash([]); }
   ctx.restore();
   if(o.cursor!==null&&o.cursor!==undefined){ const cx=X(o.cursor); ctx.strokeStyle='#ffffffb0'; ctx.lineWidth=1.2; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(cx,p.t); ctx.lineTo(cx,p.t+ph); ctx.stroke(); ctx.setLineDash([]); }
-  for(const a of o.annotations){ const ax=X(a.x), ay=Y(a.y), tx=ax+(a.dx||30), ty=ay+(a.dy||-24); ctx.strokeStyle=a.color||'#c9d2e3'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(tx,ty); ctx.stroke(); ctx.fillStyle=a.color||'#c9d2e3'; ctx.beginPath(); ctx.arc(ax,ay,3,0,Math.PI*2); ctx.fill(); ctx.font='600 11px Inter, system-ui'; ctx.textAlign=(a.dx||30)<0?'right':'left'; ctx.fillText(a.text,tx+((a.dx||30)<0?-3:3),ty+4); }
-  ctx.fillStyle='#e6ecf5'; ctx.font='600 12.5px Outfit, Inter, system-ui'; ctx.textAlign='left'; ctx.fillText(o.title,p.l,13);
+  for(const a of o.annotations){ const ax=X(a.x), ay=Y(a.y), tx=ax+(a.dx||30), ty=ay+(a.dy||-24); ctx.strokeStyle=a.color||'#c9d2e3'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(tx,ty); ctx.stroke(); ctx.fillStyle=a.color||'#c9d2e3'; ctx.beginPath(); ctx.arc(ax,ay,3,0,Math.PI*2); ctx.fill(); ctx.font='600 11px Inter, system-ui'; const left=(a.dx||30)>=0, aw=ctx.measureText(a.text).width; ctx.textAlign=left?'left':'right'; ctx.fillText(a.text,left?Math.max(4,Math.min(tx+3,w-4-aw)):Math.max(tx-3,aw+4),ty+4); }
+  ctx.fillStyle='#e6ecf5'; fitFont(ctx,o.title,w-p.l-6,600,12.5,'Outfit, Inter, system-ui'); const titleW=o.title?ctx.measureText(o.title).width:0; ctx.textAlign='left'; ctx.fillText(o.title,p.l,13);
   ctx.fillStyle='#8e9bb3'; ctx.font='11px Inter, system-ui'; ctx.textAlign='right'; ctx.fillText(o.xlabel,w-p.r,h-6);
   const ly=(hasLegend && h>=120)?27:13; let lx=w-p.r-2; ctx.textAlign='right'; ctx.font='11px Inter, system-ui';
+  // on a short chart the legend shares the title row: leave it out when the two would collide (the title already names the trace)
+  const legW=series.reduce((a,s)=>a+(s.label?ctx.measureText(s.label).width+26:0),0); if(ly===13&&p.l+titleW+10>w-p.r-legW) return {X,Y,ctx,w,h,p};
+  if(legW>w-p.r-6){ const nL=series.filter(s=>s.label).length; ctx.font=Math.max(6.5,11*(w-p.r-14-26*nL)/(legW-26*nL)).toFixed(1)+'px Inter, system-ui'; }
   for(let k=series.length-1;k>=0;k--){ const s=series[k]; if(!s.label) continue; ctx.fillStyle='#c9d2e3'; ctx.fillText(s.label,lx,ly); const tw=ctx.measureText(s.label).width; ctx.fillStyle=s.color; ctx.fillRect(lx-tw-16,ly-6,11,4); lx-=tw+26; }
   return {X,Y,ctx,w,h,p};
 }
@@ -131,7 +140,7 @@ function renderNeuron(){ if(!lastSim) return; const r=lastSim, P=r.P;
   else plot($('nG'),[{data:r.g1,x:r.t,color:'#ffd166',label:'u (recovery variable)',fill:true}],{x0:0,x1:r.T,y0:-20,y1:30,title:'Recovery variable u (slow negative feedback)',xlabel:'time (ms)',vspans:span,cursor:cur});
   plot($('nIc'),[{data:r.I,x:r.t,color:'#ff8a65',label:'injected current',fill:true}],{x0:0,x1:r.T,y0:-5,y1:35,title:'Stimulus',xlabel:'time (ms)',pad:{l:46,r:12,t:16,b:18},cursor:cur});
   $('nSpk').textContent=r.spikes.length; $('nRate').textContent=(r.spikes.length/(P.dur/1000)).toFixed(1);
-  $('nLat').textContent=r.spikes.length?(r.spikes[0]-P.t0).toFixed(1)+' ms after onset':'–'; $('nRest').textContent=r.V[Math.round(r.n*0.05)].toFixed(1);
+  $('nLat').textContent=r.spikes.length?(r.spikes[0]-P.t0).toFixed(1)+t('afterOnset',' ms after onset'):'–'; $('nRest').textContent=r.V[Math.round(r.n*0.05)].toFixed(1);
   drawMembrane(); if(typeof drawIzhPhase==='function') drawIzhPhase(); if(typeof renderEquations==='function' && typeof eqOpen!=='undefined') renderEquations();
 }
 // ---- membrane cross-section: ion channels opening and closing at the cursor time
@@ -154,8 +163,8 @@ function drawMembrane(){ const c=$('nMem'); const {ctx,w,h}=setupCanvas(c); cons
     if(kind==='na'&&hh<0.35){ ctx.fillStyle='#ffd166'; ctx.beginPath(); ctx.arc(x,memY+memH+2,5,0,Math.PI*2); ctx.fill(); }
     const I=kind==='na'?-INa:IK; const mag=Math.min(1,Math.abs(I)/250); if(open>0.02&&mag>0.03){ const dir=kind==='na'?1:-1; ctx.strokeStyle=col; ctx.lineWidth=1+5*mag; ctx.globalAlpha=0.35+0.65*mag; ctx.beginPath(); ctx.moveTo(x,memY-30*dir-(dir>0?10:-10)); ctx.lineTo(x,memY+memH+30*dir+(dir>0?10:-10)); ctx.stroke(); ctx.globalAlpha=1;
       for(let k=0;k<3;k++){ const ph=((now*2.2+k/3)%1); const y=dir>0?(memY-22+ph*(memH+44)):(memY+memH+22-ph*(memH+44)); ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,4+3*mag,0,Math.PI*2); ctx.fill(); } } }
-  ctx.fillStyle='#c9d2e3'; ctx.font='600 11px Inter, system-ui'; ctx.textAlign='left'; ctx.fillText('OUTSIDE the cell · Na⁺ high',10,16); ctx.fillText('INSIDE the cell · K⁺ high',10,h-8);
-  ctx.textAlign='center'; ctx.fillStyle='#ff8a65'; ctx.fillText('Na⁺ channels (m³h open = '+(pNa*100).toFixed(0)+'%)',0.3*w,memY+memH+34); ctx.fillStyle='#66d9a8'; ctx.fillText('K⁺ channels (n⁴ open = '+(pK*100).toFixed(0)+'%)',0.74*w,memY+memH+34);
+  ctx.fillStyle='#c9d2e3'; ctx.font='600 11px Inter, system-ui'; ctx.textAlign='left'; ctx.fillText('OUTSIDE the cell · Na⁺ high',10,w<520?80:16); ctx.fillText('INSIDE the cell · K⁺ high',10,h-8);
+  ctx.textAlign='center'; ctx.fillStyle='#ff8a65'; ctx.fillText(((T&&T.ui&&T.ui.naCh)||'Na⁺ channels (m³h open = ')+(pNa*100).toFixed(0)+'%)',0.3*w,memY+memH+34); ctx.fillStyle='#66d9a8'; ctx.fillText(((T&&T.ui&&T.ui.kCh)||'K⁺ channels (n⁴ open = ')+(pK*100).toFixed(0)+'%)',0.74*w,memY+memH+34);
   let phase,pc; if(V>15&&dV>-2) {phase='PEAK: Na⁺ gates inactivate (h closes)';pc='#ff8a65';} else if(dV>3&&V>-55){phase='RISING: Na⁺ rushes in';pc='#ff8a65';} else if(dV<-3&&V>-72){phase='FALLING: K⁺ leaves the cell';pc='#66d9a8';} else if(V<-70){phase='UNDERSHOOT: K⁺ channels still open';pc='#4fc3f7';} else if(dV>0.3){phase='DEPOLARISING toward threshold';pc='#ffd166';} else {phase='RESTING: pumps hold −65 mV';pc='#c9d2e3';}
   ctx.fillStyle='rgba(10,14,22,0.75)'; ctx.beginPath(); ctx.roundRect(w-228,8,220,58,8); ctx.fill(); ctx.strokeStyle='#26314a'; ctx.stroke();
   ctx.textAlign='left'; ctx.fillStyle='#fff'; ctx.font='700 20px Outfit, Inter, system-ui'; ctx.fillText(V.toFixed(1)+' mV',w-218,32); ctx.font='11px Inter, system-ui'; ctx.fillStyle='#8e9bb3'; ctx.fillText('t = '+t.toFixed(1)+' ms',w-120,32); ctx.fillStyle=pc; ctx.font='600 11px Inter, system-ui'; ctx.fillText(phase,w-218,54);
@@ -218,7 +227,7 @@ function synDraw(){
   syn.particles=syn.particles.filter(p=>syn.t-p.t0<3); ctx.shadowColor=col; ctx.shadowBlur=8; ctx.fillStyle=col;
   for(const p of syn.particles){ const age=syn.t-p.t0; const x=cx-2+Math.min(1,age/1.6)*22+Math.sin(age*9+p.y)*2; const y=cy+(p.y-80)*0.55; ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill(); } ctx.shadowBlur=0;
   ctx.fillStyle='#c9d2e3'; ctx.font='600 11px Inter, system-ui'; ctx.textAlign='center'; ctx.fillText('presynaptic terminal',cx-52,cy+86); ctx.fillText('dendritic spine',cx+72,cy+86); ctx.fillStyle='#8e9bb3'; ctx.font='10px Inter, system-ui'; ctx.fillText('vesicles full of transmitter',cx-60,cy-74); ctx.fillText('receptors',cx+40,cy-60);
-  ctx.fillStyle=col; ctx.font='600 12px Inter, system-ui'; ctx.textAlign='left'; ctx.fillText(type==='exc'?'Glutamate → AMPA receptors open → Na⁺ enters → the spine depolarises (EPSP)':'GABA → GABA-A receptors open → Cl⁻ enters → the spine hyperpolarises (IPSP)',12,h-8);
+  { const cap=type==='exc'?'Glutamate → AMPA receptors open → Na⁺ enters → the spine depolarises (EPSP)':'GABA → GABA-A receptors open → Cl⁻ enters → the spine hyperpolarises (IPSP)'; ctx.fillStyle=col; fitFont(ctx,cap,w-20,600,12,'Inter, system-ui'); ctx.textAlign='left'; ctx.fillText(cap,12,h-8); }
   plot($('sTrace'),[{data:syn.hist,color:'#4fc3f7',label:'postsynaptic V (mV)'},{data:Array.from(syn.histI,g=>-90+g*40),color:col,label:'synaptic conductance'}],{x0:-600,x1:0,y0:-95,y1:25,title:'Postsynaptic membrane potential (last 600 ms)',xlabel:'ms before now',hlines:[{y:-50,color:'#ff6b81',label:'spike threshold'},{y:-65,color:'#3b4a6b',label:'rest'}]});
   $('sVnow').textContent=syn.hist[599].toFixed(1); $('sSpk').textContent=syn.spk; $('sVes').textContent=syn.ves;
 }
@@ -275,7 +284,7 @@ function netSpectrum(){ // naive DFT of LFP, 1 ms sampling, 1..100 Hz
 let netFrame=0;
 function netDrawAll(){ if(netModel==='brunel'&&netFrame%3!==0){ return; }
   const {ctx,w,h}=setupCanvas($('raster')); ctx.fillStyle='#0a0e16'; ctx.fillRect(0,0,w,h); const p={l:46,r:10,t:18,b:22};
-  ctx.fillStyle='#e6ecf5'; ctx.font='12px system-ui'; ctx.textAlign='left'; ctx.fillText('Raster: each dot is one spike (neuron index vs time, last 1000 ms)',p.l,12);
+  ctx.fillStyle='#e6ecf5'; fitFont(ctx,'Raster: each dot is one spike (neuron index vs time, last 1000 ms)',w-p.l-6,400,12,'system-ui'); ctx.textAlign='left'; ctx.fillText('Raster: each dot is one spike (neuron index vs time, last 1000 ms)',p.l,12);
   ctx.fillStyle='#8e9bb3'; ctx.font='11px system-ui'; ctx.textAlign='right'; ctx.fillText('exc',p.l-6,p.t+(h-p.t-p.b)*0.4); ctx.fillText('inh',p.l-6,p.t+(h-p.t-p.b)*0.9); ctx.textAlign='center'; for(let i=0;i<=5;i++) ctx.fillText(String(-1000+i*200),p.l+(w-p.l-p.r)*i/5,h-6);
   ctx.strokeStyle='#26314a'; ctx.beginPath(); ctx.moveTo(p.l,p.t+(h-p.t-p.b)*0.8); ctx.lineTo(w-p.r,p.t+(h-p.t-p.b)*0.8); ctx.stroke();
   if(net.stimUntil>0 && net.stimUntil>net.t-1000){ const a=Math.max(net.t-1000,net.stimUntil-100), b=Math.min(net.stimUntil,net.t); if(b>a){ ctx.fillStyle='rgba(255,209,102,0.08)'; const X=t=>p.l+(t-(net.t-1000))/1000*(w-p.l-p.r); ctx.fillRect(X(a),p.t,X(b)-X(a),h-p.t-p.b); } }
@@ -321,7 +330,7 @@ const REGIONS=tr('REGIONS',[
  {id:'temporal',name:'Temporal lobe',color:'#9b8fd9',path:'M 150 240 L 260 216 L 390 205 L 455 215 L 400 262 C 330 285 230 290 170 270 C 150 262 145 250 150 240 Z',label:[415,243],
   role:'Hearing (auditory cortex), understanding language (Wernicke’s area), recognising faces and objects, and, deep inside, forming memories.',
   lesion:'Trouble understanding speech (fluent but meaningless speech), face blindness (prosopagnosia), memory problems.',
-  fact:'Stimulating the temporal lobe during surgery can make patients vividly re-experience old memories.',nt:'Glutamate, acetylcholine.'},
+  fact:'Stimulating the temporal lobe during surgery makes a small minority of patients vividly re-experience scenes that feel like old memories.',nt:'Glutamate, acetylcholine.'},
  {id:'cerebellum',name:'Cerebellum',color:'#5fa8d3',path:'M 400 265 C 440 262 490 268 505 290 C 515 320 480 345 430 340 C 395 335 380 310 390 285 Z',label:[448,305],
   role:'Coordination, balance, timing and fine-tuning of movements. Also involved in learning motor skills and some cognitive timing.',
   lesion:'Ataxia: clumsy, uncoordinated movement, intention tremor, slurred speech, trouble walking in a straight line (the sobriety test checks this).',
@@ -337,7 +346,7 @@ const REGIONS=tr('REGIONS',[
  {id:'basal',name:'Basal ganglia',color:'#e76f51',deep:true,path:'M 272 165 m -32 0 a 32 24 0 1 0 64 0 a 32 24 0 1 0 -64 0',label:[272,169],
   role:'Selecting which action to perform and suppressing the rest. Habit formation, reward learning, smooth initiation of movement.',
   lesion:'Parkinson’s disease (dopamine loss: tremor, rigidity, slowness) or Huntington’s disease (uncontrolled movements).',
-  fact:'Dopamine neurons here fire for reward prediction error: a surprise reward, not the reward itself.',nt:'Dopamine, GABA.'},
+  fact:'The dopamine neurons that feed it fire for reward prediction error: a surprise reward, not the reward itself.',nt:'Dopamine, GABA.'},
  {id:'hippocampus',name:'Hippocampus',color:'#2a9d8f',deep:true,path:'M 285 238 C 300 228 345 228 365 240 C 350 250 300 252 285 238 Z',label:[325,266],
   role:'Forming new long-term memories of facts and events, and spatial navigation (place cells build a cognitive map).',
   lesion:'Anterograde amnesia: unable to form new memories, while old memories and skills survive (patient H.M.).',
@@ -351,7 +360,7 @@ const REGIONS=tr('REGIONS',[
   lesion:'Disrupted sleep, appetite and temperature control, hormonal disorders.',
   fact:'It is roughly the size of an almond but controls the entire endocrine system.',nt:'Many peptides: orexin, oxytocin, CRH.'},
  {id:'callosum',name:'Corpus callosum',color:'#f1faee',
-  role:'A bundle of about 200 million myelinated axons connecting the two hemispheres, so that sensory, motor and cognitive information is shared across the midline. Visible in the medial cut view.',
+  role:'A bundle of about 200 million axons, most of them myelinated, connecting the two hemispheres, so that sensory, motor and cognitive information is shared across the midline. Visible in the medial cut view.',
   lesion:'Split-brain syndrome: each hemisphere works alone. An object felt with the left hand (right hemisphere) cannot be named, because language sits in the left hemisphere.',
   fact:'It is the largest white-matter tract in the brain. Cutting it (callosotomy) was used to stop seizures spreading between hemispheres.',nt:'Glutamate (axons of cortical pyramidal neurons).'}
 ]);
@@ -420,13 +429,13 @@ const QUESTIONS=tr('QUESTIONS',[
  {q:'What is a neuron?',o:['A brain cell that receives, adds up and sends electrical signals','A chemical that carries mood','A brain wave','A part of the skull'],a:0,why:'Neurons are the cells of the nervous system: dendrites receive, the cell body decides, the axon sends. See Start here, Lesson 1.'},
  {q:'What is a synapse?',o:['The tiny gap where one neuron passes a chemical message to the next','The centre of a neuron','A type of brain scan','The fluid around the brain'],a:0,why:'Neurons do not touch. The 20-nanometre gap plus the sending and receiving parts is the synapse, and its strength is what learning changes.'},
  {q:'Where does most memory consolidation happen?',o:['During sleep','During a lecture','While re-reading notes','While multitasking'],a:0,why:'In deep sleep the hippocampus replays the day to the cortex; skipping sleep skips the filing.'},
- {q:'Which part of the brain is the "alarm" that detects threat within milliseconds?',o:['Amygdala','Cerebellum','Occipital lobe','Corpus callosum'],a:0,why:'The amygdala gets a fast, crude signal from the thalamus and triggers the body’s fear response before the cortex has worked out what happened.'},
+ {q:'Which part of the brain is the "alarm" that detects threat within a fraction of a second?',o:['Amygdala','Cerebellum','Occipital lobe','Corpus callosum'],a:0,why:'The amygdala gets a fast, crude signal from the thalamus and triggers the body’s fear response before the cortex has worked out what happened.'},
  {q:'Melatonin, the darkness hormone, is released by…',o:['the pineal gland when light fades','the stomach after meals','the cerebellum during exercise','the amygdala during fear'],a:0,why:'The body clock in the hypothalamus tells the pineal gland to release melatonin at dusk. Bright screens at night delay it.'},
  {q:'Optogenetics lets scientists control neurons with…',o:['light','sound','magnets','cold'],a:0,why:'Neurons are engineered to carry light-sensitive channels, so a flash of light makes exactly those cells fire.'},
- {q:'Bilingual people on average show dementia symptoms…',o:['about four years later','about four years earlier','at the same age','never'],a:0,why:'Constantly managing two languages trains executive control and builds cognitive reserve.'},
+ {q:'Bilingual people on average show dementia symptoms…',o:['about four years later','about four years earlier','at the same age','never'],a:0,why:'Constantly managing two languages trains executive control and builds cognitive reserve. Several studies find this delay, though not all.'},
  {q:'Which pathway explains why a smell can bring back a vivid childhood memory?',o:['Smell goes almost directly to the amygdala and hippocampus','Smell is processed in the cerebellum','Smell uses the visual cortex','Smell passes through the spinal cord'],a:0,why:'Unlike the other senses, smell bypasses the thalamus and reaches memory and emotion centres directly.'},
- {q:'Why do antidepressants take weeks to work even though serotonin rises within hours?',o:['The real effect is slow regrowth of synapses','The pills dissolve slowly','Serotonin must reach the spinal cord','They first repair the skull'],a:0,why:'Raised serotonin triggers plasticity (BDNF, new synapses in prefrontal cortex and hippocampus), which takes weeks.'},
- {q:'A two-year-old has roughly how many synapses compared with an adult?',o:['About twice as many','Half as many','The same','None yet'],a:0,why:'Synapses bloom early, then unused ones are pruned through childhood and adolescence: use it or lose it.'},
+ {q:'Why do antidepressants take weeks to work even though serotonin rises within hours?',o:['The leading explanation: the real effect is slow regrowth of synapses','The pills dissolve slowly','Serotonin must reach the spinal cord','They first repair the skull'],a:0,why:'Raised serotonin appears to trigger plasticity (BDNF, new synapses in prefrontal cortex and hippocampus), which takes weeks. This is the leading explanation, not yet a settled fact.'},
+ {q:'A two-year-old has roughly how many synapses compared with an adult?',o:['Up to twice as many','Half as many','The same','None yet'],a:0,why:'Synapses bloom early, then unused ones are pruned through childhood and adolescence: use it or lose it.'},
  {q:'During the rising phase of an action potential, which ion rushes INTO the neuron?',o:['Na⁺ (sodium)','K⁺ (potassium)','Cl⁻ (chloride)','Ca²⁺ only'],a:0,why:'Voltage-gated Na⁺ channels open and sodium flows in, pushing the membrane toward E_Na (+50 mV). Try gNa = 0 in the Neuron tab: no spike at all.'},
  {q:'What ends the spike and brings the membrane back down (repolarisation)?',o:['Na⁺ channels inactivating and K⁺ channels opening','More Na⁺ entering','The leak current turning off','The synapse releasing GABA'],a:0,why:'The h gate closes Na⁺ channels while the slower n gate opens K⁺ channels; K⁺ leaves the cell. Watch h and n in the gating plot.'},
  {q:'A tetrodotoxin (TTX) poisoning blocks sodium channels. In the simulator that corresponds to…',o:['gNa × 0','gK × 0','gL × 3','Noise = 5'],a:0,why:'Puffer-fish toxin TTX blocks voltage-gated Na⁺ channels, so neurons cannot fire. That is why it is lethal: the diaphragm stops.'},
@@ -530,7 +539,7 @@ function drawFigures(){
   // 2. brain-wave bands
   { const c=$('figWaves'); const {ctx,w,h}=setupCanvas(c); const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#0d1322'); bg.addColorStop(1,'#080b12'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
     const bands=[['Delta','0.5–4 Hz','deep sleep: memory filing',1.3,'#4fc3f7'],['Theta','4–8 Hz','drowsy, dreaming, hippocampus storing',6,'#66d9a8'],['Alpha','8–13 Hz','relaxed, eyes closed',10,'#ffd166'],['Beta','13–30 Hz','awake, thinking',20,'#ff8a65'],['Gamma','30–80 Hz','intense focus, binding details',40,'#c792ea']];
-    ctx.fillStyle='#e6ecf5'; ctx.font='600 12.5px Outfit, Inter, system-ui'; ctx.textAlign='left'; ctx.fillText('Brain waves: the same 2 seconds of EEG in five states',10,14);
+    ctx.fillStyle='#e6ecf5'; fitFont(ctx,'Brain waves: the same 2 seconds of EEG in five states',w-16,600,12.5,'Outfit, Inter, system-ui'); ctx.textAlign='left'; ctx.fillText('Brain waves: the same 2 seconds of EEG in five states',10,14);
     const rowH=(h-30)/bands.length; const x0=90, x1=w-190;
     bands.forEach(([name,hz,desc,f,col],i)=>{ const yc=28+rowH*(i+0.5); ctx.fillStyle=col; ctx.font='600 12px Inter, system-ui'; ctx.textAlign='left'; ctx.fillText(name,10,yc+1); ctx.fillStyle='#8e9bb3'; ctx.font='10.5px Inter, system-ui'; ctx.fillText(hz,10,yc+13);
       ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.shadowColor=col; ctx.shadowBlur=5; ctx.beginPath(); const amp=rowH*0.36*(1-0.5*i/bands.length); for(let k=0;k<=300;k++){ const t=k/300*2; const y=yc-Math.sin(2*Math.PI*f*t)*amp*(1+0.25*Math.sin(2*Math.PI*0.7*t)); const x=x0+(x1-x0)*k/300; if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); } ctx.stroke(); ctx.shadowBlur=0;
@@ -544,11 +553,11 @@ function drawFigures(){
     let m=0; for(const [st,len] of segs){ if(st===3){ ctx.fillStyle='rgba(255,138,101,0.22)'; ctx.fillRect(X(m),Y(3)-ph/8,X(m+len)-X(m),ph/8*2); } if(st===0){ ctx.fillStyle='rgba(79,195,247,0.18)'; ctx.fillRect(X(m),Y(0)-ph/8,X(m+len)-X(m),ph/8); } m+=len; }
     ctx.strokeStyle='#e6ecf5'; ctx.lineWidth=2; ctx.shadowColor='#fff'; ctx.shadowBlur=4; ctx.beginPath(); m=0; let first=true; for(const [st,len] of segs){ if(first){ ctx.moveTo(X(m),Y(st)); first=false; } else ctx.lineTo(X(m),Y(st)); ctx.lineTo(X(m+len),Y(st)); m+=len; } ctx.stroke(); ctx.shadowBlur=0;
     ctx.fillStyle='#e6ecf5'; ctx.font='600 12.5px Outfit, Inter, system-ui'; ctx.textAlign='left'; ctx.fillText('A night of sleep: five 90-minute cycles',p.l,15);
-    ctx.font='600 11px Inter, system-ui'; ctx.fillStyle='#4fc3f7'; ctx.fillText('deep sleep is longest early: memory filing and cleaning',X(40),Y(0)-ph/8-6); ctx.fillStyle='#ff8a65'; ctx.textAlign='right'; ctx.fillText('REM grows toward morning: dreams, emotion',X(total-20),Y(3)-ph/8-6); }
+    fitFont(ctx,'deep sleep is longest early: memory filing and cleaning',w-X(40)-6,600,11,'Inter, system-ui',7.5); ctx.fillStyle='#4fc3f7'; ctx.fillText('deep sleep is longest early: memory filing and cleaning',X(40),Y(0)-ph/8-6); ctx.font='600 11px Inter, system-ui'; ctx.fillStyle='#ff8a65'; ctx.textAlign='right'; ctx.fillText('REM grows toward morning: dreams, emotion',X(total-20),Y(3)-ph/8-6); }
   // 4. synapses and control across a lifetime
   { const xs=[],dens=[],pfc=[],rew=[]; for(let a=0;a<=90;a+=0.25){ xs.push(a); const d=a<=2?0.35+0.65*Math.pow(a/2,0.6):a<=16?1-0.4*Math.pow((a-2)/14,0.8):a<=60?0.6-0.05*(a-16)/44:0.55-0.12*(a-60)/30; dens.push(d*100); pfc.push(100/(1+Math.exp(-(a-14)/3.6))); rew.push(100/(1+Math.exp(-(a-10.5)/2))); }
     plot($('figLife'),[{data:dens,x:xs,color:'#c792ea',width:2.4,fill:true,label:'synapse density (% of peak)'},{data:rew,x:xs,color:'#ffd166',width:2,label:'reward system maturity'},{data:pfc,x:xs,color:'#4fc3f7',width:2,label:'prefrontal control maturity'}],{x0:0,x1:90,y0:0,y1:110,title:'A lifetime: synapses bloom, then are pruned; control matures last',xlabel:'age (years)',
-      annotations:[{x:2,y:100,text:'age 2: twice the adult synapses',dx:34,dy:12,color:'#c792ea'},{x:13,y:78,text:'teens: pruning, reward ready, brake not yet',dx:40,dy:12,color:'#ffd166'},{x:28,y:96,text:'~25: prefrontal cortex fully mature',dx:70,dy:22,color:'#4fc3f7'},{x:60,y:55,text:'adult life: plasticity continues',dx:30,dy:28,color:'#c792ea'}]}); }
+      annotations:[{x:2,y:100,text:'age 2: up to twice the adult synapses',dx:34,dy:12,color:'#c792ea'},{x:13,y:78,text:'teens: pruning, reward ready, brake not yet',dx:40,dy:12,color:'#ffd166'},{x:28,y:96,text:'mid-20s: prefrontal cortex mature',dx:70,dy:22,color:'#4fc3f7'},{x:60,y:55,text:'adult life: plasticity continues',dx:30,dy:28,color:'#c792ea'}]}); }
 }
 drawFigures();
 
@@ -557,7 +566,7 @@ const GLOSSARY=tr('GLOSSARY',[
  ['Action potential (spike)','The one-millisecond electrical pulse a neuron sends down its axon. Always the same size; information is in how often it happens.'],
  ['Acetylcholine','Chemical messenger for attention and learning; makes the cortex ready to change. High when you focus and during dreaming sleep.'],
  ['Adrenaline','Hormone from the adrenal glands that readies the body for action: fast heart, wide pupils. Released in fear and excitement.'],
- ['Amygdala','Almond-sized structure deep in each temporal lobe. Detects threat and emotional importance within milliseconds; tags memories as emotional.'],
+ ['Amygdala','Almond-sized structure deep in each temporal lobe. Detects threat and emotional importance within a fraction of a second; tags memories as emotional.'],
  ['AMPA receptor','The common "fast" receptor for glutamate. Adding more of them to a synapse is what makes it stronger (LTP).'],
  ['Axon','The cable that carries a neuron’s spike to other cells. Can be a metre long. Often wrapped in myelin to speed it up.'],
  ['Basal ganglia','Group of deep structures that select actions, build habits and learn from reward using dopamine. Damaged in Parkinson’s disease.'],
@@ -567,7 +576,7 @@ const GLOSSARY=tr('GLOSSARY',[
  ['Cerebellum','"Little brain" at the back, under the cortex. Fine-tunes movement, balance and timing; holds more than half of all neurons.'],
  ['Consolidation','The slow process, mostly during sleep, by which a fresh memory in the hippocampus is copied into cortex and becomes stable.'],
  ['Cortex','The 2–4 mm outer sheet of the brain, folded into ridges and grooves. Perception, language, planning and voluntary movement live here.'],
- ['Cortisol','The main stress hormone. Useful for an hour (energy, alertness); harmful over weeks (blocks learning, shrinks the hippocampus).'],
+ ['Cortisol','The main stress hormone. Useful for an hour (energy, alertness); harmful over weeks (weakens learning, linked to a smaller hippocampus).'],
  ['Default mode network','Set of midline regions active when you are not focused on a task: daydreaming, remembering, thinking about yourself.'],
  ['Dendrite','A branch of a neuron that receives messages from other neurons. Covered in tiny spines, each one a synapse.'],
  ['Dopamine','Messenger for motivation and reward prediction: it fires when something is better than expected and tags synapses as worth keeping.'],
@@ -588,7 +597,7 @@ const GLOSSARY=tr('GLOSSARY',[
  ['LTP / LTD','Long-term potentiation / depression: a synapse becoming lastingly stronger / weaker. The cellular basis of learning and forgetting.'],
  ['Membrane potential','The voltage across a neuron’s membrane, about −65 mV at rest. Inputs push it up or down; crossing threshold makes a spike.'],
  ['Myelin','Fatty insulation wrapped around axons by glia. Makes spikes travel up to 100× faster. Lost in multiple sclerosis.'],
- ['Neurogenesis','Birth of new neurons. Continues at a low rate in the adult hippocampus; boosted by exercise, reduced by stress.'],
+ ['Neurogenesis','Birth of new neurons. Well established in the adult hippocampus of animals, where exercise boosts it and stress reduces it; how much continues in adult humans is still debated.'],
  ['Neuron','A nerve cell: dendrites (input), cell body, axon (output). About 86 billion in the human brain.'],
  ['Neurotransmitter','A chemical released at a synapse that carries the message to the next cell: glutamate, GABA, dopamine, serotonin and others.'],
  ['NMDA receptor','A glutamate receptor that opens only when the synapse is active AND the receiving cell is already excited. It lets calcium in and triggers LTP: the coincidence detector for learning.'],
@@ -628,14 +637,14 @@ const QUICK=tr('QUICK',{
  l7:{q:'Which structure is the fast alarm for threat?',o:['Amygdala','Cerebellum','Hippocampus','Thalamus'],a:0,why:'The thalamus sends a crude copy of the input to the amygdala within tens of milliseconds, before the cortex has identified it.'},
  l8:{q:'Which sense skips the thalamus on its way into the brain?',o:['Smell','Vision','Hearing','Touch'],a:0,why:'Smell goes almost straight to the amygdala and hippocampus, which is why it triggers emotional memories.'},
  l9:{q:'Caffeine keeps you awake by…',o:['blocking adenosine receptors','making more dopamine','destroying melatonin','cooling the brain'],a:0,why:'It sits in the receptors that read sleep pressure. The adenosine is still there, hence the later crash.'},
- l10:{q:'Why do teenagers take more risks than adults?',o:['The reward system matures years before the prefrontal "brake"','Their brains are smaller','They have no dopamine','Their amygdala is missing'],a:0,why:'Dopamine reward circuits are mature by ~13; prefrontal control keeps developing until ~25.'},
+ l10:{q:'Why do teenagers take more risks than adults?',o:['The reward system matures years before the prefrontal "brake"','Their brains are smaller','They have no dopamine','Their amygdala is missing'],a:0,why:'Dopamine reward circuits are mature by ~13; prefrontal control keeps developing into the mid-20s.'},
  l11:{q:'Damage to Broca’s area typically causes…',o:['effortful, halting speech with meaning intact','fluent speech without meaning','blindness','loss of smell'],a:0,why:'Broca’s area assembles speech; Wernicke’s area handles meaning.'},
  l12:{q:'Why can heavy drinking cause memory blackouts?',o:['Alcohol blocks NMDA receptors in the hippocampus, so LTP cannot happen','Alcohol kills the hippocampus instantly','Alcohol removes dopamine','Alcohol speeds up neurons'],a:0,why:'No NMDA activation, no new memory. The person is awake but nothing is being stored.'},
  l13:{q:'Parkinson’s disease is caused by the loss of…',o:['dopamine neurons feeding the basal ganglia','the cerebellum','serotonin in the cortex','the corpus callosum'],a:0,why:'Without dopamine the basal ganglia cannot initiate and smooth movements.'},
  l14:{q:'fMRI measures…',o:['changes in blood flow','individual spikes','neurotransmitter levels','skull temperature'],a:0,why:'Blood flow is a slow, indirect proxy for neural activity. "Lights up" means more blood, not "the centre of".'},
  l15:{q:'What did patient H.M. teach neuroscience?',o:['The hippocampus is needed to form new long-term memories','The frontal lobe controls personality','Vision is built from edges','Neurons use electricity'],a:0,why:'After losing both hippocampi in 1953 he could learn skills but never new facts or events.'}
 });
-const FACTS=tr('FACTS',['Your brain generates about 20 watts of power, enough to run a dim light bulb, and uses about 20% of your energy while being 2% of your weight.','Your brain has roughly a thousand times more synapses than the Milky Way has stars: about 100 trillion against 100–400 billion.','Information travels along myelinated axons at up to 120 metres per second, about 430 km/h.','The brain itself has no pain receptors. Brain surgery can be done while the patient is awake and talking.','Every night your brain shrinks the synapses it grew during the day by about 20%, keeping only the strongest.','You have a second "brain" in your gut: about 500 million neurons that talk to the main one through the vagus nerve.','Reading this sentence engages your visual cortex, Wernicke’s area, working memory and a silent version of Broca’s area.','The cerebellum is 10% of brain volume but holds about 69 billion neurons, more than the rest of the brain combined.','A fruit fly brain, with 140,000 neurons, was fully mapped in 2024. A human brain has about 600,000 times more.','Learning to juggle for three months visibly thickens the motion-processing cortex, and it thins again if you stop.','Smell is the only sense wired almost directly to memory and emotion, bypassing the thalamus.','Yawning may be the brain cooling itself: a big breath of cool air lowers brain temperature slightly.','Your brain is about 60% fat by dry weight, mostly in myelin.','The hippocampus of London taxi drivers grows measurably while they memorise 25,000 streets.','Learning something new, exercise, sleep and social contact are the best-supported habits for protecting an ageing brain.','During REM sleep your muscles are paralysed by the brainstem so you do not act out your dreams.','A single neuron can connect to 10,000 others, and the whole brain holds about 100 trillion connections.','Neurons in the retina start processing an image before it reaches the brain: edges and motion are detected in the eye.']);
+const FACTS=tr('FACTS',['Your brain runs on about 20 watts, the power of a dim light bulb, and uses about 20% of your energy while being 2% of your weight.','Your brain has roughly a thousand times more synapses than the Milky Way has stars: about 100 trillion against 100–400 billion.','Information travels along myelinated axons at up to 120 metres per second, about 430 km/h.','The brain itself has no pain receptors. Brain surgery can be done while the patient is awake and talking.','In sleeping mice most synapses shrink by about 18% overnight while the strongest are spared: a nightly reset that probably happens in us too.','You have a second "brain" in your gut: about 500 million neurons that talk to the main one through the vagus nerve.','Reading this sentence engages your visual cortex, Wernicke’s area, working memory and a silent version of Broca’s area.','The cerebellum is 10% of brain volume but holds about 69 billion neurons, more than the rest of the brain combined.','A fruit fly brain, with 140,000 neurons, was fully mapped in 2024. A human brain has about 600,000 times more.','Learning to juggle for three months measurably adds grey matter in the motion-processing cortex, and it fades again if you stop.','Smell is the only sense wired almost directly to memory and emotion, bypassing the thalamus.','Yawning may be the brain cooling itself: a big breath of cool air lowers brain temperature slightly.','Your brain is about 60% fat by dry weight, mostly in myelin.','The hippocampus of London taxi drivers grows measurably while they memorise 25,000 streets.','Learning something new, exercise, sleep and social contact are the best-supported habits for protecting an ageing brain.','During REM sleep your muscles are paralysed by the brainstem so you do not act out your dreams.','A single neuron can connect to 10,000 others, and the whole brain holds about 100 trillion connections.','Neurons in the retina start processing an image before it reaches the brain: edges and motion are detected in the eye.']);
 // progress
 function loadProg(){ try{ return JSON.parse(localStorage.getItem('brainlab.progress')||'{}'); }catch(e){ return {}; } }
 function saveProg(p){ try{ localStorage.setItem('brainlab.progress',JSON.stringify(p)); }catch(e){} }
@@ -666,11 +675,11 @@ rtPad.addEventListener('pointerdown',()=>{ if(rt.state==='wait'){ clearTimeout(r
 // find-the-region game
 const find={active:false,target:null,round:0,score:0,prev:null};
 function findPool(){ const base=['frontal','parietal','occipital','temporal','cerebellum','brainstem']; const x=$('xray3d'); return (x&&x.checked)?base.concat(['thalamus','basal','hippocampus','amygdala','hypothalamus']):base; }
-function findNext(){ const pool=findPool().filter(i=>i!==find.prev); find.target=pool[Math.floor(Math.random()*pool.length)]; find.prev=find.target; $('findPrompt').innerHTML=`Round ${find.round+1}/8 · click the <b style="color:var(--warn)">${REGIONS.find(r=>r.id===find.target).name}</b>`; }
+function findNext(){ const pool=findPool().filter(i=>i!==find.prev); find.target=pool[Math.floor(Math.random()*pool.length)]; find.prev=find.target; $('findPrompt').innerHTML=`${t('findRound','Round')} ${find.round+1}/8 · ${t('findClick','click the')} <b style="color:var(--warn)">${REGIONS.find(r=>r.id===find.target).name}</b>`; }
 $('findStart').addEventListener('click',()=>{ find.active=true; find.round=0; find.score=0; find.prev=null; findNext(); });
 function findCheck(id){ if(!find.active||!find.target) return; const ok=id===find.target; if(ok) find.score++; const tn=REGIONS.find(r=>r.id===find.target).name, cn=REGIONS.find(r=>r.id===id).name; find.round++; find.target=null;
-  $('findPrompt').innerHTML=ok?`<span style="color:var(--good)">✓ Correct, that is the ${tn}.</span>`:`<span style="color:var(--bad)">✗ That was the ${cn}. The target was the ${tn}.</span>`;
-  if(find.round>=8){ find.active=false; const s=find.score; setTimeout(()=>{ $('findPrompt').innerHTML+=` <b>Final score ${s}/8.</b> ${s>=7?'Excellent: you know your way around the brain.':s>=5?'Good. Review the lobes in Lesson 5 and try again.':'Keep going: read Lesson 5, then play again.'}`; },300); } else setTimeout(findNext,1100); }
+  $('findPrompt').innerHTML=ok?`<span style="color:var(--good)">✓ ${t('findOk','Correct, that is the')} ${tn}.</span>`:`<span style="color:var(--bad)">✗ ${t('findNo1','That was the')} ${cn}. ${t('findNo2','The target was the')} ${tn}.</span>`;
+  if(find.round>=8){ find.active=false; const s=find.score; setTimeout(()=>{ $('findPrompt').innerHTML+=` <b>${t('findFinal','Final score')} ${s}/8.</b> ${s>=7?t('findA','Excellent: you know your way around the brain.'):s>=5?t('findB','Good. Review the lobes in Lesson 5 and try again.'):t('findC','Keep going: read Lesson 5, then play again.')}`; },300); } else setTimeout(findNext,1100); }
 
 // ============================================================ LANGUAGE CLASS
 // --- 1. timeline ---
@@ -692,7 +701,7 @@ const STAGES=tr('STAGES',[
  {t:'Year 1+ · fluent',text:'The language network now looks almost like a native speaker’s, with slightly more frontal involvement. Thousands of spaced repetitions have left thicker cortex, more myelin and a trained executive system that switches between languages. The hippocampus is only needed for new, rare words. The brain built all this one short session at a time.',
   kid:'For students: a motorway. And the brain that built it is now better at building the next one: learning a third language is easier than the second.',
   act:{pfc:.3,broca:.95,motor:.95,bg:.95,a1:.95,wern:.95,hip:.4,v1:.9,cb:.85},effort:.15,conn:[5,5.5,5,1.2,4.5,4.5,3.5,3.5,1.5,2,4,1],m:{effort:15,speed:90,accuracy:90,auto:90,myelin:85,vocab:3000}},
- {t:'What if you stop for a year?',text:'Unused synapses weaken and the vocabulary fades, fastest for rare words. But the road is not erased: the myelinated cables and the motor programmes largely remain, so relearning is several times faster than learning the first time (this is called "savings"). Ten minutes a week is enough to keep most of it.',
+ {t:'What if you stop for a year?',text:'Unused synapses weaken and the vocabulary fades, fastest for rare words. But the road is not erased: the myelinated cables and the motor programmes largely remain, so relearning is several times faster than learning the first time (this is called "savings"). A little regular use keeps most of it alive.',
   kid:'For students: a road with weeds. It needs clearing, but you do not have to cut through the forest again.',
   act:{pfc:.6,broca:.6,motor:.6,bg:.7,a1:.7,wern:.65,hip:.4,v1:.6,cb:.6},effort:.55,conn:[3,3.5,3.5,1.8,3,3,2.5,2.5,1,1.5,2.5,1],m:{effort:55,speed:55,accuracy:55,auto:60,myelin:70,vocab:1200}}
 ]);
@@ -705,7 +714,7 @@ let stageI=0, stageTimer=null;
   s.appendChild(el('path',{d:'M 400 318 L 430 322 L 428 385 L 404 385 Z',fill:'#131a2b',stroke:'#3b4a6b','stroke-width':'2'}));
   s.appendChild(el('path',{d:'M 150 250 C 230 228 320 218 405 214',fill:'none',stroke:'#2a3550','stroke-width':'3','stroke-linecap':'round'}));
   s.appendChild(el('path',{d:'M 300 70 C 292 130 283 180 272 216',fill:'none',stroke:'#2a3550','stroke-width':'3','stroke-linecap':'round'}));
-  const t=el('text',{x:30,y:385,class:'sub'}); t.textContent='front ←   left hemisphere, side view   → back'; s.appendChild(t);
+  const t=el('text',{x:30,y:385,class:'sub'}); t.textContent=(T&&T.ui&&T.ui.svgAxis)||'front ←   left hemisphere, side view   → back'; s.appendChild(t);
   const cg=el('g',{id:'lconn'}); s.appendChild(cg); LCONN.forEach((c,i)=>{ cg.appendChild(el('path',{id:'lc'+i,d:c[2],fill:'none',stroke:'#4fc3f7','stroke-width':'1','stroke-opacity':'0.5','stroke-linecap':'round'})); });
   const pg=el('g',{id:'lparts'}); s.appendChild(pg);
   const ag=el('g',{id:'lareas'}); s.appendChild(ag);
@@ -740,11 +749,11 @@ function simLearner(sessions,minutes,weeks,sleep,recall){ const days=weeks*7; co
 function runSim(){ const aS=+$('aS').value,aM=+$('aM').value,bS=+$('bS').value,bM=+$('bM').value,W=+$('simW').value,sleep=$('simSleep').checked,recall=$('simRecall').checked;
   $('aS_o').textContent=aS; $('aM_o').textContent=aM+' min'; $('bS_o').textContent=bS; $('bM_o').textContent=bM+' min'; $('simW_o').textContent=W;
   const A=simLearner(aS,aM,W,sleep,recall), B=simLearner(bS,bM,W,sleep,recall); const ta=aS*aM, tb=bS*bM;
-  $('simTotals').innerHTML=`A: <b>${ta}</b> min/week · B: <b>${tb}</b> min/week ${ta===tb?'<span style="color:var(--good)">(equal time)</span>':''}`;
+  $('simTotals').innerHTML=`A: <b>${ta}</b> ${t('minWeek','min/week')} · B: <b>${tb}</b> ${t('minWeek','min/week')} ${ta===tb?'<span style="color:var(--good)">'+t('equalTime','(equal time)')+'</span>':''}`;
   const mx=Math.max(50,Math.max(...A.curve,...B.curve)*1.1);
   plot($('simChart'),[{data:A.curve,color:'#ff8a65',width:2,label:'Learner A words remembered'},{data:B.curve,color:'#4fc3f7',width:2,label:'Learner B words remembered'}],{x0:0,x1:W,y0:0,y1:mx,title:'Words still remembered (sum of memory strength) over the weeks',xlabel:'weeks'});
   const ka=Math.round(A.last), kb=Math.round(B.last);
-  $('simOut').innerHTML=`<span>A studied <b>${A.total}</b> words · remembers <b>${ka}</b> in a typical week · <b>${A.durable}</b> durable (would survive a month off)</span><span>B studied <b>${B.total}</b> words · remembers <b>${kb}</b> · <b>${B.durable}</b> durable</span><span style="color:var(--warn)">${kb>ka?(ka>=5?`B keeps ${(kb/ka).toFixed(1)}× more with the same time`:'B keeps far more; A keeps almost nothing'):kb<ka?`A keeps more this time`:'equal'}</span>`;
+  $('simOut').innerHTML=`<span>A ${t('simStudied','studied')} <b>${A.total}</b> ${t('simWordsRem','words · remembers')} <b>${ka}</b> ${t('simTypical','in a typical week')} · <b>${A.durable}</b> ${t('simDurableLong','durable (would survive a month off)')}</span><span>B ${t('simStudied','studied')} <b>${B.total}</b> ${t('simWordsRem','words · remembers')} <b>${kb}</b> · <b>${B.durable}</b> ${t('simDurable','durable')}</span><span style="color:var(--warn)">${kb>ka?(ka>=5?`${t('simBKeeps','B keeps')} ${(kb/ka).toFixed(1)}× ${t('simMoreSame','more with the same time')}`:t('simBFar','B keeps far more; A keeps almost nothing')):kb<ka?t('simAMore','A keeps more this time'):t('simEqual','equal')}</span>`;
   // single-word curves
   const days=20, N=400; const xs=Array.from({length:N},(_,i)=>i/(N-1)*days); const mass=[],spaced=[];
   const sched=(rev,S0f,gainF)=>{ let S=S0f,t=0; const out=[]; let ri=0; for(let i=0;i<N;i++){ const d=xs[i]; while(ri<rev.length&&rev[ri]<=d){ const gap=rev[ri]-t; const R=Math.exp(-gap/S); S=R>0.35?S*recallBoost(S,gap,gainF):S0f*1.3; t=rev[ri]; ri++; } out.push(Math.exp(-(d-t)/S)*100); } return out; };
@@ -829,7 +838,7 @@ neuronRun();
 window.addEventListener('resize',()=>{ if(activeTab==='neuron') renderNeuron(); if(activeTab==='start') drawFigures(); if(activeTab==='lang'&&typeof runSim==='function') runSim(); if(activeTab==='code'&&typeof runCE==='function') runCE(); stdpDraw(); });
 
 // ============================================================ v1.0 PROFESSIONAL LAYER: version, deep links, shortcuts, export, about, paper links
-const APP_VERSION='1.8.0';
+const APP_VERSION='1.9.0';
 const TAB_KEYS=['start','neuron','synapse','network','brain','live','lang','code','quiz','bench'];
 function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+name+'"]'); if(b) b.click(); }
 (function tabsPro(){
@@ -868,7 +877,8 @@ function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+
   $('aboutBtn').addEventListener('click',()=>{ d.classList.toggle('open'); $('jargonDrawer').classList.remove('open'); });
   $('aboutClose').addEventListener('click',()=>d.classList.remove('open'));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') d.classList.remove('open'); });
-  $('footerText').innerHTML=`HaiBrainLab v${APP_VERSION} · MIT License · <a href="#" id="footAbout">About &amp; methods</a> · Models: Hodgkin &amp; Huxley (1952), Izhikevich (2003), Bi &amp; Poo (1998). Everything runs locally in your browser; nothing is collected.`;
+  const tt=(k,f)=>(T&&T.ui&&T.ui[k]!==undefined)?T.ui[k]:f;
+  $('footerText').innerHTML=`HaiBrainLab v${APP_VERSION} · <a href="#" id="footAbout">${tt('footAbout','About &amp; methods')}</a> · ${tt('footPart','part of')} <a href="https://haiedutech.com/">HaiEduTech</a> · <a href="https://coding.haiedutech.com/">${tt('footCoding','Coding lab')}</a> · <a href="https://github.com/HaiNguyen-python/haibrainlab">${tt('footSource','Source code (MIT)')}</a><br>${tt('footLocal','Everything runs locally in your browser; nothing is collected.')}`;
   $('footAbout').addEventListener('click',e=>{ e.preventDefault(); $('aboutBtn').click(); window.scrollTo({top:0}); });
 })();
 // "find paper" links on every cited study
