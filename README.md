@@ -2,7 +2,7 @@
 
 **Live:** https://brain.haiedutech.com/ (also https://hainguyen-python.github.io/haibrainlab/) · Source: https://github.com/HaiNguyen-python/haibrainlab
 
-Version 1.9.0 · MIT License · [Changelog](CHANGELOG.md) · [Methods](docs/METHODS.md) · [Content review](docs/REVIEW.md) · [Cite](CITATION.cff)
+Version 1.10.0 · MIT License · [Changelog](CHANGELOG.md) · [Methods](docs/METHODS.md) · [Content review](docs/REVIEW.md) · [Cite](CITATION.cff)
 
 An interactive neuroscience simulator for learning how the brain works, from a single ion channel up to whole-brain pathways, with classroom and research modules. Runs entirely in the browser; nothing is collected.
 
@@ -16,6 +16,8 @@ brain-lab/
   js/bench.js       research bench: nine tools, mean-field theory, automatic checks
   js/i18n.vi*.js    Vietnamese strings (interface, lessons, scenarios, bench)
   js/icons.js       line icons shown in place of emoji (shapes from Lucide, ISC licence)
+  js/terms.js       explains glossary terms in place (dotted underline, tap or hover)
+  img/              logo, icons, sharing image and two pictures rendered from the 3D model (home page, side-view maps)
   js/vendor/three/  three.js 0.160.0 (MIT) and the two add-ons the 3D views use
   img/              favicon, app icons, social preview image
   CNAME             custom domain for GitHub Pages: brain.haiedutech.com

@@ -1,11 +1,11 @@
 // HaiBrainLab — Vietnamese: live-brain scenarios (names, key ideas and step narration). Merged by scenario id and step index.
 (function(){ const V=window.I18N.vi; V.data=V.data||{};
 const S={
-learn:{name:'Học một từ mới (mã hóa một ký ức)',take:'Chú ý mở cổng, hồi hải mã kết các mảnh, dopamine gắn thẻ điều quan trọng, và giấc ngủ cùng nhớ lại giãn cách chuyển từ vào vỏ não lâu dài. Để học nhanh hơn: chú ý trọn vẹn, làm cho nó có nghĩa, tự kiểm tra, giãn cách, và ngủ.',steps:[
+learn:{name:'Học một từ mới (ghi một ký ức mới)',take:'Chú ý mở cổng, hồi hải mã kết các mảnh, dopamine gắn thẻ điều quan trọng, và giấc ngủ cùng nhớ lại giãn cách chuyển từ vào vỏ não lâu dài. Để học nhanh hơn: chú ý trọn vẹn, làm cho nó có nghĩa, tự kiểm tra, giãn cách, và ngủ.',steps:[
  ['1. Cảm nhận','Bạn nghe và thấy từ "kirja". Âm thanh tới vỏ thính giác và chữ tới vỏ thị giác, cả hai qua trạm chuyển tiếp đồi thị. Lúc này nó chỉ là một mẫu xung: chưa có gì được lưu.'],
  ['2. Chú ý mở cổng','Vỏ não trước trán và thùy đỉnh quyết định từ này quan trọng. Nhân lục tiết noradrenaline và não trước nền tiết acetylcholine, làm nơ-ron vỏ não dẻo hơn. Không có chú ý, hầu như không học được gì.'],
  ['3. Nghĩa và nhẩm lại','Vùng Wernicke nối âm với nghĩa "sách"; vùng Broca thầm nhẩm cách phát âm. Trí nhớ làm việc giữ từ vài giây dưới dạng hoạt động vang vọng trong các vòng trước trán.'],
- ['4. Hồi hải mã kết lại','Âm, nghĩa, trang sách, căn phòng, tâm trạng: hồi hải mã kết chúng thành một tình tiết ở nhịp theta. Trong các khớp của nó, thụ thể NMDA mở và tăng cường dài hạn (LTP) bắt đầu.'],
+ ['4. Hồi hải mã kết lại','Âm, nghĩa, trang sách, căn phòng, tâm trạng: hồi hải mã kết chúng thành một ký ức trọn vẹn, theo nhịp theta. Trong các khớp của nó, thụ thể NMDA mở và tăng cường dài hạn (LTP) bắt đầu.'],
  ['5. Dopamine nói "giữ cái này"','Bạn trả lời đúng trong bài kiểm tra, hoặc từ này làm bạn thích thú. Nơ-ron dopamine ở VTA phát xung và dopamine tới hồi hải mã và vỏ trước trán gắn thẻ các khớp mới cho tổng hợp protein. Tò mò và phần thưởng làm ký ức bám chắc.'],
  ['6. Giấc ngủ củng cố','Đêm đó, trong ngủ sâu, hồi hải mã phát lại mẫu hình bằng sóng gợn nhanh trong khi vỏ não ở sóng chậm. Từ dần được chép vào mạng vỏ thái dương; qua nhiều tuần đến nhiều tháng hồi hải mã ngày càng ít cần cho nó.'],
  ['7. Nhớ lại giãn cách làm nó bền','Mỗi lần bạn nhớ "kirja", ký ức mở lại, được tăng cường thêm, và kết nối nhanh hơn. Luyện giãn cách hơn nhồi nhét vì mỗi lần nhớ lại giãn cách kích hoạt một vòng LTP và tổng hợp protein mới.']]},
@@ -81,7 +81,7 @@ lang1:{name:'Học ngôn ngữ, ngày 1: nghe và nhắc lại một từ mới'
  ['1. Âm thanh lạ','Thầy cô nói "kirja". Âm thanh tới vỏ thính giác, nhưng chưa có ngăn cho nó: não nghe một cụm âm tiết nhòe và có thể nhầm những âm không có trong tiếng mẹ đẻ.'],
  ['2. Giữ trong đầu','Vỏ trước trán chạy hết công suất giữ các âm trong trí nhớ làm việc trong khi vùng Broca cố lắp một kế hoạch vận động cho chúng. Đây là chỗ thấy khó.'],
  ['3. Nói ra, còn dở','Vỏ vận động điều khiển lưỡi và môi với lần thử vụng về đầu tiên. Tai và vỏ cảm giác thân thể báo lại, và tiểu não tính khác biệt giữa điều bạn định nói và điều bật ra.'],
- ['4. Nghĩa và kết nối','Hình quyển sách tới vỏ thị giác; vùng Wernicke nối âm và nghĩa; hồi hải mã kết âm, hình, lớp học và thầy cô thành một tình tiết và bắt đầu tăng cường khớp (LTP).'],
+ ['4. Nghĩa và kết nối','Hình quyển sách tới vỏ thị giác; vùng Wernicke nối âm và nghĩa; hồi hải mã kết âm, hình, lớp học và thầy cô thành một ký ức trọn vẹn và bắt đầu tăng cường khớp (LTP).'],
  ['5. Đêm nay','Trong ngủ sâu hồi hải mã phát lại "kirja" cho vỏ thính giác và vỏ ngôn ngữ. Không ngủ, số từ hôm nay còn lại sẽ ít hơn nhiều. Có ngủ và một lần nhớ lại ngày mai, từ bắt đầu hành trình vào vỏ não.']]},
 lang2:{name:'Học ngôn ngữ, một năm sau: nói trôi chảy',take:'Sau một năm luyện thường xuyên cùng mạng ấy chạy nhanh và tự động: hạch nền và tiểu não mang lời nói, vỏ trước trán rảnh để nghĩ, và bản thân vỏ não dày hơn, cách điện tốt hơn. Mọi thay đổi ấy đến từ một buổi ngắn được lặp lại.',steps:[
  ['1. Nhận ra tức thì','Vỏ thính giác đã chỉnh lại theo các âm mới; từ được nhận ra trong một phần giây và vùng Wernicke đưa nghĩa trước khi bạn kịp để ý.'],

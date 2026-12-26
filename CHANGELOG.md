@@ -1,4 +1,13 @@
 # Changelog
+## 1.10.0 — 2026-12-25
+
+- 3D brain rebuilt to real proportions: about 17 cm long, 14 cm wide and 10 cm tall (it was too tall and narrow). The frontal lobe now has its own underside, the temporal lobe hangs below it with a temporal pole, the folds are narrow winding grooves between rounded ridges, and the brainstem is one turned shape (midbrain, pons, medulla) instead of a cylinder and a ball.
+- Left and right corrected. The model was a mirror image: the hemisphere labelled "left" was drawn as a right hemisphere. Left is now on the viewer's right when the brain is seen from the front, the language areas sit on the true left, and the L/R letters of the orientation gizmo were swapped to match.
+- Live brain: the cortex is a clear, cool glass shell, so the deep structures and the activity glow read cleanly.
+- New pictures, all rendered from the site's own 3D model: the home page shows the model instead of the glowing outline; the side-view maps of the Language class and the Programming brain use a side render in place of the hand-drawn blob, with the areas placed on the right gyri; the logo, favicon, app icons and sharing image use a flat drawing traced from the same model.
+- Words explained in place: the first time a technical term appears in a card it gets a dotted underline; tap or hover for the plain-language definition (js/terms.js). The Jargon buster gained 28 entries (lobes, hemisphere, Broca's and Wernicke's areas, insula, receptor, ion, hormone, brain waves, REM sleep, body clock, lesion, replay, fMRI, stroke and more) and is sorted alphabetically in both languages.
+- Plainer wording: view buttons say "Left side", "From above", "Cut in half" (the anatomical word stays in the tooltip); the orientation key says front, back, top, bottom; a few stiff Vietnamese phrases were rewritten.
+- Phones: the whole 3D brain stays in view on narrow screens.
 ## 1.9.0 — 2026-12-25
 
 - Content review of all 15 lessons, the quiz, the glossary, the "Did you know" facts, the brain map and the 32 live-brain scenarios, in English and Vietnamese: about 60 statements tightened where the text said more than the evidence does (see docs/REVIEW.md). Examples: adult neurogenesis in humans is described as debated; the "sleep washes the brain" and "synapses shrink at night" findings are marked as mouse studies; the weeks-long delay of antidepressants is given as the leading explanation, not a fact; meditation no longer claims a thicker cortex; the caffeine example now matches its half-life (noon coffee, a quarter left at 23:00); meal satiety hormones are CCK, GLP-1 and PYY, not leptin.

@@ -616,9 +616,37 @@ const GLOSSARY=tr('GLOSSARY',[
  ['Synapse','The tiny gap (20 nm) where one neuron passes a chemical message to the next. About 100 trillion in a human brain. Learning changes their strength.'],
  ['Thalamus','Egg-shaped relay in the centre of the brain; almost all sensory information passes through it on the way to the cortex.'],
  ['Threshold','The membrane voltage (about −50 mV) at which a neuron fires a spike.'],
- ['Working memory','The handful of items you can hold in mind right now, kept alive by activity in prefrontal cortex. Lasts seconds.']
+ ['Working memory','The handful of items you can hold in mind right now, kept alive by activity in prefrontal cortex. Lasts seconds.'],
+ ['Lobes of the brain','The four big regions of each half of the cortex: frontal (planning, movement, speech), parietal (touch, space, attention), occipital (vision) and temporal (hearing, memory, meaning).'],
+ ['Hemisphere','One half of the brain, left or right. The two halves look alike and work together through a thick cable, the corpus callosum. In most people language sits mainly in the left one.'],
+ ['Motor cortex','The strip of cortex at the back of the frontal lobe that sends the commands for voluntary movement. Each body part has its own patch; hands and mouth get the most space.'],
+ ['Somatosensory cortex','The strip of cortex just behind the motor cortex that receives touch, temperature, pain and body position from the skin and muscles.'],
+ ['Broca’s area','A patch in the left frontal lobe that builds sentences and plans the movements of speech. Damage makes speech slow and broken while understanding stays.'],
+ ['Wernicke’s area','A patch at the back of the left temporal lobe that links the sounds of words to their meaning. Damage leaves fluent speech that makes little sense.'],
+ ['Insula','A fold of cortex hidden deep inside the side of the brain. It reads signals from inside the body (heartbeat, gut, pain) and turns them into feelings such as disgust or "something is wrong".'],
+ ['Anterior cingulate','A band of cortex on the inner surface of the frontal lobe. It notices mistakes and conflicts and calls for more attention.'],
+ ['Corpus callosum','The thick bundle of about 200 million nerve fibres that connects the left and right halves of the brain.'],
+ ['Spinal cord','The cable of nerve tissue inside the backbone that carries messages between the brain and the body and runs simple reflexes on its own.'],
+ ['Striatum','The entry gate of the basal ganglia. It learns which actions paid off, using dopamine, and turns repeated actions into habits.'],
+ ['VTA (ventral tegmental area)','A small group of cells in the upper brainstem that makes dopamine and sends it to the reward and planning areas.'],
+ ['Receptor','A protein on the surface of a cell that a chemical messenger fits into, like a key in a lock. When the key fits, the cell responds.'],
+ ['Vesicle','A tiny bubble inside the sending end of a synapse, filled with a few thousand messenger molecules. A spike makes it burst open into the gap.'],
+ ['EPSP / IPSP','The small, brief change in voltage that one incoming message causes. An EPSP pushes the cell toward firing; an IPSP pushes it away. Many must add up before the cell fires.'],
+ ['Interneuron','A small local neuron, usually inhibitory, that connects neighbouring cells. Interneurons act as the brakes and set the rhythm of a circuit.'],
+ ['Ion','An atom carrying an electric charge, such as sodium (Na⁺), potassium (K⁺), calcium (Ca²⁺) or chloride (Cl⁻). The electricity of the brain is ions moving in and out of cells.'],
+ ['Hormone','A chemical messenger carried in the blood. It acts more slowly than a nerve signal but reaches the whole body. Examples: cortisol, adrenaline, melatonin.'],
+ ['Brain waves','Rhythms made when millions of neurons fire in step, seen on an EEG. From slow to fast: delta (deep sleep), theta (drowsy, memory), alpha (relaxed), beta (active thinking), gamma (intense focus).'],
+ ['REM sleep','The stage of sleep with rapid eye movements and vivid dreams. The brain is almost as active as when awake while the body is switched off. Important for emotion and for linking ideas.'],
+ ['Body clock (circadian rhythm)','The roughly 24-hour cycle that makes you sleepy at night and alert by day. It is set by a tiny group of cells in the hypothalamus and adjusted by daylight.'],
+ ['Adenosine','A chemical that builds up in the brain the longer you stay awake and makes you feel sleepy. Sleep clears it; caffeine blocks its receptors.'],
+ ['Melatonin','The "it is night" hormone, released in the evening by the pineal gland. Bright light, especially from screens, delays it.'],
+ ['Lesion','An area of damaged tissue, for example after a stroke or an injury. Studying what is lost after a lesion shows what that part of the brain does.'],
+ ['Replay','The fast re-running of a recent experience by the hippocampus during rest and sleep. It is how a new memory is taught to the cortex.'],
+ ['Executive control','The set of skills run mainly by the prefrontal cortex: holding a goal in mind, planning, switching between tasks and stopping an impulse.'],
+ ['fMRI','Functional magnetic resonance imaging: a scanner that shows which brain areas use more oxygen-rich blood, a slow, indirect sign of activity.'],
+ ['Stroke','Sudden damage to part of the brain because its blood supply is blocked or a vessel bursts. What is lost depends on where it happens.']
 ]);
-function renderGlossary(container,filter){ const f=(filter||'').trim().toLowerCase(); container.innerHTML=GLOSSARY.filter(([t,d])=>!f||t.toLowerCase().includes(f)||d.toLowerCase().includes(f)).map(([t,d])=>`<div class="gterm"><b>${t}</b><br><span>${d}</span></div>`).join('')||'<p style="color:var(--muted)">No match. Try a shorter word.</p>'; }
+function renderGlossary(container,filter){ const f=(filter||'').trim().toLowerCase(); container.innerHTML=GLOSSARY.slice().sort((x,y)=>x[0].localeCompare(y[0],LANG)).filter(([t,d])=>!f||t.toLowerCase().includes(f)||d.toLowerCase().includes(f)).map(([t,d])=>`<div class="gterm"><b>${t}</b><br><span>${d}</span></div>`).join('')||'<p style="color:var(--muted)">No match. Try a shorter word.</p>'; }
 applyI18N('late'); renderGlossary($('glossary')); $('glossSearch').addEventListener('input',e=>renderGlossary($('glossary'),e.target.value));
 renderGlossary($('jargonList')); $('jargonSearch').addEventListener('input',e=>renderGlossary($('jargonList'),e.target.value));
 $('jargonBtn').addEventListener('click',()=>{ const d=$('jargonDrawer'); d.classList.toggle('open'); if(d.classList.contains('open')) $('jargonSearch').focus(); });
@@ -683,8 +711,11 @@ function findCheck(id){ if(!find.active||!find.target) return; const ok=id===fin
 
 // ============================================================ LANGUAGE CLASS
 // --- 1. timeline ---
-const LAREAS=tr('LAREAS',{pfc:{n:'Prefrontal cortex',sub:'effort, working memory',x:150,y:150},broca:{n:'Broca’s area',sub:'assembles speech',x:228,y:212},motor:{n:'Motor cortex',sub:'mouth and tongue',x:280,y:120},bg:{n:'Basal ganglia',sub:'automatic habits',x:300,y:195,deep:true},a1:{n:'Auditory cortex',sub:'hears the sounds',x:322,y:250},wern:{n:'Wernicke’s area',sub:'meaning',x:398,y:238},hip:{n:'Hippocampus',sub:'new memories',x:345,y:292,deep:true},v1:{n:'Visual cortex',sub:'reading',x:522,y:205},cb:{n:'Cerebellum',sub:'corrects errors',x:470,y:330}});
-const LCONN=[['a1','wern','M 322 250 C 350 230 370 232 398 238'],['wern','broca','M 398 238 C 360 160 280 160 228 212'],['broca','motor','M 228 212 C 240 170 260 140 280 120'],['pfc','broca','M 150 150 C 180 170 200 195 228 212'],['bg','motor','M 300 195 C 295 165 290 140 280 120'],['bg','broca','M 300 195 C 275 205 250 212 228 212'],['motor','cb','M 280 120 C 420 90 500 200 470 330'],['cb','motor','M 470 330 C 380 300 300 230 280 120'],['wern','hip','M 398 238 C 380 265 365 280 345 292'],['hip','wern','M 345 292 C 370 290 390 265 398 238'],['v1','wern','M 522 205 C 480 215 440 230 398 238'],['a1','hip','M 322 250 C 330 270 338 280 345 292']];
+const LAREAS=tr('LAREAS',{pfc:{n:'Prefrontal cortex',sub:'effort, working memory',x:160,y:98},broca:{n:'Broca’s area',sub:'assembles speech',x:212,y:180},motor:{n:'Motor cortex',sub:'mouth and tongue',x:282,y:96},bg:{n:'Basal ganglia',sub:'automatic habits',x:318,y:168,deep:true},a1:{n:'Auditory cortex',sub:'hears the sounds',x:380,y:214},wern:{n:'Wernicke’s area',sub:'meaning',x:446,y:166},hip:{n:'Hippocampus',sub:'new memories',x:296,y:246,deep:true},v1:{n:'Visual cortex',sub:'reading',x:536,y:172},cb:{n:'Cerebellum',sub:'corrects errors',x:470,y:296}});
+// Side-view maps (Language class, Programming brain): the picture is a render of this site's own 3D model; arcs are drawn between area centres.
+const SIDE_IMG={href:'img/brain-side.webp',x:78,y:3,width:484,height:395};
+function mapArc(A,B,k){ const mx=(A.x+B.x)/2, my=(A.y+B.y)/2, dx=B.x-A.x, dy=B.y-A.y; return `M ${A.x} ${A.y} Q ${(mx-dy*k).toFixed(0)} ${(my+dx*k).toFixed(0)} ${B.x} ${B.y}`; }
+const LCONN=[['a1','wern',-0.2],['wern','broca',0.28],['broca','motor',-0.15],['pfc','broca',0.15],['bg','motor',0.15],['bg','broca',0.15],['motor','cb',-0.3],['cb','motor',-0.12],['wern','hip',0.15],['hip','wern',0.15],['v1','wern',0.15],['a1','hip',0.2]].map(([a,b,k])=>[a,b,mapArc(LAREAS[a],LAREAS[b],k)]);
 const STAGES=tr('STAGES',[
  {t:'Day 1 · first contact',text:'Everything is slow and effortful. The prefrontal cortex runs at full power to hold strange sounds in working memory. The auditory cortex has no categories for the new sounds yet (two different sounds may be heard as one). The hippocampus records every word as a new event. Speech comes out clumsy: Broca’s area and the mouth muscles have no programme for these movements.',
   kid:'For students: your brain is cutting a brand-new path through a forest. It is slow because the path does not exist yet, not because you are bad at it.',
@@ -709,17 +740,13 @@ const METERS=tr('METERS',[['effort','Mental effort','#ff6b81'],['speed','Speed o
 let stageI=0, stageTimer=null;
 (function buildLangSvg(){ const s=$('langSvg'); const NS='http://www.w3.org/2000/svg'; const el=(t,a)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
   const defs=el('defs',{}); defs.innerHTML='<filter id="glow"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'; s.appendChild(defs);
-  s.appendChild(el('path',{d:'M 95 230 C 60 180 80 90 170 70 C 230 40 330 40 400 65 C 480 85 560 130 560 200 C 560 250 525 285 475 295 C 445 325 400 330 372 318 C 335 332 270 334 232 312 C 172 322 110 290 95 230 Z',fill:'#131a2b',stroke:'#3b4a6b','stroke-width':'2'}));
-  s.appendChild(el('path',{d:'M 440 300 C 480 292 520 305 530 330 C 535 355 500 372 462 366 C 435 360 425 330 440 300 Z',fill:'#131a2b',stroke:'#3b4a6b','stroke-width':'2'}));
-  s.appendChild(el('path',{d:'M 400 318 L 430 322 L 428 385 L 404 385 Z',fill:'#131a2b',stroke:'#3b4a6b','stroke-width':'2'}));
-  s.appendChild(el('path',{d:'M 150 250 C 230 228 320 218 405 214',fill:'none',stroke:'#2a3550','stroke-width':'3','stroke-linecap':'round'}));
-  s.appendChild(el('path',{d:'M 300 70 C 292 130 283 180 272 216',fill:'none',stroke:'#2a3550','stroke-width':'3','stroke-linecap':'round'}));
+  s.appendChild(el('image',Object.assign({class:'sideimg',preserveAspectRatio:'xMidYMid meet'},SIDE_IMG)));
   const t=el('text',{x:30,y:385,class:'sub'}); t.textContent=(T&&T.ui&&T.ui.svgAxis)||'front ←   left hemisphere, side view   → back'; s.appendChild(t);
   const cg=el('g',{id:'lconn'}); s.appendChild(cg); LCONN.forEach((c,i)=>{ cg.appendChild(el('path',{id:'lc'+i,d:c[2],fill:'none',stroke:'#4fc3f7','stroke-width':'1','stroke-opacity':'0.5','stroke-linecap':'round'})); });
   const pg=el('g',{id:'lparts'}); s.appendChild(pg);
   const ag=el('g',{id:'lareas'}); s.appendChild(ag);
   for(const id in LAREAS){ const a=LAREAS[id]; const c=el('circle',{id:'la-'+id,cx:a.x,cy:a.y,r:a.deep?13:16,fill:'#ffd166','fill-opacity':'0.3',stroke:a.deep?'#fff':'none','stroke-dasharray':a.deep?'3 3':'','stroke-width':'1.2',filter:'url(#glow)'}); ag.appendChild(c);
-    const l=el('text',{x:a.x,y:a.y+(a.deep?26:28),class:'lbl','text-anchor':'middle'}); l.textContent=a.n; ag.appendChild(l); const l2=el('text',{x:a.x,y:a.y+(a.deep?38:40),class:'sub','text-anchor':'middle'}); l2.textContent=a.sub; ag.appendChild(l2); }
+    const l=el('text',{x:a.x,y:a.up?a.y-30:a.y+(a.deep?26:28),class:'lbl','text-anchor':'middle'}); l.textContent=a.n; ag.appendChild(l); const l2=el('text',{x:a.x,y:a.up?a.y-18:a.y+(a.deep?38:40),class:'sub','text-anchor':'middle'}); l2.textContent=a.sub; ag.appendChild(l2); }
   $('stageBtns').innerHTML=STAGES.map((st,i)=>`<button data-i="${i}">${st.t.split(' · ')[0]}</button>`).join(''); $('stageBtns').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>showStage(+b.dataset.i)));
   $('meters').innerHTML=METERS.map(([k,n,col])=>`<div class="meter"><span>${n}</span><div class="track"><div class="fill" id="mt_${k}" style="background:${col};width:0"></div></div><span class="val" id="mv_${k}"></span></div>`).join('');
 })();
@@ -774,8 +801,8 @@ $('presentBtn').addEventListener('click',()=>{ const on=document.body.classList.
 document.addEventListener('fullscreenchange',()=>{ if(!document.fullscreenElement&&document.body.classList.contains('present')){ document.body.classList.remove('present'); $('presentBtn').textContent='🖥 Presentation mode'; } });
 
 // ============================================================ PROGRAMMING BRAIN
-const CAREAS={dlpfc:{n:'Dorsolateral prefrontal',sub:'working memory, planning',x:160,y:140},ifg:{n:'Inferior frontal (BA 44/47)',sub:'syntax, chunking',x:232,y:212},sma:{n:'Premotor / SMA (BA 6)',sub:'sequencing steps',x:300,y:92},acc:{n:'Anterior cingulate',sub:'error and conflict monitoring',x:250,y:135,deep:true},bg:{n:'Basal ganglia / dopamine',sub:'reward, habit',x:305,y:188,deep:true},ins:{n:'Insula',sub:'"something is wrong"',x:335,y:228,deep:true},mtg:{n:'Middle temporal (BA 21)',sub:'meaning of identifiers',x:395,y:258,},ipl:{n:'Inferior parietal (BA 40)',sub:'integrating symbols, attention',x:430,y:150},spatial:{n:'Right parietal (far side)',sub:'spatial reasoning',x:490,y:110,deep:true},v1:{n:'Visual cortex',sub:'reading the screen',x:525,y:210},hip:{n:'Hippocampus',sub:'new memories',x:350,y:292,deep:true},dmn:{n:'Default mode (medial)',sub:'mind-wandering',x:330,y:55,deep:true}};
-const CCONN=[['v1','mtg','M 525 210 C 480 240 440 255 395 258'],['v1','ipl','M 525 210 C 500 180 470 160 430 150'],['mtg','ifg','M 395 258 C 340 200 290 200 232 212'],['ipl','dlpfc','M 430 150 C 350 100 240 100 160 140'],['ifg','dlpfc','M 232 212 C 210 190 185 165 160 140'],['dlpfc','sma','M 160 140 C 200 100 250 90 300 92'],['acc','dlpfc','M 250 135 C 220 130 190 135 160 140'],['ins','acc','M 335 228 C 300 200 270 165 250 135'],['bg','dlpfc','M 305 188 C 260 180 200 165 160 140'],['hip','mtg','M 350 292 C 370 280 385 270 395 258'],['mtg','hip','M 395 258 C 380 275 365 285 350 292'],['spatial','ipl','M 490 110 C 470 120 450 135 430 150'],['dlpfc','dmn','M 160 140 C 220 80 280 60 330 55']];
+const CAREAS={dlpfc:{n:'Dorsolateral prefrontal',sub:'working memory, planning',x:164,y:92},ifg:{n:'Inferior frontal (BA 44/47)',sub:'syntax, chunking',x:196,y:184},sma:{n:'Premotor / SMA (BA 6)',sub:'sequencing steps',x:286,y:50},acc:{n:'Anterior cingulate',sub:'error and conflict monitoring',x:258,y:124,deep:true},bg:{n:'Basal ganglia / dopamine',sub:'reward, habit',x:356,y:196,deep:true},ins:{n:'Insula',sub:'"something is wrong"',x:268,y:238,deep:true},mtg:{n:'Middle temporal (BA 21)',sub:'meaning of identifiers',x:452,y:236},ipl:{n:'Inferior parietal (BA 40)',sub:'integrating symbols, attention',x:434,y:138},spatial:{n:'Right parietal (far side)',sub:'spatial reasoning',x:476,y:74,deep:true},v1:{n:'Visual cortex',sub:'reading the screen',x:536,y:172},hip:{n:'Hippocampus',sub:'new memories',x:352,y:268,deep:true},dmn:{n:'Default mode (medial)',sub:'mind-wandering',x:392,y:42,up:true,deep:true}};
+const CCONN=[['v1','mtg',-0.15],['v1','ipl',0.15],['mtg','ifg',0.22],['ipl','dlpfc',0.22],['ifg','dlpfc',-0.15],['dlpfc','sma',0.2],['acc','dlpfc',0.15],['ins','acc',-0.15],['bg','dlpfc',0.15],['hip','mtg',-0.18],['mtg','hip',-0.18],['spatial','ipl',0.15],['dlpfc','dmn',0.3]].map(([a,b,k])=>[a,b,mapArc(CAREAS[a],CAREAS[b],k)]);
 const CSTATES={
  read:{novice:{t:'Reading and tracing code · novice',text:'The executive network (dorsolateral prefrontal + inferior parietal) runs near capacity holding variable values; the inferior frontal and middle temporal regions decode identifiers and syntax; premotor areas simulate execution. Activation is high and widespread, and the hippocampus is busy storing the example.',feel:'The student feels: "I have to keep everything in my head at once." Load rises with every extra variable and every unfamiliar name.',act:{dlpfc:.95,ifg:.8,sma:.6,acc:.5,bg:.3,ins:.3,mtg:.8,ipl:.85,spatial:.4,v1:.9,hip:.7,dmn:.1},conn:[2,2,2.5,3,2.5,2,1.5,1,1,2,2,1,0.5],load:[75,55,60],ev:'Siegmund et al. 2014; Ivanova et al. 2020; Peitek et al. 2021.'},
         expert:{t:'Reading and tracing code · expert',text:'The same code produces much lower activation: beacons guide the eyes, chunks replace lines, and the language regions process code almost like familiar prose. Prefrontal cortex is only lightly engaged.',feel:'The expert feels: "a filter, then a sum, then a print". Nothing to hold, just to recognise.',act:{dlpfc:.45,ifg:.55,sma:.35,acc:.3,bg:.5,ins:.35,mtg:.6,ipl:.55,spatial:.3,v1:.8,hip:.25,dmn:.15},conn:[2.5,2,3,1.5,2,1,1,1,2,0.8,0.8,0.8,0.5],load:[30,15,25],ev:'Siegmund et al. 2017 (neural efficiency); Floyd et al. 2017 (code becomes language-like).'}},
@@ -790,16 +817,12 @@ const CSTATES={
 };
 (function buildCodeSvg(){ const s=$('codeSvg'); const NS='http://www.w3.org/2000/svg'; const el=(t,a)=>{ const e=document.createElementNS(NS,t); for(const k in a) e.setAttribute(k,a[k]); return e; };
   const defs=el('defs',{}); defs.innerHTML='<filter id="glow2"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'; s.appendChild(defs);
-  s.appendChild(el('path',{d:'M 95 230 C 60 180 80 90 170 70 C 230 40 330 40 400 65 C 480 85 560 130 560 200 C 560 250 525 285 475 295 C 445 325 400 330 372 318 C 335 332 270 334 232 312 C 172 322 110 290 95 230 Z',fill:'#131a2b',stroke:'#3b4a6b','stroke-width':'2'}));
-  s.appendChild(el('path',{d:'M 440 300 C 480 292 520 305 530 330 C 535 355 500 372 462 366 C 435 360 425 330 440 300 Z',fill:'#131a2b',stroke:'#3b4a6b','stroke-width':'2'}));
-  s.appendChild(el('path',{d:'M 400 318 L 430 322 L 428 385 L 404 385 Z',fill:'#131a2b',stroke:'#3b4a6b','stroke-width':'2'}));
-  s.appendChild(el('path',{d:'M 150 250 C 230 228 320 218 405 214',fill:'none',stroke:'#2a3550','stroke-width':'3','stroke-linecap':'round'}));
-  s.appendChild(el('path',{d:'M 300 70 C 292 130 283 180 272 216',fill:'none',stroke:'#2a3550','stroke-width':'3','stroke-linecap':'round'}));
+  s.appendChild(el('image',Object.assign({class:'sideimg',preserveAspectRatio:'xMidYMid meet'},SIDE_IMG)));
   const t=el('text',{x:30,y:385,class:'sub'}); t.textContent='front ←   left hemisphere, side view (dashed = deep or far side)   → back'; s.appendChild(t);
   const cg=el('g',{}); s.appendChild(cg); CCONN.forEach((c,i)=>cg.appendChild(el('path',{id:'cc'+i,d:c[2],fill:'none',stroke:'#4fc3f7','stroke-width':'1','stroke-opacity':'0.5','stroke-linecap':'round'})));
   const pg=el('g',{id:'cparts'}); s.appendChild(pg); const ag=el('g',{}); s.appendChild(ag);
   for(const id in CAREAS){ const a=CAREAS[id]; ag.appendChild(el('circle',{id:'ca-'+id,cx:a.x,cy:a.y,r:a.deep?13:16,fill:'#ffd166','fill-opacity':'0.3',stroke:a.deep?'#fff':'none','stroke-dasharray':a.deep?'3 3':'','stroke-width':'1.2',filter:'url(#glow2)'}));
-    const l=el('text',{x:a.x,y:a.y+(a.deep?26:28),class:'lbl','text-anchor':'middle'}); l.textContent=a.n; ag.appendChild(l); const l2=el('text',{x:a.x,y:a.y+(a.deep?38:40),class:'sub','text-anchor':'middle'}); l2.textContent=a.sub; ag.appendChild(l2); }
+    const l=el('text',{x:a.x,y:a.up?a.y-30:a.y+(a.deep?26:28),class:'lbl','text-anchor':'middle'}); l.textContent=a.n; ag.appendChild(l); const l2=el('text',{x:a.x,y:a.up?a.y-18:a.y+(a.deep?38:40),class:'sub','text-anchor':'middle'}); l2.textContent=a.sub; ag.appendChild(l2); }
   $('ctMeters').innerHTML=[['intr','Intrinsic load','#ff8a65'],['extr','Extraneous load','#ff6b81'],['germ','Germane load (learning)','#66d9a8']].map(([k,n,col])=>`<div class="meter"><span>${n}</span><div class="track"><div class="fill" id="ct_${k}" style="background:${col};width:0"></div></div><span class="val" id="ctv_${k}"></span></div>`).join('');
 })();
 function showCodeState(){ const st=CSTATES[$('ctTask').value][$('ctLevel').value]; $('ctTitle').textContent=st.t; $('ctText').textContent=st.text; $('ctFeel').textContent=st.feel; $('ctEvidence').textContent='Evidence: '+st.ev;
@@ -838,7 +861,7 @@ neuronRun();
 window.addEventListener('resize',()=>{ if(activeTab==='neuron') renderNeuron(); if(activeTab==='start') drawFigures(); if(activeTab==='lang'&&typeof runSim==='function') runSim(); if(activeTab==='code'&&typeof runCE==='function') runCE(); stdpDraw(); });
 
 // ============================================================ v1.0 PROFESSIONAL LAYER: version, deep links, shortcuts, export, about, paper links
-const APP_VERSION='1.9.0';
+const APP_VERSION='1.10.0';
 const TAB_KEYS=['start','neuron','synapse','network','brain','live','lang','code','quiz','bench'];
 function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+name+'"]'); if(b) b.click(); }
 (function tabsPro(){
