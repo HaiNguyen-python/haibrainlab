@@ -100,7 +100,7 @@
   catch (e) { return; } // very old browsers: no inline explanations, the Jargon buster still works
 
   var ROOTS = ['tab-start', 'tab-neuron', 'tab-synapse', 'tab-network', 'tab-brain', 'tab-live', 'tab-lang'];
-  var SKIP = 'script,style,h1,h2,h3,button,select,option,label,input,textarea,svg,canvas,code,pre,a,summary,output,.gl,.gterm,.nogl,.readout,.pill,.meter,.lbl3d,.chem,.hero,.toc,.quiz,.bchips,.tbl th,#legend3d,#tip3d';
+  var SKIP = 'script,style,h1,h2,h3,button,select,option,label,input,textarea,svg,canvas,code,pre,a,summary,output,.gl,.gterm,.nogl,.readout,.pill,.meter,.lbl3d,.chem,.hero,.toc,.quiz,.bchips,.tbl th,#legend3d,#tip3d,#liveOverlay';
   var BLOCK = '.card,.lesson,details,aside,.try,.take,.micro';
 
   function linkIn(root) {

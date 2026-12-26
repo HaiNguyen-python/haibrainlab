@@ -1,4 +1,7 @@
 # Changelog
+## 1.10.1 — 2026-12-26
+
+- Live brain: the caption over the 3D view broke into one word per line where a term was underlined. Underlined terms now always stay in the line, and the caption is left without underlines.
 ## 1.10.0 — 2026-12-25
 
 - 3D brain rebuilt to real proportions: about 17 cm long, 14 cm wide and 10 cm tall (it was too tall and narrow). The frontal lobe now has its own underside, the temporal lobe hangs below it with a temporal pole, the folds are narrow winding grooves between rounded ridges, and the brainstem is one turned shape (midbrain, pons, medulla) instead of a cylinder and a ball.
