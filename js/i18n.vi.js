@@ -5,6 +5,7 @@
 window.I18N = window.I18N || {};
 window.I18N.vi = {
 ui: {
+  docTitle:'HaiBrainLab · Khoa học thần kinh tương tác: xem bộ não học như thế nào',
   footAbout:'Giới thiệu &amp; phương pháp', footPart:'thuộc', footCoding:'Học lập trình', footSource:'Mã nguồn (MIT)', footLocal:'Mọi thứ chạy ngay trong trình duyệt của bạn; không thu thập dữ liệu nào.',
   svgAxis:'trước ←   bán cầu trái, nhìn từ bên   → sau',
   synStrength:'độ mạnh của khớp',
@@ -71,6 +72,7 @@ html: {
   'homeCta':'<button class="btn hero-btn primary" data-go="lessons">▶ Bắt đầu 15 bài học</button><button class="btn hero-btn" data-go="live">🧠 Xem bộ não hoạt động</button><button class="btn hero-btn ghost" data-go="bench">🔬 Bàn nghiên cứu</button>',
   'homeStats':'<li><b>15</b><span>bài cho người mới</span></li><li><b>32</b><span>kịch bản não 3D</span></li><li><b>9</b><span>công cụ nghiên cứu</span></li><li><b>EN · VI</b><span>hai ngôn ngữ</span></li>',
   'homePaths':'<button class="hero-path" data-go="lessons"><b>🎒 Học sinh, sinh viên và người tò mò</b><span>Mười lăm bài ngắn, phần tra thuật ngữ và bài trắc nghiệm. Không cần kiến thức nền: bắt đầu từ Bài 1.</span></button><button class="hero-path" data-go="lang"><b>🧑‍🏫 Giáo viên</b><span>Cho cả lớp thấy việc luyện tập làm gì với bộ não: thẻ Lớp ngôn ngữ có chế độ trình chiếu và gợi ý bài giảng kèm nguồn.</span></button><button class="hero-path" data-go="bench"><b>🔬 Nhà nghiên cứu</b><span>Hodgkin–Huxley, Brunel 2000, Hopfield, mô hình khuếch tán trôi và nhiều hơn nữa, được kiểm tra với lý thuyết, xuất CSV và Python.</span></button>',
+  'codeLangNote':'Thẻ này dành cho người nghiên cứu về việc dạy lập trình nên được giữ bằng tiếng Anh, theo đúng thuật ngữ và trích dẫn của các bài báo gốc. Các thẻ còn lại đều có tiếng Việt.',
   'footerText':'HaiBrainLab · phòng thí nghiệm thần kinh học tương tác · thuộc <a href="https://haiedutech.com/">HaiEduTech</a> · <a href="https://coding.haiedutech.com/">Học lập trình</a> · <a href="https://github.com/HaiNguyen-python/haibrainlab">Mã nguồn (MIT)</a>',
   // ---------- START HERE ----------
   'progressBox':'', // filled by script

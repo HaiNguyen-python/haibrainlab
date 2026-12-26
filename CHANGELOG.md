@@ -1,4 +1,8 @@
 # Changelog
+## 1.10.2 — 2026-12-26
+
+- Phones: on the Live brain tab the scenario list was wider than the screen in Vietnamese; it now stays inside it.
+- Vietnamese: the browser tab title follows the page language, and the Programming brain tab says why it is kept in English.
 ## 1.10.1 — 2026-12-26
 
 - Live brain: the caption over the 3D view broke into one word per line where a term was underlined. Underlined terms now always stay in the line, and the caption is left without underlines.

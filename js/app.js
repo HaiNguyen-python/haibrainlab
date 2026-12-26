@@ -16,7 +16,7 @@ function applyTextMap(){ if(!T||!T.text) return; const sel='nav button, h1, h2, 
     if(el.title&&T.text[el.title]) el.title=T.text[el.title]; if(el.placeholder&&T.text[el.placeholder]) el.placeholder=T.text[el.placeholder]; });
   // second pass: loose text nodes outside the selector (read-outs, notes, hints). The Programming brain tab stays in English.
   const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT); for(let n=w.nextNode();n;n=w.nextNode()){ const p=n.parentElement; if(!p||p.closest('script,style,textarea,#tab-code')) continue; const k=n.nodeValue.trim(); if(k&&T.text[k]!==undefined) n.nodeValue=n.nodeValue.replace(k,T.text[k]); } }
-function applyI18N(phase){ if(!T) return; document.documentElement.lang=LANG; const map=phase==='early'?T.html:T.late; if(map) for(const id in map){ const el=$(id); if(el) el.innerHTML=map[id]; } if(phase==='early') applyTextMap(); }
+function applyI18N(phase){ if(!T) return; document.documentElement.lang=LANG; const map=phase==='early'?T.html:T.late; if(map) for(const id in map){ const el=$(id); if(el) el.innerHTML=map[id]; } if(phase==='early'){ applyTextMap(); if(T.ui&&T.ui.docTitle) document.title=T.ui.docTitle; } }
 applyI18N('early');
 window.setLang=l=>{ try{ localStorage.setItem('brainlab.lang',l); }catch(e){} try{ const u=new URL(location.href); if(u.searchParams.has('lang')){ u.searchParams.set('lang',l); location.href=u.toString(); return; } }catch(e){} location.reload(); };
 (function langToggle(){ const box=$('langToggle'); if(!box) return; box.querySelectorAll('button').forEach(b=>{ b.classList.toggle('on',b.dataset.lang===LANG); b.addEventListener('click',()=>{ if(b.dataset.lang!==LANG) setLang(b.dataset.lang); }); }); })();
@@ -861,7 +861,7 @@ neuronRun();
 window.addEventListener('resize',()=>{ if(activeTab==='neuron') renderNeuron(); if(activeTab==='start') drawFigures(); if(activeTab==='lang'&&typeof runSim==='function') runSim(); if(activeTab==='code'&&typeof runCE==='function') runCE(); stdpDraw(); });
 
 // ============================================================ v1.0 PROFESSIONAL LAYER: version, deep links, shortcuts, export, about, paper links
-const APP_VERSION='1.10.1';
+const APP_VERSION='1.10.2';
 const TAB_KEYS=['start','neuron','synapse','network','brain','live','lang','code','quiz','bench'];
 function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+name+'"]'); if(b) b.click(); }
 (function tabsPro(){
