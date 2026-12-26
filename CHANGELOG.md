@@ -1,4 +1,7 @@
 # Changelog
+## 1.11.0 — 2026-12-26
+
+- Vietnamese: the Programming brain tab is now translated in full (the five cards, the table of 13 studies, the ten task descriptions, the region labels of the side-view map, the load bars and the chart). Study names and the reading list stay as published. The line that said the tab was kept in English is gone.
 ## 1.10.2 — 2026-12-26
 
 - Phones: on the Live brain tab the scenario list was wider than the screen in Vietnamese; it now stays inside it.

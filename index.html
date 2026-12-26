@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HaiBrainLab","url":"https://brain.haiedutech.com/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","inLanguage":["en","vi"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"description":"Interactive neuroscience simulator: neurons, synapses, spiking networks, a 3D brain map, live brain scenarios and research tools.","author":{"@type":"Person","name":"Nguyen Tran Thanh Hai"},"publisher":{"@type":"Organization","name":"HaiEduTech","url":"https://haiedutech.com/"},"license":"https://opensource.org/licenses/MIT"}</script>
-<link rel="stylesheet" href="css/app.css?v=1.10.2">
+<link rel="stylesheet" href="css/app.css?v=1.11.0">
 </head>
 <body>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap">
@@ -793,9 +793,8 @@
 <!-- ============ PROGRAMMING BRAIN ============ -->
 <section class="tab" id="tab-code">
   <div>
-    <div class="card">
+    <div class="card" id="codeIntro">
       <h2>How the brain operates when students learn programming</h2>
-      <p id="codeLangNote" class="langnote"></p>
       <p class="lead">A research view for computing education. Everything here is built from published neuroimaging and cognitive-science studies of programmers (listed in section 4), translated into the same brain model used in the rest of the app. Where the app goes beyond the evidence, it says so.</p>
       <div class="keyfacts">
         <div><b>Code is not read by a "maths area".</b><span>Comprehension recruits the general-purpose executive (multiple-demand) network: dorsolateral prefrontal and parietal cortex, with left inferior frontal and middle temporal regions for identifiers and structure.</span></div>
@@ -807,7 +806,7 @@
 
     <div class="card" id="code3d">
       <h2>1 · Watch it in 3D</h2>
-      <p class="lead">Five scenarios on the live brain, built from the studies below. Each step names the regions, the signal and what the student experiences.</p>
+      <p class="lead" id="code3dLead">Five scenarios on the live brain, built from the studies below. Each step names the regions, the signal and what the student experiences.</p>
       <div class="row">
         <button class="btn primary" data-scn="code_read">Reading code (novice)</button>
         <button class="btn primary" data-scn="code_debug">Hunting a bug</button>
@@ -841,12 +840,12 @@
           <p id="ctEvidence" style="font-size:12.5px;color:var(--muted);margin-top:8px"></p>
         </div>
       </div>
-      <p style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Activation levels are a qualitative synthesis of the studies in section 4, not measured values. Load bars follow cognitive load theory: intrinsic (the task itself), extraneous (presentation and distraction), germane (schema building).</p>
+      <p id="codeNetNote" style="font-size:12.5px;color:var(--muted);margin:8px 0 0">Activation levels are a qualitative synthesis of the studies in section 4, not measured values. Load bars follow cognitive load theory: intrinsic (the task itself), extraneous (presentation and distraction), germane (schema building).</p>
     </div>
 
     <div class="card" id="codeEasy">
       <h2>3 · The cost of easy answers: a model to think with</h2>
-      <p class="lead">Four ways a student can meet the same exercise. The model combines the generation effect, the testing effect, desirable difficulty and productive failure into one estimate of how much gets encoded, how it fades, and how confident the student feels. It is a set of hypotheses to test, not data.</p>
+      <p class="lead" id="codeEasyLead">Four ways a student can meet the same exercise. The model combines the generation effect, the testing effect, desirable difficulty and productive failure into one estimate of how much gets encoded, how it fades, and how confident the student feels. It is a set of hypotheses to test, not data.</p>
       <div class="row">
         <div class="ctl"><label>Exercise difficulty for this student <output id="ceD_o"></output></label><input type="range" id="ceD" min="1" max="5" step="0.5" value="3"></div>
         <div class="ctl"><label>Prior knowledge <output id="ceP_o"></output></label><input type="range" id="ceP" min="0" max="1" step="0.05" value="0.4"></div>
@@ -854,7 +853,7 @@
       </div>
       <div id="ceBars" class="grid2" style="margin-top:8px"></div>
       <canvas id="ceChart" height="230" style="margin-top:8px"></canvas>
-      <div class="try" style="margin-top:8px"><b>Reading the model.</b> Giving the full answer maximises immediate performance and confidence and minimises retention: the student recognises instead of generates, so the hippocampus has little to encode and dopamine has no prediction error to tag. A hint after a genuine attempt keeps most of the generation while preventing the unproductive-struggle collapse that appears when the task is far too hard. The gap between confidence and one-week recall is the "illusion of competence" that answer-first learners show.</div>
+      <div class="try" id="codeEasyRead" style="margin-top:8px"><b>Reading the model.</b> Giving the full answer maximises immediate performance and confidence and minimises retention: the student recognises instead of generates, so the hippocampus has little to encode and dopamine has no prediction error to tag. A hint after a genuine attempt keeps most of the generation while preventing the unproductive-struggle collapse that appears when the task is far too hard. The gap between confidence and one-week recall is the "illusion of competence" that answer-first learners show.</div>
     </div>
 
     <div class="card lesson" id="codeEvidence">
@@ -929,7 +928,7 @@
         <li>Bjork &amp; Bjork (2011). Making things hard on yourself, but in a good way.</li>
       </ul>
       <h3>Caveats</h3>
-      <p style="font-size:12.5px;color:var(--muted)">Neuroimaging of programming is a young field with small samples, mostly short snippets and adult participants. Region labels here are approximate (Brodmann areas as reported by the authors). The simulations encode hypotheses, not findings.</p>
+      <p id="codeCaveat" style="font-size:12.5px;color:var(--muted)">Neuroimaging of programming is a young field with small samples, mostly short snippets and adult participants. Region labels here are approximate (Brodmann areas as reported by the authors). The simulations encode hypotheses, not findings.</p>
     </div>
   </aside>
 </section>
@@ -955,14 +954,15 @@
 </main>
 <footer id="footerText">HaiBrainLab · an interactive neuroscience simulator · part of <a href="https://haiedutech.com/">HaiEduTech</a> · <a href="https://coding.haiedutech.com/">Coding lab</a> · <a href="https://github.com/HaiNguyen-python/haibrainlab">Source code (MIT)</a></footer>
 
-<script src="js/i18n.vi.js?v=1.10.2"></script>
-<script src="js/i18n.vi.lessons.js?v=1.10.2"></script>
-<script src="js/i18n.vi.scenarios.js?v=1.10.2"></script>
-<script src="js/app.js?v=1.10.2"></script>
-<script src="js/i18n.vi.bench.js?v=1.10.2"></script>
-<script src="js/bench.js?v=1.10.2"></script>
-<script src="js/icons.js?v=1.10.2"></script>
-<script src="js/terms.js?v=1.10.2"></script>
+<script src="js/i18n.vi.js?v=1.11.0"></script>
+<script src="js/i18n.vi.lessons.js?v=1.11.0"></script>
+<script src="js/i18n.vi.scenarios.js?v=1.11.0"></script>
+<script src="js/i18n.vi.code.js?v=1.11.0"></script>
+<script src="js/app.js?v=1.11.0"></script>
+<script src="js/i18n.vi.bench.js?v=1.11.0"></script>
+<script src="js/bench.js?v=1.11.0"></script>
+<script src="js/icons.js?v=1.11.0"></script>
+<script src="js/terms.js?v=1.11.0"></script>
 <script>
 // Home hero buttons: jump to the lessons, or open a tab.
 document.querySelectorAll('#homeHero [data-go]').forEach(function (b) {
