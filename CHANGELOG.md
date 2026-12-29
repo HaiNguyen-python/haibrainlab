@@ -1,4 +1,11 @@
 # Changelog
+## 2.0.0 — 2026-12-29
+
+- New name: Interactive Brain Lab.
+- New look, "the brain museum": painted plates for the first page, all 15 lessons and every room; plum ink on blush paper; the simulations and the 3D brain sit in dark aubergine viewports.
+- Start page: a gallery of lessons instead of one very long page. One lesson is open at a time, with its picture, the lessons before and after it, and its own address (#start/l3). Finished lessons are marked and the next one is suggested.
+- The menu fits on one line; the notebook and the library open from the foot of the page on phones.
+- Fonts are served from this site (Bricolage Grotesque, Be Vietnam Pro).
 ## 1.11.0 — 2026-12-26
 
 - Vietnamese: the Programming brain tab is now translated in full (the five cards, the table of 13 studies, the ten task descriptions, the region labels of the side-view map, the load bars and the chart). Study names and the reading list stay as published. The line that said the tab was kept in English is gone.

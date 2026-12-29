@@ -1,4 +1,4 @@
-// HaiBrainLab icons. The interface is written with a few emoji ("📖 Jargon buster"); here each one
+// Interactive Brain Lab icons. The interface is written with a few emoji ("📖 Jargon buster"); here each one
 // is swapped for a line icon drawn in the text's own colour, so the site looks the same on every
 // device and in both languages. The text itself (and its Vietnamese translation) is left as it is.
 // Icon shapes: Lucide (https://lucide.dev), ISC licence.

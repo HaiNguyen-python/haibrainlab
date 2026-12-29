@@ -1,4 +1,4 @@
-// HaiBrainLab — Vietnamese: the Programming brain tab (tab 7). Loaded after i18n.vi.js and before app.js.
+// Interactive Brain Lab — Vietnamese: the Programming brain tab (tab 7). Loaded after i18n.vi.js and before app.js.
 // Headings, buttons, options and labels go through the exact-match `text` dictionary; paragraphs and the
 // evidence cards are replaced by element id (`html`); the task descriptions and region labels are merged
 // into the app's data (`data`). Study names and the reading list stay as published.

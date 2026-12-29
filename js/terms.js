@@ -1,4 +1,4 @@
-// HaiBrainLab — explains technical words where they appear.
+// Interactive Brain Lab — explains technical words where they appear.
 // The first time a glossary term shows up in a card it gets a dotted underline; hovering, tapping or focusing it
 // opens a small box with the plain-language definition from the Jargon buster (GLOSSARY in app.js, in the page language).
 // The table below is aligned with GLOSSARY by position: [key for checking, English spellings, Vietnamese spellings].

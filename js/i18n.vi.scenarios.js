@@ -1,4 +1,4 @@
-// HaiBrainLab — Vietnamese: live-brain scenarios (names, key ideas and step narration). Merged by scenario id and step index.
+// Interactive Brain Lab — Vietnamese: live-brain scenarios (names, key ideas and step narration). Merged by scenario id and step index.
 (function(){ const V=window.I18N.vi; V.data=V.data||{};
 const S={
 learn:{name:'Học một từ mới (ghi một ký ức mới)',take:'Chú ý mở cổng, hồi hải mã kết các mảnh, dopamine gắn thẻ điều quan trọng, và giấc ngủ cùng nhớ lại giãn cách chuyển từ vào vỏ não lâu dài. Để học nhanh hơn: chú ý trọn vẹn, làm cho nó có nghĩa, tự kiểm tra, giãn cách, và ngủ.',steps:[

@@ -1,4 +1,4 @@
-// HaiBrainLab: Vietnamese strings for the research bench (js/bench.js)
+// Interactive Brain Lab: Vietnamese strings for the research bench (js/bench.js)
 window.I18N=window.I18N||{}; window.I18N.vi=window.I18N.vi||{};
 window.I18N.vi.bench={
 title:`Bàn nghiên cứu`,

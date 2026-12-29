@@ -1,4 +1,4 @@
-// HaiBrainLab application script (simulations, lessons, tabs). The 3D module stays inline in index.html so the page also works when opened from a file.
+// Interactive Brain Lab application script (simulations, lessons, tabs). The 3D module stays inline in index.html so the page also works when opened from a file.
 'use strict';
 // ------------------------------------------------------------ utilities
 const $ = id => document.getElementById(id);
@@ -36,17 +36,17 @@ function fitFont(ctx,text,maxW,weight,size,fam,min=8.5){ let s=size; ctx.font=`$
 function plot(c, series, opts){
   const {ctx,w,h}=setupCanvas(c); const o=Object.assign({x0:0,x1:1,y0:-1,y1:1,title:'',xlabel:'',ylabel:'',pad:{l:46,r:12,t:18,b:22},hlines:[],vspans:[],bands:[],annotations:[],cursor:null},opts||{});
   const hasLegend=series.some(s=>s.label); const p=Object.assign({},o.pad); if(hasLegend && h>=120) p.t=Math.max(p.t,34); ctx.clearRect(0,0,w,h);
-  const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#0d1322'); bg.addColorStop(1,'#080b12'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#1f1230'); bg.addColorStop(1,'#160b20'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
   const pw=w-p.l-p.r, ph=h-p.t-p.b; const X=x=>p.l+(x-o.x0)/(o.x1-o.x0)*pw, Y=y=>p.t+(1-(y-o.y0)/(o.y1-o.y0))*ph;
   for(const s of o.vspans){ ctx.fillStyle=s.color; ctx.fillRect(X(s.a),p.t,X(s.b)-X(s.a),ph); }
-  for(const b of o.bands){ ctx.fillStyle=b.color; ctx.fillRect(X(b.a),p.t,X(b.b)-X(b.a),ph); ctx.fillStyle='#8e9bb3'; ctx.font='10px Inter, system-ui'; ctx.textAlign='center'; ctx.fillText(b.label,(X(b.a)+X(b.b))/2,p.t+10); }
-  ctx.strokeStyle='#1a2235'; ctx.lineWidth=1; ctx.setLineDash([3,4]); ctx.beginPath();
+  for(const b of o.bands){ ctx.fillStyle=b.color; ctx.fillRect(X(b.a),p.t,X(b.b)-X(b.a),ph); ctx.fillStyle='#b7a3c4'; ctx.font='10px "Be Vietnam Pro", system-ui'; ctx.textAlign='center'; ctx.fillText(b.label,(X(b.a)+X(b.b))/2,p.t+10); }
+  ctx.strokeStyle='#35214a'; ctx.lineWidth=1; ctx.setLineDash([3,4]); ctx.beginPath();
   const ny=h<100?2:4; for(let i=0;i<=ny;i++){ const y=p.t+i*ph/ny; ctx.moveTo(p.l,y); ctx.lineTo(w-p.r,y);} const nx=5; for(let i=1;i<nx;i++){ const x=p.l+i*pw/nx; ctx.moveTo(x,p.t); ctx.lineTo(x,p.t+ph);} ctx.stroke(); ctx.setLineDash([]);
-  ctx.strokeStyle='#2a3550'; ctx.beginPath(); ctx.moveTo(p.l,p.t); ctx.lineTo(p.l,p.t+ph); ctx.lineTo(w-p.r,p.t+ph); ctx.stroke();
-  ctx.fillStyle='#8e9bb3'; ctx.font='11px Inter, system-ui'; ctx.textAlign='right';
+  ctx.strokeStyle='#4d3566'; ctx.beginPath(); ctx.moveTo(p.l,p.t); ctx.lineTo(p.l,p.t+ph); ctx.lineTo(w-p.r,p.t+ph); ctx.stroke();
+  ctx.fillStyle='#b7a3c4'; ctx.font='11px "Be Vietnam Pro", system-ui'; ctx.textAlign='right';
   for(let i=0;i<=ny;i++){ const v=o.y1-(o.y1-o.y0)*i/ny; ctx.fillText(fmtNum(v),p.l-5,p.t+i*ph/ny+4); }
   const xlw=o.xlabel?ctx.measureText(o.xlabel).width+10:0; ctx.textAlign='center'; for(let i=0;i<=nx;i++){ const v=o.x0+(o.x1-o.x0)*i/nx; if(xlw&&X(v)+14>w-p.r-xlw) continue; ctx.fillText(fmtNum(v),X(v),h-6); }
-  for(const hl of o.hlines){ ctx.strokeStyle=hl.color||'#555'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(p.l,Y(hl.y)); ctx.lineTo(w-p.r,Y(hl.y)); ctx.stroke(); ctx.setLineDash([]); if(hl.label){ctx.fillStyle=hl.color||'#888';ctx.textAlign='left';ctx.font='10.5px Inter, system-ui';ctx.fillText(hl.label,p.l+4,Y(hl.y)-3);} }
+  for(const hl of o.hlines){ ctx.strokeStyle=hl.color||'#555'; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(p.l,Y(hl.y)); ctx.lineTo(w-p.r,Y(hl.y)); ctx.stroke(); ctx.setLineDash([]); if(hl.label){ctx.fillStyle=hl.color||'#888';ctx.textAlign='left';ctx.font='10.5px "Be Vietnam Pro", system-ui';ctx.fillText(hl.label,p.l+4,Y(hl.y)-3);} }
   ctx.save(); ctx.beginPath(); ctx.rect(p.l,p.t,pw,ph); ctx.clip();
   for(const s of series){ const d=s.data; if(!d||d.length<2) continue; const n=d.length; const xs=s.x; const yc=v=>Y(clamp(v,o.y0-(o.y1-o.y0),o.y1+(o.y1-o.y0)));
     const trace=()=>{ ctx.beginPath(); for(let i=0;i<n;i++){ const x=xs?xs[i]:o.x0+(o.x1-o.x0)*i/(n-1); const y=yc(d[i]); if(i===0) ctx.moveTo(X(x),y); else ctx.lineTo(X(x),y); } };
@@ -54,14 +54,14 @@ function plot(c, series, opts){
     trace(); ctx.strokeStyle=s.color; ctx.lineWidth=s.width||1.6; if(s.dash) ctx.setLineDash(s.dash); ctx.shadowColor=s.color; ctx.shadowBlur=s.glow===false?0:5; ctx.stroke(); ctx.shadowBlur=0; ctx.setLineDash([]); }
   ctx.restore();
   if(o.cursor!==null&&o.cursor!==undefined){ const cx=X(o.cursor); ctx.strokeStyle='#ffffffb0'; ctx.lineWidth=1.2; ctx.setLineDash([2,3]); ctx.beginPath(); ctx.moveTo(cx,p.t); ctx.lineTo(cx,p.t+ph); ctx.stroke(); ctx.setLineDash([]); }
-  for(const a of o.annotations){ const ax=X(a.x), ay=Y(a.y), tx=ax+(a.dx||30), ty=ay+(a.dy||-24); ctx.strokeStyle=a.color||'#c9d2e3'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(tx,ty); ctx.stroke(); ctx.fillStyle=a.color||'#c9d2e3'; ctx.beginPath(); ctx.arc(ax,ay,3,0,Math.PI*2); ctx.fill(); ctx.font='600 11px Inter, system-ui'; const left=(a.dx||30)>=0, aw=ctx.measureText(a.text).width; ctx.textAlign=left?'left':'right'; ctx.fillText(a.text,left?Math.max(4,Math.min(tx+3,w-4-aw)):Math.max(tx-3,aw+4),ty+4); }
-  ctx.fillStyle='#e6ecf5'; fitFont(ctx,o.title,w-p.l-6,600,12.5,'Outfit, Inter, system-ui'); const titleW=o.title?ctx.measureText(o.title).width:0; ctx.textAlign='left'; ctx.fillText(o.title,p.l,13);
-  ctx.fillStyle='#8e9bb3'; ctx.font='11px Inter, system-ui'; ctx.textAlign='right'; ctx.fillText(o.xlabel,w-p.r,h-6);
-  const ly=(hasLegend && h>=120)?27:13; let lx=w-p.r-2; ctx.textAlign='right'; ctx.font='11px Inter, system-ui';
+  for(const a of o.annotations){ const ax=X(a.x), ay=Y(a.y), tx=ax+(a.dx||30), ty=ay+(a.dy||-24); ctx.strokeStyle=a.color||'#e3d3ea'; ctx.lineWidth=1; ctx.beginPath(); ctx.moveTo(ax,ay); ctx.lineTo(tx,ty); ctx.stroke(); ctx.fillStyle=a.color||'#e3d3ea'; ctx.beginPath(); ctx.arc(ax,ay,3,0,Math.PI*2); ctx.fill(); ctx.font='600 11px "Be Vietnam Pro", system-ui'; const left=(a.dx||30)>=0, aw=ctx.measureText(a.text).width; ctx.textAlign=left?'left':'right'; ctx.fillText(a.text,left?Math.max(4,Math.min(tx+3,w-4-aw)):Math.max(tx-3,aw+4),ty+4); }
+  ctx.fillStyle='#e6ecf5'; fitFont(ctx,o.title,w-p.l-6,600,12.5,'Bricolage, "Be Vietnam Pro", system-ui'); const titleW=o.title?ctx.measureText(o.title).width:0; ctx.textAlign='left'; ctx.fillText(o.title,p.l,13);
+  ctx.fillStyle='#b7a3c4'; ctx.font='11px "Be Vietnam Pro", system-ui'; ctx.textAlign='right'; ctx.fillText(o.xlabel,w-p.r,h-6);
+  const ly=(hasLegend && h>=120)?27:13; let lx=w-p.r-2; ctx.textAlign='right'; ctx.font='11px "Be Vietnam Pro", system-ui';
   // on a short chart the legend shares the title row: leave it out when the two would collide (the title already names the trace)
   const legW=series.reduce((a,s)=>a+(s.label?ctx.measureText(s.label).width+26:0),0); if(ly===13&&p.l+titleW+10>w-p.r-legW) return {X,Y,ctx,w,h,p};
-  if(legW>w-p.r-6){ const nL=series.filter(s=>s.label).length; ctx.font=Math.max(6.5,11*(w-p.r-14-26*nL)/(legW-26*nL)).toFixed(1)+'px Inter, system-ui'; }
-  for(let k=series.length-1;k>=0;k--){ const s=series[k]; if(!s.label) continue; ctx.fillStyle='#c9d2e3'; ctx.fillText(s.label,lx,ly); const tw=ctx.measureText(s.label).width; ctx.fillStyle=s.color; ctx.fillRect(lx-tw-16,ly-6,11,4); lx-=tw+26; }
+  if(legW>w-p.r-6){ const nL=series.filter(s=>s.label).length; ctx.font=Math.max(6.5,11*(w-p.r-14-26*nL)/(legW-26*nL)).toFixed(1)+'px "Be Vietnam Pro", system-ui'; }
+  for(let k=series.length-1;k>=0;k--){ const s=series[k]; if(!s.label) continue; ctx.fillStyle='#e3d3ea'; ctx.fillText(s.label,lx,ly); const tw=ctx.measureText(s.label).width; ctx.fillStyle=s.color; ctx.fillRect(lx-tw-16,ly-6,11,4); lx-=tw+26; }
   return {X,Y,ctx,w,h,p};
 }
 function fmtNum(v){ const a=Math.abs(v); if(a>=100) return Math.round(v).toString(); if(a>=10) return (Math.round(v*10)/10).toString(); return (Math.round(v*100)/100).toString(); }
@@ -134,7 +134,7 @@ function renderNeuron(){ if(!lastSim) return; const r=lastSim, P=r.P;
   const unit=P.model==='hh'?'µA/cm²':'(a.u.)'; $('nI_o').textContent=P.I+' '+unit;
   const span=[{a:P.t0,b:P.t0+P.dur,color:'rgba(255,138,101,0.07)'}]; const cur=+$('nCur').value; $('nCur_o').textContent=cur.toFixed(1)+' ms';
   const ann=[]; // phase labels live in the Start-here figure and the membrane view below; the trace stays clean
-  plot($('nV'),[{data:r.V,x:r.t,color:'#4fc3f7',label:'membrane potential',fill:true,width:1.8}],{x0:0,x1:r.T,y0:-90,y1:50,title:'Membrane potential (mV)',xlabel:'time (ms)',vspans:span,annotations:ann,cursor:cur,hlines:[{y:-65,color:'#3b4a6b',label:'rest'},...(P.model==='hh'?[{y:50,color:'#5a3030',label:'E_Na'},{y:-77,color:'#2f4a5a',label:'E_K'}]:[{y:P.model==='lif'?P.lTh:30,color:'#ff6b81',label:'threshold'}])]});
+  plot($('nV'),[{data:r.V,x:r.t,color:'#4fc3f7',label:'membrane potential',fill:true,width:1.8}],{x0:0,x1:r.T,y0:-90,y1:50,title:'Membrane potential (mV)',xlabel:'time (ms)',vspans:span,annotations:ann,cursor:cur,hlines:[{y:-65,color:'#5f4580',label:'rest'},...(P.model==='hh'?[{y:50,color:'#5a3030',label:'E_Na'},{y:-77,color:'#2f4a5a',label:'E_K'}]:[{y:P.model==='lif'?P.lTh:30,color:'#ff6b81',label:'threshold'}])]});
   if(P.model==='hh') plot($('nG'),[{data:r.g1,x:r.t,color:'#ff8a65',label:'m (Na⁺ activation)'},{data:r.g2,x:r.t,color:'#ffd166',label:'h (Na⁺ inactivation)'},{data:r.g3,x:r.t,color:'#66d9a8',label:'n (K⁺ activation)'}],{x0:0,x1:r.T,y0:0,y1:1,title:'Gating variables (fraction of channel gates open)',xlabel:'time (ms)',vspans:span,cursor:cur});
   else if(P.model==='lif') plot($('nG'),[{data:r.V,x:r.t,color:'#4fc3f7',fill:true},{data:r.g1,x:r.t,color:'#ff6b81',label:'threshold',dash:[4,4]}],{x0:0,x1:r.T,y0:-70,y1:-40,title:'Zoom: integration below threshold',xlabel:'time (ms)',vspans:span,cursor:cur});
   else plot($('nG'),[{data:r.g1,x:r.t,color:'#ffd166',label:'u (recovery variable)',fill:true}],{x0:0,x1:r.T,y0:-20,y1:30,title:'Recovery variable u (slow negative feedback)',xlabel:'time (ms)',vspans:span,cursor:cur});
@@ -146,15 +146,15 @@ function renderNeuron(){ if(!lastSim) return; const r=lastSim, P=r.P;
 // ---- membrane cross-section: ion channels opening and closing at the cursor time
 const ionSeed=Array.from({length:40},(_,i)=>[(i*0.618033)%1,((i*0.381966)+0.17)%1]);
 function drawMembrane(){ const c=$('nMem'); const {ctx,w,h}=setupCanvas(c); const r=lastSim; const P=r.P;
-  const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#0f1a2e'); bg.addColorStop(0.5,'#0d1322'); bg.addColorStop(1,'#0e1a1a'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
-  if(P.model!=='hh'){ ctx.fillStyle='#8e9bb3'; ctx.font='13px Inter, system-ui'; ctx.textAlign='center'; ctx.fillText('Switch the model to Hodgkin–Huxley to watch the sodium and potassium channels open and close.',w/2,h/2); return; }
+  const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#241536'); bg.addColorStop(0.5,'#1f1230'); bg.addColorStop(1,'#0e1a1a'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  if(P.model!=='hh'){ ctx.fillStyle='#b7a3c4'; ctx.font='13px "Be Vietnam Pro", system-ui'; ctx.textAlign='center'; ctx.fillText('Switch the model to Hodgkin–Huxley to watch the sodium and potassium channels open and close.',w/2,h/2); return; }
   const t=+$('nCur').value; const i=Math.min(r.n-1,Math.max(0,Math.round(t/r.T*(r.n-1)))); const V=r.V[i], m=r.g1[i], hh=r.g2[i], n=r.g3[i]; const pNa=m*m*m*hh, pK=n*n*n*n;
   const INa=HH.gNa*P.gNa*pNa*(V-HH.ENa), IK=HH.gK*P.gK*pK*(V-HH.EK); const dV=r.V[Math.min(r.n-1,i+2)]-r.V[Math.max(0,i-2)];
   const memY=h*0.47, memH=24, now=performance.now()/1000;
-  ctx.font='bold 9px Inter, system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.font='bold 9px "Be Vietnam Pro", system-ui'; ctx.textAlign='center'; ctx.textBaseline='middle';
   ionSeed.forEach(([u,v],k)=>{ const x=20+u*(w-40); if(k<26){ const y=22+v*(memY-34); ctx.fillStyle='rgba(255,138,101,0.75)'; ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#1a0d08'; ctx.fillText('+',x,y+0.5); } else { const y=memY+memH+18+v*(h-memY-memH-36); ctx.fillStyle='rgba(102,217,168,0.7)'; ctx.beginPath(); ctx.arc(x,y,5,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#07140d'; ctx.fillText('+',x,y+0.5); } });
   ctx.textBaseline='alphabetic';
-  const mg=ctx.createLinearGradient(0,memY,0,memY+memH); mg.addColorStop(0,'#55688f'); mg.addColorStop(0.5,'#2a3550'); mg.addColorStop(1,'#55688f'); ctx.fillStyle=mg; ctx.fillRect(0,memY,w,memH);
+  const mg=ctx.createLinearGradient(0,memY,0,memY+memH); mg.addColorStop(0,'#55688f'); mg.addColorStop(0.5,'#4d3566'); mg.addColorStop(1,'#55688f'); ctx.fillStyle=mg; ctx.fillRect(0,memY,w,memH);
   ctx.fillStyle='#8da0c8'; for(let x=4;x<w;x+=10){ ctx.beginPath(); ctx.arc(x,memY+3,3,0,Math.PI*2); ctx.arc(x,memY+memH-3,3,0,Math.PI*2); ctx.fill(); }
   const chans=[[0.16,'na'],[0.3,'na'],[0.44,'na'],[0.6,'k'],[0.74,'k'],[0.88,'k']];
   for(const [fx,kind] of chans){ const x=fx*w; const open=kind==='na'?pNa:pK; const col=kind==='na'?'#ff8a65':'#66d9a8'; const gap=2+16*Math.min(1,open*(kind==='na'?3:1.6)); const cw=14;
@@ -163,11 +163,11 @@ function drawMembrane(){ const c=$('nMem'); const {ctx,w,h}=setupCanvas(c); cons
     if(kind==='na'&&hh<0.35){ ctx.fillStyle='#ffd166'; ctx.beginPath(); ctx.arc(x,memY+memH+2,5,0,Math.PI*2); ctx.fill(); }
     const I=kind==='na'?-INa:IK; const mag=Math.min(1,Math.abs(I)/250); if(open>0.02&&mag>0.03){ const dir=kind==='na'?1:-1; ctx.strokeStyle=col; ctx.lineWidth=1+5*mag; ctx.globalAlpha=0.35+0.65*mag; ctx.beginPath(); ctx.moveTo(x,memY-30*dir-(dir>0?10:-10)); ctx.lineTo(x,memY+memH+30*dir+(dir>0?10:-10)); ctx.stroke(); ctx.globalAlpha=1;
       for(let k=0;k<3;k++){ const ph=((now*2.2+k/3)%1); const y=dir>0?(memY-22+ph*(memH+44)):(memY+memH+22-ph*(memH+44)); ctx.fillStyle=col; ctx.beginPath(); ctx.arc(x,y,4+3*mag,0,Math.PI*2); ctx.fill(); } } }
-  ctx.fillStyle='#c9d2e3'; ctx.font='600 11px Inter, system-ui'; ctx.textAlign='left'; ctx.fillText('OUTSIDE the cell · Na⁺ high',10,w<520?80:16); ctx.fillText('INSIDE the cell · K⁺ high',10,h-8);
+  ctx.fillStyle='#e3d3ea'; ctx.font='600 11px "Be Vietnam Pro", system-ui'; ctx.textAlign='left'; ctx.fillText('OUTSIDE the cell · Na⁺ high',10,w<520?80:16); ctx.fillText('INSIDE the cell · K⁺ high',10,h-8);
   ctx.textAlign='center'; ctx.fillStyle='#ff8a65'; ctx.fillText(((T&&T.ui&&T.ui.naCh)||'Na⁺ channels (m³h open = ')+(pNa*100).toFixed(0)+'%)',0.3*w,memY+memH+34); ctx.fillStyle='#66d9a8'; ctx.fillText(((T&&T.ui&&T.ui.kCh)||'K⁺ channels (n⁴ open = ')+(pK*100).toFixed(0)+'%)',0.74*w,memY+memH+34);
-  let phase,pc; if(V>15&&dV>-2) {phase='PEAK: Na⁺ gates inactivate (h closes)';pc='#ff8a65';} else if(dV>3&&V>-55){phase='RISING: Na⁺ rushes in';pc='#ff8a65';} else if(dV<-3&&V>-72){phase='FALLING: K⁺ leaves the cell';pc='#66d9a8';} else if(V<-70){phase='UNDERSHOOT: K⁺ channels still open';pc='#4fc3f7';} else if(dV>0.3){phase='DEPOLARISING toward threshold';pc='#ffd166';} else {phase='RESTING: pumps hold −65 mV';pc='#c9d2e3';}
-  ctx.fillStyle='rgba(10,14,22,0.75)'; ctx.beginPath(); ctx.roundRect(w-228,8,220,58,8); ctx.fill(); ctx.strokeStyle='#26314a'; ctx.stroke();
-  ctx.textAlign='left'; ctx.fillStyle='#fff'; ctx.font='700 20px Outfit, Inter, system-ui'; ctx.fillText(V.toFixed(1)+' mV',w-218,32); ctx.font='11px Inter, system-ui'; ctx.fillStyle='#8e9bb3'; ctx.fillText('t = '+t.toFixed(1)+' ms',w-120,32); ctx.fillStyle=pc; ctx.font='600 11px Inter, system-ui'; ctx.fillText(phase,w-218,54);
+  let phase,pc; if(V>15&&dV>-2) {phase='PEAK: Na⁺ gates inactivate (h closes)';pc='#ff8a65';} else if(dV>3&&V>-55){phase='RISING: Na⁺ rushes in';pc='#ff8a65';} else if(dV<-3&&V>-72){phase='FALLING: K⁺ leaves the cell';pc='#66d9a8';} else if(V<-70){phase='UNDERSHOOT: K⁺ channels still open';pc='#4fc3f7';} else if(dV>0.3){phase='DEPOLARISING toward threshold';pc='#ffd166';} else {phase='RESTING: pumps hold −65 mV';pc='#e3d3ea';}
+  ctx.fillStyle='rgba(28,16,38,0.75)'; ctx.beginPath(); ctx.roundRect(w-228,8,220,58,8); ctx.fill(); ctx.strokeStyle='#4a3060'; ctx.stroke();
+  ctx.textAlign='left'; ctx.fillStyle='#fff'; ctx.font='700 20px Bricolage, "Be Vietnam Pro", system-ui'; ctx.fillText(V.toFixed(1)+' mV',w-218,32); ctx.font='11px "Be Vietnam Pro", system-ui'; ctx.fillStyle='#b7a3c4'; ctx.fillText('t = '+t.toFixed(1)+' ms',w-120,32); ctx.fillStyle=pc; ctx.font='600 11px "Be Vietnam Pro", system-ui'; ctx.fillText(phase,w-218,54);
 }
 let spikeAnim=null;
 $('nPlaySpike').addEventListener('click',()=>{ if(!lastSim) return; if(spikeAnim){ cancelAnimationFrame(spikeAnim); spikeAnim=null; } const ts=lastSim.spikes.length?lastSim.spikes[0]:lastSim.P.t0+2; const a=Math.max(0,ts-3), b=Math.min(lastSim.T,ts+9); const dur=6000; const t0=performance.now();
@@ -211,24 +211,24 @@ $('sAuto').addEventListener('change',e=>syn.auto=e.target.checked);
 ['sW','sTau'].forEach(id=>bindRange(id));
 let synLastAuto=0;
 function synDraw(){
-  const type=$('sType').value; const {ctx,w,h}=setupCanvas(sAnim); const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#0d1322'); bg.addColorStop(1,'#080b12'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  const type=$('sType').value; const {ctx,w,h}=setupCanvas(sAnim); const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#1f1230'); bg.addColorStop(1,'#160b20'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
   const cx=w/2, cy=h*0.52; const col=type==='exc'?'#ff8a65':'#4fc3f7'; const now=performance.now()/1000; const gOpen=Math.min(1,syn.g/0.8);
-  const ag=ctx.createLinearGradient(0,cy-14,0,cy+14); ag.addColorStop(0,'#3d5485'); ag.addColorStop(0.5,'#2a3b5c'); ag.addColorStop(1,'#1c2842'); ctx.fillStyle=ag; ctx.beginPath(); ctx.roundRect(10,cy-14,cx-100,28,14); ctx.fill();
-  if(syn.ap){ const age=syn.t-syn.ap.t0; const x=14+age*130; if(x<cx-70){ const g=ctx.createLinearGradient(x-30,0,x+14,0); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(255,255,255,0.95)'); ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(x-30,cy-12,44,24,12); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='600 10px Inter, system-ui'; ctx.textAlign='center'; ctx.fillText('spike',x-6,cy-18); } else syn.ap=null; }
+  const ag=ctx.createLinearGradient(0,cy-14,0,cy+14); ag.addColorStop(0,'#3d5485'); ag.addColorStop(0.5,'#2a3b5c'); ag.addColorStop(1,'#35214a'); ctx.fillStyle=ag; ctx.beginPath(); ctx.roundRect(10,cy-14,cx-100,28,14); ctx.fill();
+  if(syn.ap){ const age=syn.t-syn.ap.t0; const x=14+age*130; if(x<cx-70){ const g=ctx.createLinearGradient(x-30,0,x+14,0); g.addColorStop(0,'rgba(255,255,255,0)'); g.addColorStop(1,'rgba(255,255,255,0.95)'); ctx.fillStyle=g; ctx.beginPath(); ctx.roundRect(x-30,cy-12,44,24,12); ctx.fill(); ctx.fillStyle='#fff'; ctx.font='600 10px "Be Vietnam Pro", system-ui'; ctx.textAlign='center'; ctx.fillText('spike',x-6,cy-18); } else syn.ap=null; }
   const bgr=ctx.createRadialGradient(cx-70,cy-22,6,cx-55,cy,72); bgr.addColorStop(0,'#4a6aa5'); bgr.addColorStop(1,'#1b2a44'); ctx.fillStyle=bgr; ctx.beginPath(); ctx.ellipse(cx-52,cy,52,60,0,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#5a76ad'; ctx.lineWidth=1.5; ctx.stroke();
   ctx.lineWidth=1.2; const pool=[[-82,-30],[-70,-42],[-56,-46],[-86,-4],[-72,-16],[-56,-26],[-80,22],[-66,34],[-50,30],[-64,8]]; for(const [dx,dy] of pool){ ctx.fillStyle='#6d82b0'; ctx.strokeStyle='#a9bbe0'; ctx.beginPath(); ctx.arc(cx+dx,cy+dy,6,0,Math.PI*2); ctx.fill(); ctx.stroke(); ctx.fillStyle=col; ctx.globalAlpha=0.5; ctx.beginPath(); ctx.arc(cx+dx,cy+dy,2.5,0,Math.PI*2); ctx.fill(); ctx.globalAlpha=1; }
   const fusing=syn.particles.some(p=>syn.t-p.t0<0.6);
   [[-12,-24],[-9,0],[-12,24]].forEach(([dx,dy],k)=>{ ctx.fillStyle='#6d82b0'; ctx.strokeStyle='#a9bbe0'; ctx.beginPath(); if(fusing&&k===1){ ctx.arc(cx+dx+4,cy+dy,8,Math.PI*0.5,Math.PI*1.5); ctx.fill(); ctx.stroke(); } else { ctx.arc(cx+dx,cy+dy,6,0,Math.PI*2); ctx.fill(); ctx.stroke(); } });
-  ctx.fillStyle='rgba(255,255,255,0.035)'; ctx.fillRect(cx-1,cy-64,22,128); ctx.fillStyle='#8e9bb3'; ctx.font='10px Inter, system-ui'; ctx.textAlign='center'; ctx.fillText('cleft 20 nm',cx+10,cy+72);
+  ctx.fillStyle='rgba(255,255,255,0.035)'; ctx.fillRect(cx-1,cy-64,22,128); ctx.fillStyle='#b7a3c4'; ctx.font='10px "Be Vietnam Pro", system-ui'; ctx.textAlign='center'; ctx.fillText('cleft 20 nm',cx+10,cy+72);
   const sg=ctx.createRadialGradient(cx+60,cy-16,6,cx+56,cy,52); sg.addColorStop(0,type==='exc'?'#3f7566':'#30587a'); sg.addColorStop(1,'#172626'); ctx.fillStyle=sg; ctx.beginPath(); ctx.ellipse(cx+56,cy,38,48,0,0,Math.PI*2); ctx.fill(); ctx.strokeStyle='#4f8373'; ctx.lineWidth=1.5; ctx.stroke();
   ctx.fillStyle='#223636'; ctx.beginPath(); ctx.roundRect(cx+86,cy-13,w-cx-96,26,13); ctx.fill();
   for(let k=0;k<5;k++){ const y=cy-40+k*20; const gap=1+7*gOpen; ctx.fillStyle=col; ctx.beginPath(); ctx.roundRect(cx+20,y-gap/2-7,6,7,2); ctx.fill(); ctx.beginPath(); ctx.roundRect(cx+20,y+gap/2,6,7,2); ctx.fill();
-    if(gOpen>0.12){ const ph=(now*2.5+k*0.2)%1; const x=cx+16+ph*26; ctx.fillStyle=type==='exc'?'#ff8a65':'#4fc3f7'; ctx.beginPath(); ctx.arc(x,y,3.5,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#000'; ctx.font='bold 8px Inter, system-ui'; ctx.fillText(type==='exc'?'+':'−',x,y+3); } }
+    if(gOpen>0.12){ const ph=(now*2.5+k*0.2)%1; const x=cx+16+ph*26; ctx.fillStyle=type==='exc'?'#ff8a65':'#4fc3f7'; ctx.beginPath(); ctx.arc(x,y,3.5,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#000'; ctx.font='bold 8px "Be Vietnam Pro", system-ui'; ctx.fillText(type==='exc'?'+':'−',x,y+3); } }
   syn.particles=syn.particles.filter(p=>syn.t-p.t0<3); ctx.shadowColor=col; ctx.shadowBlur=8; ctx.fillStyle=col;
   for(const p of syn.particles){ const age=syn.t-p.t0; const x=cx-2+Math.min(1,age/1.6)*22+Math.sin(age*9+p.y)*2; const y=cy+(p.y-80)*0.55; ctx.beginPath(); ctx.arc(x,y,3,0,Math.PI*2); ctx.fill(); } ctx.shadowBlur=0;
-  ctx.fillStyle='#c9d2e3'; ctx.font='600 11px Inter, system-ui'; ctx.textAlign='center'; ctx.fillText('presynaptic terminal',cx-52,cy+86); ctx.fillText('dendritic spine',cx+72,cy+86); ctx.fillStyle='#8e9bb3'; ctx.font='10px Inter, system-ui'; ctx.fillText('vesicles full of transmitter',cx-60,cy-74); ctx.fillText('receptors',cx+40,cy-60);
-  { const cap=type==='exc'?'Glutamate → AMPA receptors open → Na⁺ enters → the spine depolarises (EPSP)':'GABA → GABA-A receptors open → Cl⁻ enters → the spine hyperpolarises (IPSP)'; ctx.fillStyle=col; fitFont(ctx,cap,w-20,600,12,'Inter, system-ui'); ctx.textAlign='left'; ctx.fillText(cap,12,h-8); }
-  plot($('sTrace'),[{data:syn.hist,color:'#4fc3f7',label:'postsynaptic V (mV)'},{data:Array.from(syn.histI,g=>-90+g*40),color:col,label:'synaptic conductance'}],{x0:-600,x1:0,y0:-95,y1:25,title:'Postsynaptic membrane potential (last 600 ms)',xlabel:'ms before now',hlines:[{y:-50,color:'#ff6b81',label:'spike threshold'},{y:-65,color:'#3b4a6b',label:'rest'}]});
+  ctx.fillStyle='#e3d3ea'; ctx.font='600 11px "Be Vietnam Pro", system-ui'; ctx.textAlign='center'; ctx.fillText('presynaptic terminal',cx-52,cy+86); ctx.fillText('dendritic spine',cx+72,cy+86); ctx.fillStyle='#b7a3c4'; ctx.font='10px "Be Vietnam Pro", system-ui'; ctx.fillText('vesicles full of transmitter',cx-60,cy-74); ctx.fillText('receptors',cx+40,cy-60);
+  { const cap=type==='exc'?'Glutamate → AMPA receptors open → Na⁺ enters → the spine depolarises (EPSP)':'GABA → GABA-A receptors open → Cl⁻ enters → the spine hyperpolarises (IPSP)'; ctx.fillStyle=col; fitFont(ctx,cap,w-20,600,12,'"Be Vietnam Pro", system-ui'); ctx.textAlign='left'; ctx.fillText(cap,12,h-8); }
+  plot($('sTrace'),[{data:syn.hist,color:'#4fc3f7',label:'postsynaptic V (mV)'},{data:Array.from(syn.histI,g=>-90+g*40),color:col,label:'synaptic conductance'}],{x0:-600,x1:0,y0:-95,y1:25,title:'Postsynaptic membrane potential (last 600 ms)',xlabel:'ms before now',hlines:[{y:-50,color:'#ff6b81',label:'spike threshold'},{y:-65,color:'#5f4580',label:'rest'}]});
   $('sVnow').textContent=syn.hist[599].toFixed(1); $('sSpk').textContent=syn.spk; $('sVes').textContent=syn.ves;
 }
 syn.refr=0;
@@ -239,9 +239,9 @@ requestAnimationFrame(synLoop);
 const stdp={Ap:0.01,Am:0.012,tp:20,tm:20,w:0.5,traj:[0.5]};
 function stdpDw(dt){ return dt>0 ? stdp.Ap*Math.exp(-dt/stdp.tp) : -stdp.Am*Math.exp(dt/stdp.tm); }
 function stdpDraw(){ const dtv=+$('stdpDt').value; const xs=[],ys=[]; for(let d=-50;d<=50;d++){ xs.push(d); ys.push(stdpDw(d)*100); }
-  const g=plot($('stdpWin'),[{data:ys,x:xs,color:'#66d9a8',width:2,label:'Δw (%)'}],{x0:-50,x1:50,y0:-1.5,y1:1.5,title:'STDP window: weight change vs spike timing',xlabel:'Δt (ms)',hlines:[{y:0,color:'#3b4a6b'}],vspans:[{a:0,b:50,color:'rgba(102,217,168,0.06)'},{a:-50,b:0,color:'rgba(255,107,129,0.06)'}]});
+  const g=plot($('stdpWin'),[{data:ys,x:xs,color:'#66d9a8',width:2,label:'Δw (%)'}],{x0:-50,x1:50,y0:-1.5,y1:1.5,title:'STDP window: weight change vs spike timing',xlabel:'Δt (ms)',hlines:[{y:0,color:'#5f4580'}],vspans:[{a:0,b:50,color:'rgba(102,217,168,0.06)'},{a:-50,b:0,color:'rgba(255,107,129,0.06)'}]});
   g.ctx.fillStyle='#ff6b81'; g.ctx.beginPath(); g.ctx.arc(g.X(dtv),g.Y(stdpDw(dtv)*100),5,0,Math.PI*2); g.ctx.fill();
-  g.ctx.fillStyle='#8e9bb3'; g.ctx.font='11px system-ui'; g.ctx.textAlign='left'; g.ctx.fillText('LTD (pre after post)',g.X(-48),g.Y(-1.2)); g.ctx.textAlign='right'; g.ctx.fillText('LTP (pre before post)',g.X(48),g.Y(1.2));
+  g.ctx.fillStyle='#b7a3c4'; g.ctx.font='11px system-ui'; g.ctx.textAlign='left'; g.ctx.fillText('LTD (pre after post)',g.X(-48),g.Y(-1.2)); g.ctx.textAlign='right'; g.ctx.fillText('LTP (pre before post)',g.X(48),g.Y(1.2));
   $('stdpDt_o').textContent=(dtv>0?'+':'')+dtv+' ms → Δw '+(stdpDw(dtv)*100).toFixed(2)+'%';
   plot($('stdpRun'),[{data:stdp.traj,color:'#ffd166',width:2,label:'synaptic weight'}],{x0:0,x1:Math.max(60,stdp.traj.length-1),y0:0,y1:1,title:'Weight over repeated pairings',xlabel:'pairing #'});
   $('stdpW').textContent=stdp.w.toFixed(2);
@@ -283,10 +283,10 @@ function netSpectrum(){ // naive DFT of LFP, 1 ms sampling, 1..100 Hz
 }
 let netFrame=0;
 function netDrawAll(){ if(netModel==='brunel'&&netFrame%3!==0){ return; }
-  const {ctx,w,h}=setupCanvas($('raster')); ctx.fillStyle='#0a0e16'; ctx.fillRect(0,0,w,h); const p={l:46,r:10,t:18,b:22};
+  const {ctx,w,h}=setupCanvas($('raster')); ctx.fillStyle='#1c1026'; ctx.fillRect(0,0,w,h); const p={l:46,r:10,t:18,b:22};
   ctx.fillStyle='#e6ecf5'; fitFont(ctx,'Raster: each dot is one spike (neuron index vs time, last 1000 ms)',w-p.l-6,400,12,'system-ui'); ctx.textAlign='left'; ctx.fillText('Raster: each dot is one spike (neuron index vs time, last 1000 ms)',p.l,12);
-  ctx.fillStyle='#8e9bb3'; ctx.font='11px system-ui'; ctx.textAlign='right'; ctx.fillText('exc',p.l-6,p.t+(h-p.t-p.b)*0.4); ctx.fillText('inh',p.l-6,p.t+(h-p.t-p.b)*0.9); ctx.textAlign='center'; for(let i=0;i<=5;i++) ctx.fillText(String(-1000+i*200),p.l+(w-p.l-p.r)*i/5,h-6);
-  ctx.strokeStyle='#26314a'; ctx.beginPath(); ctx.moveTo(p.l,p.t+(h-p.t-p.b)*0.8); ctx.lineTo(w-p.r,p.t+(h-p.t-p.b)*0.8); ctx.stroke();
+  ctx.fillStyle='#b7a3c4'; ctx.font='11px system-ui'; ctx.textAlign='right'; ctx.fillText('exc',p.l-6,p.t+(h-p.t-p.b)*0.4); ctx.fillText('inh',p.l-6,p.t+(h-p.t-p.b)*0.9); ctx.textAlign='center'; for(let i=0;i<=5;i++) ctx.fillText(String(-1000+i*200),p.l+(w-p.l-p.r)*i/5,h-6);
+  ctx.strokeStyle='#4a3060'; ctx.beginPath(); ctx.moveTo(p.l,p.t+(h-p.t-p.b)*0.8); ctx.lineTo(w-p.r,p.t+(h-p.t-p.b)*0.8); ctx.stroke();
   if(net.stimUntil>0 && net.stimUntil>net.t-1000){ const a=Math.max(net.t-1000,net.stimUntil-100), b=Math.min(net.stimUntil,net.t); if(b>a){ ctx.fillStyle='rgba(255,209,102,0.08)'; const X=t=>p.l+(t-(net.t-1000))/1000*(w-p.l-p.r); ctx.fillRect(X(a),p.t,X(b)-X(a),h-p.t-p.b); } }
   const T0=net.t-1000; const sx=(w-p.l-p.r)/1000, sy=(h-p.t-p.b)/netN;
   ctx.fillStyle='#ff8a65'; for(let k=0;k<net.rasterT.length;k++){ if(net.rasterN[k]>=netNe) continue; ctx.fillRect(p.l+(net.rasterT[k]-T0)*sx, p.t+net.rasterN[k]*sy, 1.5,1.5); }
@@ -534,26 +534,26 @@ function drawFigures(){
   if(!$('figAP')) return;
   // 1. annotated action potential
   { const P={model:'hh',I:12,t0:3,dur:40,noise:0,gNa:1,gK:1,gL:1,lTau:10,lTh:-50,lRef:2,lReset:-65,iA:.02,iB:.2,iC:-65,iD:8}; const r=simNeuron(P); let n=0; while(n<r.n&&r.t[n]<=22) n++; const ts=r.spikes[0]||8; const vAt=t=>r.V[Math.min(r.n-1,Math.max(0,Math.round(t/r.T*(r.n-1))))];
-    plot($('figAP'),[{data:r.V.subarray(0,n),x:r.t.subarray(0,n),color:'#4fc3f7',width:2.4,fill:true,label:'membrane voltage'}],{x0:0,x1:22,y0:-90,y1:55,title:'One action potential, millisecond by millisecond (mV)',xlabel:'ms',pad:{l:46,r:12,t:18,b:22},hlines:[{y:-65,color:'#3b4a6b',label:'resting −65 mV'},{y:-50,color:'#ffd166',label:'threshold −50 mV'}],
+    plot($('figAP'),[{data:r.V.subarray(0,n),x:r.t.subarray(0,n),color:'#4fc3f7',width:2.4,fill:true,label:'membrane voltage'}],{x0:0,x1:22,y0:-90,y1:55,title:'One action potential, millisecond by millisecond (mV)',xlabel:'ms',pad:{l:46,r:12,t:18,b:22},hlines:[{y:-65,color:'#5f4580',label:'resting −65 mV'},{y:-50,color:'#ffd166',label:'threshold −50 mV'}],
       annotations:[{x:ts-0.75,y:vAt(ts-0.75),text:'1 · input reaches threshold',dx:-8,dy:36,color:'#ffd166'},{x:ts-0.25,y:vAt(ts-0.25),text:'2 · Na⁺ channels fly open, Na⁺ rushes in',dx:34,dy:-22,color:'#ff8a65'},{x:ts+0.1,y:vAt(ts+0.1),text:'3 · peak: Na⁺ channels shut themselves (h)',dx:40,dy:-2,color:'#ff8a65'},{x:ts+0.9,y:vAt(ts+0.9),text:'4 · K⁺ channels open, K⁺ flows out',dx:44,dy:16,color:'#66d9a8'},{x:ts+3.5,y:vAt(ts+3.5),text:'5 · undershoot and refractory pause, then rest',dx:36,dy:22,color:'#4fc3f7'}]}); }
   // 2. brain-wave bands
-  { const c=$('figWaves'); const {ctx,w,h}=setupCanvas(c); const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#0d1322'); bg.addColorStop(1,'#080b12'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  { const c=$('figWaves'); const {ctx,w,h}=setupCanvas(c); const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#1f1230'); bg.addColorStop(1,'#160b20'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
     const bands=[['Delta','0.5–4 Hz','deep sleep: memory filing',1.3,'#4fc3f7'],['Theta','4–8 Hz','drowsy, dreaming, hippocampus storing',6,'#66d9a8'],['Alpha','8–13 Hz','relaxed, eyes closed',10,'#ffd166'],['Beta','13–30 Hz','awake, thinking',20,'#ff8a65'],['Gamma','30–80 Hz','intense focus, binding details',40,'#c792ea']];
-    ctx.fillStyle='#e6ecf5'; fitFont(ctx,'Brain waves: the same 2 seconds of EEG in five states',w-16,600,12.5,'Outfit, Inter, system-ui'); ctx.textAlign='left'; ctx.fillText('Brain waves: the same 2 seconds of EEG in five states',10,14);
+    ctx.fillStyle='#e6ecf5'; fitFont(ctx,'Brain waves: the same 2 seconds of EEG in five states',w-16,600,12.5,'Bricolage, "Be Vietnam Pro", system-ui'); ctx.textAlign='left'; ctx.fillText('Brain waves: the same 2 seconds of EEG in five states',10,14);
     const rowH=(h-30)/bands.length; const x0=90, x1=w-190;
-    bands.forEach(([name,hz,desc,f,col],i)=>{ const yc=28+rowH*(i+0.5); ctx.fillStyle=col; ctx.font='600 12px Inter, system-ui'; ctx.textAlign='left'; ctx.fillText(name,10,yc+1); ctx.fillStyle='#8e9bb3'; ctx.font='10.5px Inter, system-ui'; ctx.fillText(hz,10,yc+13);
+    bands.forEach(([name,hz,desc,f,col],i)=>{ const yc=28+rowH*(i+0.5); ctx.fillStyle=col; ctx.font='600 12px "Be Vietnam Pro", system-ui'; ctx.textAlign='left'; ctx.fillText(name,10,yc+1); ctx.fillStyle='#b7a3c4'; ctx.font='10.5px "Be Vietnam Pro", system-ui'; ctx.fillText(hz,10,yc+13);
       ctx.strokeStyle=col; ctx.lineWidth=1.6; ctx.shadowColor=col; ctx.shadowBlur=5; ctx.beginPath(); const amp=rowH*0.36*(1-0.5*i/bands.length); for(let k=0;k<=300;k++){ const t=k/300*2; const y=yc-Math.sin(2*Math.PI*f*t)*amp*(1+0.25*Math.sin(2*Math.PI*0.7*t)); const x=x0+(x1-x0)*k/300; if(k===0) ctx.moveTo(x,y); else ctx.lineTo(x,y); } ctx.stroke(); ctx.shadowBlur=0;
-      ctx.fillStyle='#c9d2e3'; ctx.font='11.5px Inter, system-ui'; ctx.fillText(desc,x1+12,yc+4); }); }
+      ctx.fillStyle='#e3d3ea'; ctx.font='11.5px "Be Vietnam Pro", system-ui'; ctx.fillText(desc,x1+12,yc+4); }); }
   // 3. a night of sleep (hypnogram)
-  { const c=$('figSleep'); const {ctx,w,h}=setupCanvas(c); const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#0d1322'); bg.addColorStop(1,'#080b12'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
+  { const c=$('figSleep'); const {ctx,w,h}=setupCanvas(c); const bg=ctx.createLinearGradient(0,0,0,h); bg.addColorStop(0,'#1f1230'); bg.addColorStop(1,'#160b20'); ctx.fillStyle=bg; ctx.fillRect(0,0,w,h);
     const segs=[[4,8]]; for(let k=0;k<5;k++){ segs.push([2,5],[1,20+4*k],[0,Math.max(4,45-11*k)],[1,10],[3,6+11*k]); } segs.push([4,6]);
     const total=segs.reduce((a,s)=>a+s[1],0); const p={l:58,r:14,t:26,b:26}; const pw=w-p.l-p.r, ph=h-p.t-p.b; const lv=['Deep (N3)','Light (N2)','N1','REM','Awake']; const X=m=>p.l+m/total*pw, Y=st=>p.t+ph-(st/4)*ph;
-    ctx.strokeStyle='#1a2235'; ctx.setLineDash([3,4]); ctx.beginPath(); for(let s=0;s<5;s++){ ctx.moveTo(p.l,Y(s)); ctx.lineTo(w-p.r,Y(s)); } ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle='#8e9bb3'; ctx.font='10.5px Inter, system-ui'; ctx.textAlign='right'; lv.forEach((l,s)=>ctx.fillText(l,p.l-6,Y(s)+4)); ctx.textAlign='center'; for(let hh=0;hh<=8;hh++) ctx.fillText(hh+' h',X(hh*60),h-8);
+    ctx.strokeStyle='#35214a'; ctx.setLineDash([3,4]); ctx.beginPath(); for(let s=0;s<5;s++){ ctx.moveTo(p.l,Y(s)); ctx.lineTo(w-p.r,Y(s)); } ctx.stroke(); ctx.setLineDash([]);
+    ctx.fillStyle='#b7a3c4'; ctx.font='10.5px "Be Vietnam Pro", system-ui'; ctx.textAlign='right'; lv.forEach((l,s)=>ctx.fillText(l,p.l-6,Y(s)+4)); ctx.textAlign='center'; for(let hh=0;hh<=8;hh++) ctx.fillText(hh+' h',X(hh*60),h-8);
     let m=0; for(const [st,len] of segs){ if(st===3){ ctx.fillStyle='rgba(255,138,101,0.22)'; ctx.fillRect(X(m),Y(3)-ph/8,X(m+len)-X(m),ph/8*2); } if(st===0){ ctx.fillStyle='rgba(79,195,247,0.18)'; ctx.fillRect(X(m),Y(0)-ph/8,X(m+len)-X(m),ph/8); } m+=len; }
     ctx.strokeStyle='#e6ecf5'; ctx.lineWidth=2; ctx.shadowColor='#fff'; ctx.shadowBlur=4; ctx.beginPath(); m=0; let first=true; for(const [st,len] of segs){ if(first){ ctx.moveTo(X(m),Y(st)); first=false; } else ctx.lineTo(X(m),Y(st)); ctx.lineTo(X(m+len),Y(st)); m+=len; } ctx.stroke(); ctx.shadowBlur=0;
-    ctx.fillStyle='#e6ecf5'; ctx.font='600 12.5px Outfit, Inter, system-ui'; ctx.textAlign='left'; ctx.fillText('A night of sleep: five 90-minute cycles',p.l,15);
-    fitFont(ctx,'deep sleep is longest early: memory filing and cleaning',w-X(40)-6,600,11,'Inter, system-ui',7.5); ctx.fillStyle='#4fc3f7'; ctx.fillText('deep sleep is longest early: memory filing and cleaning',X(40),Y(0)-ph/8-6); ctx.font='600 11px Inter, system-ui'; ctx.fillStyle='#ff8a65'; ctx.textAlign='right'; ctx.fillText('REM grows toward morning: dreams, emotion',X(total-20),Y(3)-ph/8-6); }
+    ctx.fillStyle='#e6ecf5'; ctx.font='600 12.5px Bricolage, "Be Vietnam Pro", system-ui'; ctx.textAlign='left'; ctx.fillText('A night of sleep: five 90-minute cycles',p.l,15);
+    fitFont(ctx,'deep sleep is longest early: memory filing and cleaning',w-X(40)-6,600,11,'"Be Vietnam Pro", system-ui',7.5); ctx.fillStyle='#4fc3f7'; ctx.fillText('deep sleep is longest early: memory filing and cleaning',X(40),Y(0)-ph/8-6); ctx.font='600 11px "Be Vietnam Pro", system-ui'; ctx.fillStyle='#ff8a65'; ctx.textAlign='right'; ctx.fillText('REM grows toward morning: dreams, emotion',X(total-20),Y(3)-ph/8-6); }
   // 4. synapses and control across a lifetime
   { const xs=[],dens=[],pfc=[],rew=[]; for(let a=0;a<=90;a+=0.25){ xs.push(a); const d=a<=2?0.35+0.65*Math.pow(a/2,0.6):a<=16?1-0.4*Math.pow((a-2)/14,0.8):a<=60?0.6-0.05*(a-16)/44:0.55-0.12*(a-60)/30; dens.push(d*100); pfc.push(100/(1+Math.exp(-(a-14)/3.6))); rew.push(100/(1+Math.exp(-(a-10.5)/2))); }
     plot($('figLife'),[{data:dens,x:xs,color:'#c792ea',width:2.4,fill:true,label:'synapse density (% of peak)'},{data:rew,x:xs,color:'#ffd166',width:2,label:'reward system maturity'},{data:pfc,x:xs,color:'#4fc3f7',width:2,label:'prefrontal control maturity'}],{x0:0,x1:90,y0:0,y1:110,title:'A lifetime: synapses bloom, then are pruned; control matures last',xlabel:'age (years)',
@@ -692,8 +692,6 @@ LESSON_IDS.forEach(id=>{ const card=$(id); const q=QUICK[id]; const idx=shuffle(
 renderProgress();
 let factI=Math.floor(Math.random()*FACTS.length); function showFact(){ $('factText').textContent=FACTS[factI]; } showFact(); $('factNext').addEventListener('click',()=>{ factI=(factI+1)%FACTS.length; showFact(); });
 $('logoHome').addEventListener('click',e=>{ e.preventDefault(); document.querySelector('#nav button[data-tab=start]').click(); });
-// favicon from the logo
-try{ const svg=document.querySelector('.logomark').outerHTML.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" '); const link=document.createElement('link'); link.rel='icon'; link.type='image/svg+xml'; link.href='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg); document.head.appendChild(link); }catch(e){}
 // reaction time test
 const rt={state:'idle',t0:0,timer:null,results:[]}; const rtPad=$('rtPad'), rtOut=$('rtOut');
 function rtArm(){ rt.state='wait'; rtPad.className='wait'; rtPad.textContent='Wait for green…'; rt.timer=setTimeout(()=>{ rt.state='go'; rtPad.className='go'; rtPad.textContent='CLICK!'; rt.t0=performance.now(); },1500+Math.random()*2500); }
@@ -785,7 +783,7 @@ function runSim(){ const aS=+$('aS').value,aM=+$('aM').value,bS=+$('bS').value,b
   const days=20, N=400; const xs=Array.from({length:N},(_,i)=>i/(N-1)*days); const mass=[],spaced=[];
   const sched=(rev,S0f,gainF)=>{ let S=S0f,t=0; const out=[]; let ri=0; for(let i=0;i<N;i++){ const d=xs[i]; while(ri<rev.length&&rev[ri]<=d){ const gap=rev[ri]-t; const R=Math.exp(-gap/S); S=R>0.35?S*recallBoost(S,gap,gainF):S0f*1.3; t=rev[ri]; ri++; } out.push(Math.exp(-(d-t)/S)*100); } return out; };
   const S0=sleep?2:1, g=recall?1:0.55; mass.push(...sched([0.05,0.1,0.15],S0,g)); spaced.push(...sched([1,4,11],S0,g));
-  plot($('curveChart'),[{data:mass,x:xs,color:'#ff8a65',width:2,label:'4× in one evening'},{data:spaced,x:xs,color:'#4fc3f7',width:2,label:'spaced recall (day 2, 5, 12)'}],{x0:0,x1:days,y0:0,y1:100,title:'One word: chance of remembering it (%)',xlabel:'days',hlines:[{y:50,color:'#3b4a6b',label:'50%'}]}); }
+  plot($('curveChart'),[{data:mass,x:xs,color:'#ff8a65',width:2,label:'4× in one evening'},{data:spaced,x:xs,color:'#4fc3f7',width:2,label:'spaced recall (day 2, 5, 12)'}],{x0:0,x1:days,y0:0,y1:100,title:'One word: chance of remembering it (%)',xlabel:'days',hlines:[{y:50,color:'#5f4580',label:'50%'}]}); }
 ['aS','aM','bS','bM','simW'].forEach(id=>$(id).addEventListener('input',runSim)); ['simSleep','simRecall'].forEach(id=>$(id).addEventListener('change',runSim));
 // --- 3. class word test ---
 const WT=tr('WT',[['kirja','book'],['koira','dog'],['talo','house'],['vesi','water'],['kissa','cat'],['leipä','bread'],['kukka','flower'],['aurinko','sun'],['kuu','moon'],['ystävä','friend']]);
@@ -852,8 +850,8 @@ function ceModel(d,p,n,s){ // d difficulty 1-5, p prior 0-1, n exercises, s supp
 function runCE(){ const d=+$('ceD').value,p=+$('ceP').value,n=+$('ceN').value; $('ceD_o').textContent=d; $('ceP_o').textContent=Math.round(p*100)+'%'; $('ceN_o').textContent=n;
   const res=CE_STRATS.map(st=>({st,m:ceModel(d,p,n,st.s)}));
   $('ceBars').innerHTML=res.map(({st,m})=>{ const r7=m.ret(7), gap=m.conf-r7; const bar=(n,v,col)=>`<div class="meter"><span>${n}</span><div class="track"><div class="fill" style="background:${col};width:${Math.round(v*100)}%"></div></div><span class="val">${Math.round(v*100)}%</span></div>`;
-    return `<div class="cebar" style="border-color:${st.col}"><b style="color:${st.col}">${st.n}</b>${bar(t('ceImm','Immediate performance'),m.imm,'#c9d2e3')}${bar(t('ceEnc','Encoded (schema)'),m.K,'#66d9a8')}${bar(t('ceRecall','Recall after 1 week'),r7,st.col)}${bar(t('ceConf','Confidence'),m.conf,'#ffd166')}${bar(t('ceFrus','Frustration'),m.frustration,'#ff6b81')}<div style="font-size:12px;color:var(--muted);margin-top:4px">≈ ${m.minutes} ${t('ceMin','min per exercise')} · ${t('ceGap','confidence − recall gap')} <b style="color:${gap>0.3?'var(--bad)':'var(--good)'}">${Math.round(gap*100)} ${t('cePts','pts')}</b></div></div>`; }).join('');
-  const xs=Array.from({length:120},(_,i)=>i/119*28); plot($('ceChart'),res.map(({st,m})=>({data:xs.map(t=>m.ret(t)*100),x:xs,color:st.col,width:2,label:st.sn})),{x0:0,x1:28,y0:0,y1:100,title:'Predicted recall of the pattern (%) over the following weeks',xlabel:'days after the session',hlines:[{y:50,color:'#3b4a6b'}]}); }
+    return `<div class="cebar" style="border-color:${st.col}"><b style="color:${st.col}">${st.n}</b>${bar(t('ceImm','Immediate performance'),m.imm,'#e3d3ea')}${bar(t('ceEnc','Encoded (schema)'),m.K,'#66d9a8')}${bar(t('ceRecall','Recall after 1 week'),r7,st.col)}${bar(t('ceConf','Confidence'),m.conf,'#ffd166')}${bar(t('ceFrus','Frustration'),m.frustration,'#ff6b81')}<div style="font-size:12px;color:var(--muted);margin-top:4px">≈ ${m.minutes} ${t('ceMin','min per exercise')} · ${t('ceGap','confidence − recall gap')} <b style="color:${gap>0.3?'var(--bad)':'var(--good)'}">${Math.round(gap*100)} ${t('cePts','pts')}</b></div></div>`; }).join('');
+  const xs=Array.from({length:120},(_,i)=>i/119*28); plot($('ceChart'),res.map(({st,m})=>({data:xs.map(t=>m.ret(t)*100),x:xs,color:st.col,width:2,label:st.sn})),{x0:0,x1:28,y0:0,y1:100,title:'Predicted recall of the pattern (%) over the following weeks',xlabel:'days after the session',hlines:[{y:50,color:'#5f4580'}]}); }
 ['ceD','ceP','ceN'].forEach(id=>$(id).addEventListener('input',runCE));
 
 // ------------------------------------------------------------ start
@@ -861,7 +859,7 @@ neuronRun();
 window.addEventListener('resize',()=>{ if(activeTab==='neuron') renderNeuron(); if(activeTab==='start') drawFigures(); if(activeTab==='lang'&&typeof runSim==='function') runSim(); if(activeTab==='code'&&typeof runCE==='function') runCE(); stdpDraw(); });
 
 // ============================================================ v1.0 PROFESSIONAL LAYER: version, deep links, shortcuts, export, about, paper links
-const APP_VERSION='1.11.0';
+const APP_VERSION='2.0.0';
 const TAB_KEYS=['start','neuron','synapse','network','brain','live','lang','code','quiz','bench'];
 function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+name+'"]'); if(b) b.click(); }
 (function tabsPro(){
@@ -880,12 +878,12 @@ function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+
   const dl=(url,name)=>{ const a=document.createElement('a'); a.href=url; a.download=name; document.body.appendChild(a); a.click(); a.remove(); };
   document.querySelectorAll('canvas[id]').forEach(c=>{ if(c.closest('#brain3d,#live3d')||c.id==='gizmo3d') return; const wrap=document.createElement('div'); wrap.className='cv'; c.parentNode.insertBefore(wrap,c); wrap.appendChild(c);
     const b=document.createElement('button'); b.className='png'; b.type='button'; b.textContent='⤓ PNG'; b.title='Download this chart as a PNG image'; wrap.appendChild(b);
-    b.addEventListener('click',()=>{ try{ dl(c.toDataURL('image/png'),'haibrainlab-'+c.id+'.png'); }catch(e){ alert('Export failed: '+e.message); } }); });
+    b.addEventListener('click',()=>{ try{ dl(c.toDataURL('image/png'),'brain-lab-'+c.id+'.png'); }catch(e){ alert('Export failed: '+e.message); } }); });
   window.brainlabDownload=dl;
 })();
 // About dialog
 (function aboutPro(){
-  const d=$('aboutDrawer'); d.innerHTML=`<div class="row" style="justify-content:space-between"><h2>About HaiBrainLab <span class="pill">v${APP_VERSION}</span></h2><button class="btn small" id="aboutClose">✕</button></div>
+  const d=$('aboutDrawer'); d.innerHTML=`<div class="row" style="justify-content:space-between"><h2>About Interactive Brain Lab <span class="pill">v${APP_VERSION}</span></h2><button class="btn small" id="aboutClose">✕</button></div>
   <p>An interactive neuroscience simulator for learners, teachers and computing-education research. Runs entirely in the browser; no data is collected.</p>
   <h3>What is simulated, what is illustrated</h3>
   <p>The Neuron, Synapse and Network tabs are numerical simulations of published models (Hodgkin–Huxley 1952, Izhikevich 2003, Bi &amp; Poo 1998). The Research bench reproduces further published models and checks each against theory. The 3D brain, the live scenarios, the language simulator and the easy-answers model are illustrative models built from the literature; their numbers are not measurements. Full equations and parameters: <a href="docs/METHODS.md" target="_blank" rel="noopener">docs/METHODS.md</a>.</p>
@@ -894,14 +892,14 @@ function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+
   <h3>Sharing</h3>
   <p>Every tab has a link: <code>#neuron</code>, <code>#code</code>, and live scenarios open directly with <code>#live/code_ai</code>. Hover any chart for a PNG download; the 3D views have a screenshot button.</p>
   <h3>Cite</h3>
-  <p>Nguyen, H. (2026). <i>HaiBrainLab: an interactive neuroscience simulator</i> (v${APP_VERSION}). MIT License. See CITATION.cff in the project folder.</p>
+  <p>Nguyen, H. (2026). <i>Interactive Brain Lab: an interactive neuroscience simulator</i> (v${APP_VERSION}). MIT License. See CITATION.cff in the project folder.</p>
   <h3>Credits</h3>
-  <p>three.js (MIT) for 3D rendering; Google Fonts Outfit and Inter. Built with Claude Code.</p>`;
+  <p>three.js (MIT) for 3D rendering; Bricolage Grotesque and Be Vietnam Pro typefaces (SIL OFL). </p>`;
   $('aboutBtn').addEventListener('click',()=>{ d.classList.toggle('open'); $('jargonDrawer').classList.remove('open'); });
   $('aboutClose').addEventListener('click',()=>d.classList.remove('open'));
   document.addEventListener('keydown',e=>{ if(e.key==='Escape') d.classList.remove('open'); });
   const tt=(k,f)=>(T&&T.ui&&T.ui[k]!==undefined)?T.ui[k]:f;
-  $('footerText').innerHTML=`HaiBrainLab v${APP_VERSION} · <a href="#" id="footAbout">${tt('footAbout','About &amp; methods')}</a> · ${tt('footPart','part of')} <a href="https://haiedutech.com/">HaiEduTech</a> · <a href="https://coding.haiedutech.com/">${tt('footCoding','Coding lab')}</a> · <a href="https://github.com/HaiNguyen-python/haibrainlab">${tt('footSource','Source code (MIT)')}</a><br>${tt('footLocal','Everything runs locally in your browser; nothing is collected.')}`;
+  $('footerText').innerHTML=`Interactive Brain Lab v${APP_VERSION} · <a href="#" id="footAbout">${tt('footAbout','About &amp; methods')}</a> · ${tt('footPart','part of')} <a href="https://haiedutech.com/">HaiEduTech</a> · <a href="https://coding.haiedutech.com/">${tt('footCoding','Adaptive Programming Lab')}</a> · <a href="https://github.com/HaiNguyen-python/haibrainlab">${tt('footSource','Source code (MIT)')}</a><br>${tt('footLocal','Everything runs locally in your browser; nothing is collected.')}`;
   $('footAbout').addEventListener('click',e=>{ e.preventDefault(); $('aboutBtn').click(); window.scrollTo({top:0}); });
 })();
 // "find paper" links on every cited study
@@ -935,7 +933,7 @@ function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+
     $('noteCtx').textContent=t('nbCtx','Context:')+' '+noteContext();
     $('noteClose').addEventListener('click',()=>d.classList.remove('open'));
     $('noteAdd').addEventListener('click',()=>{ const txt=$('noteText').value.trim(); if(!txt) return; const n=load(); n.push({ts:Date.now(),ctx:noteContext(),text:txt}); save(n); render(); });
-    $('noteMd').addEventListener('click',()=>{ const n=load(); const md='# HaiBrainLab notebook\n\n'+n.map(x=>`## ${new Date(x.ts).toLocaleString()}\n*${x.ctx}*\n\n${x.text}\n`).join('\n'); brainlabDownload('data:text/markdown;charset=utf-8,'+encodeURIComponent(md),'haibrainlab-notebook.md'); });
+    $('noteMd').addEventListener('click',()=>{ const n=load(); const md='# Interactive Brain Lab notebook\n\n'+n.map(x=>`## ${new Date(x.ts).toLocaleString()}\n*${x.ctx}*\n\n${x.text}\n`).join('\n'); brainlabDownload('data:text/markdown;charset=utf-8,'+encodeURIComponent(md),'haibrainlab-notebook.md'); });
     $('noteJson').addEventListener('click',()=>brainlabDownload('data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(load(),null,2)),'haibrainlab-notebook.json'));
     const cl=$('noteClear'); if(cl) cl.addEventListener('click',()=>{ if(confirm(t('nbConfirm','Delete all notes? Export first if you want to keep them.'))){ save([]); render(); } });
     d.querySelectorAll('[data-del]').forEach(b=>b.addEventListener('click',()=>{ save(load().filter(x=>String(x.ts)!==b.dataset.del)); render(); }));
@@ -948,9 +946,9 @@ function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+
   const csv=(rows,name)=>brainlabDownload('data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(r=>r.join(',')).join('\n')),name);
   $('nCsv').addEventListener('click',()=>{ if(!lastSim) return; const r=lastSim, P=r.P; const g=P.model==='hh'?['m','h','n']:P.model==='izh'?['u','',''] :['threshold_mV','',''];
     const rows=[['t_ms','V_mV',g[0],g[1],g[2],'I_injected'].filter(Boolean)]; for(let i=0;i<r.n;i++){ const row=[r.t[i].toFixed(3),r.V[i].toFixed(3),r.g1[i].toFixed(4)]; if(g[1]){ row.push(r.g2[i].toFixed(4),r.g3[i].toFixed(4)); } row.push(r.I[i].toFixed(3)); rows.push(row); }
-    rows.unshift(['# HaiBrainLab neuron trace','model='+P.model,'I='+P.I,'t0='+P.t0,'dur='+P.dur,'noise='+P.noise,P.model==='hh'?`gNa=${P.gNa};gK=${P.gK};gL=${P.gL}`:'']); csv(rows,'haibrainlab-neuron-'+P.model+'.csv'); });
-  $('netCsv').addEventListener('click',()=>{ const rows=[['# HaiBrainLab network spikes, last 1000 ms',`model=${netModel}`,`seed=${$('netSeed').value}`,netModel==='brunel'?`g=${br.g};eta=${br.eta};subset=1000E+250I of 12500`:'',`wE=${$('wE').value}`,`wI=${$('wI').value}`,`input=${$('nzIn').value}`,`sim_t=${net.t}`],['t_ms','neuron','type']]; for(let k=0;k<net.rasterT.length;k++) rows.push([net.rasterT[k],net.rasterN[k],net.rasterN[k]<netNe?'E':'I']); csv(rows,'haibrainlab-network-spikes.csv'); });
-  $('netLfpCsv').addEventListener('click',()=>{ const rows=[['# HaiBrainLab simulated LFP (mean excitatory V), 1 ms samples, last 1024 ms',`sim_t=${net.t}`],['t_ms','lfp_mV']]; for(let i=0;i<net.lfp.length;i++) rows.push([net.t-1024+i,net.lfp[i].toFixed(3)]); csv(rows,'haibrainlab-network-lfp.csv'); });
+    rows.unshift(['# Interactive Brain Lab neuron trace','model='+P.model,'I='+P.I,'t0='+P.t0,'dur='+P.dur,'noise='+P.noise,P.model==='hh'?`gNa=${P.gNa};gK=${P.gK};gL=${P.gL}`:'']); csv(rows,'haibrainlab-neuron-'+P.model+'.csv'); });
+  $('netCsv').addEventListener('click',()=>{ const rows=[['# Interactive Brain Lab network spikes, last 1000 ms',`model=${netModel}`,`seed=${$('netSeed').value}`,netModel==='brunel'?`g=${br.g};eta=${br.eta};subset=1000E+250I of 12500`:'',`wE=${$('wE').value}`,`wI=${$('wI').value}`,`input=${$('nzIn').value}`,`sim_t=${net.t}`],['t_ms','neuron','type']]; for(let k=0;k<net.rasterT.length;k++) rows.push([net.rasterT[k],net.rasterN[k],net.rasterN[k]<netNe?'E':'I']); csv(rows,'haibrainlab-network-spikes.csv'); });
+  $('netLfpCsv').addEventListener('click',()=>{ const rows=[['# Interactive Brain Lab simulated LFP (mean excitatory V), 1 ms samples, last 1024 ms',`sim_t=${net.t}`],['t_ms','lfp_mV']]; for(let i=0;i<net.lfp.length;i++) rows.push([net.t-1024+i,net.lfp[i].toFixed(3)]); csv(rows,'haibrainlab-network-lfp.csv'); });
 })();
 const LIBRARY=[
  ['Neuron and synapse',[
@@ -1096,7 +1094,7 @@ const LIBRARY=[
 ];
 (function library(){ const d=$('libDrawer'); const n=LIBRARY.reduce((s,g)=>s+g[1].length,0);
   d.innerHTML=`<div class="row" style="justify-content:space-between"><h2>${t('libTitle','Reference library')} <span class="pill">${n}</span></h2><button class="btn small" id="libClose">✕</button></div>
-  <p style="font-size:12.5px;color:var(--muted);margin:4px 0 6px">${t('libHint','Every study and book the app draws on. "find" opens a search for the paper. Citation details are from memory and should be confirmed against the original before you cite them.')}</p>
+  <p style="font-size:12.5px;color:var(--muted);margin:4px 0 6px">${t('libHint','Every study and book the app draws on. "find" opens a search for the paper. Please check each entry against the original before you cite it.')}</p>
   <input type="search" id="libSearch" placeholder="${t('libSearch','Filter by author, topic or year…')}" style="width:100%;background:var(--panel2);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13.5px;margin-bottom:6px">
   <div id="libList"></div>`;
   const renderLib=q=>{ q=(q||'').toLowerCase(); $('libList').innerHTML=LIBRARY.map(([g,items])=>{ const rows=items.filter(r=>!q||(g+' '+r.join(' ')).toLowerCase().includes(q)); if(!rows.length) return ''; return `<h3>${t('lib_'+g,g)}</h3>`+rows.map(r=>`<div class="ref"><b>${r[0]}</b> <i>${r[1]}</i> <span style="color:var(--muted)">${r[2]}</span> <a class="paperlink" target="_blank" rel="noopener" href="https://scholar.google.com/scholar?q=${encodeURIComponent(r[0]+' '+r[1])}">find ↗</a></div>`).join(''); }).join('')||`<p style="color:var(--muted)">${t('libNone','No match.')}</p>`; };
@@ -1136,12 +1134,12 @@ function netCVisi(){ const last=new Float32Array(netN).fill(-1), sum=new Float32
   for(let k=0;k<net.rasterT.length;k++){ const i=net.rasterN[k], tt=net.rasterT[k]; if(last[i]>=0){ const isi=tt-last[i]; sum[i]+=isi; sq[i]+=isi*isi; cnt[i]++; } last[i]=tt; }
   let acc=0,m=0; for(let i=0;i<netN;i++){ if(cnt[i]>=3){ const mean=sum[i]/cnt[i]; const v=sq[i]/cnt[i]-mean*mean; if(mean>0){ acc+=Math.sqrt(Math.max(0,v))/mean; m++; } } } return m?acc/m:NaN; }
 function drawBrPhase(){ const c=$('brPhase'); if(!c) return; const {ctx,w,h}=setupCanvas(c); const p={l:44,r:12,t:22,b:26}; const pw=w-p.l-p.r, ph=h-p.t-p.b; const X=g=>p.l+g/8*pw, Y=e=>p.t+ph-e/4*ph;
-  ctx.fillStyle='#0a0e16'; ctx.fillRect(0,0,w,h); ctx.fillStyle='rgba(255,138,101,0.10)'; ctx.fillRect(X(0),p.t,X(4)-X(0),ph); ctx.fillStyle='rgba(102,217,168,0.10)'; ctx.fillRect(X(4),p.t,X(8)-X(4),Y(1)-p.t); ctx.fillStyle='rgba(79,195,247,0.10)'; ctx.fillRect(X(4),Y(1),X(8)-X(4),Y(0)-Y(1));
-  ctx.strokeStyle='#2a3550'; ctx.lineWidth=1.2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X(4),p.t); ctx.lineTo(X(4),p.t+ph); ctx.moveTo(X(4),Y(1)); ctx.lineTo(X(8),Y(1)); ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle='#8e9bb3'; ctx.font='11px Inter, system-ui'; ctx.textAlign='center'; for(let g=0;g<=8;g+=2) ctx.fillText(g,X(g),h-8); ctx.textAlign='right'; for(let e=0;e<=4;e++) ctx.fillText(e,p.l-5,Y(e)+4); ctx.textAlign='left'; ctx.fillStyle='#e6ecf5'; ctx.font='600 12px Outfit, Inter, system-ui'; ctx.fillText('Regime diagram: g (x) vs ν_ext/ν_thr (y)',p.l,13);
-  ctx.font='600 11px Inter, system-ui'; ctx.fillStyle='#ff8a65'; ctx.fillText('SR',X(1.6),Y(3.4)); ctx.fillStyle='#66d9a8'; ctx.fillText('AI (SI fast at higher drive)',X(4.3),Y(3.4)); ctx.fillStyle='#4fc3f7'; ctx.fillText('SI slow',X(6.2),Y(0.5));
-  for(const [g,e,lab] of [[3,2,'SR'],[5,2,'AI'],[6,4,'SI fast'],[4.5,0.9,'SI slow']]){ ctx.fillStyle='#c9d2e3'; ctx.beginPath(); ctx.arc(X(g),Y(e),4,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#8e9bb3'; ctx.font='10px Inter, system-ui'; ctx.fillText(lab,X(g)+6,Y(e)-5); }
-  ctx.strokeStyle='#ffd166'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(X(br.g),Y(br.eta),7,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#ffd166'; ctx.font='600 11px Inter, system-ui'; ctx.fillText(`g=${br.g.toFixed(1)}, η=${br.eta.toFixed(1)}`,Math.min(X(br.g)+10,w-110),Y(br.eta)+16); }
+  ctx.fillStyle='#1c1026'; ctx.fillRect(0,0,w,h); ctx.fillStyle='rgba(255,138,101,0.10)'; ctx.fillRect(X(0),p.t,X(4)-X(0),ph); ctx.fillStyle='rgba(102,217,168,0.10)'; ctx.fillRect(X(4),p.t,X(8)-X(4),Y(1)-p.t); ctx.fillStyle='rgba(79,195,247,0.10)'; ctx.fillRect(X(4),Y(1),X(8)-X(4),Y(0)-Y(1));
+  ctx.strokeStyle='#4d3566'; ctx.lineWidth=1.2; ctx.setLineDash([4,4]); ctx.beginPath(); ctx.moveTo(X(4),p.t); ctx.lineTo(X(4),p.t+ph); ctx.moveTo(X(4),Y(1)); ctx.lineTo(X(8),Y(1)); ctx.stroke(); ctx.setLineDash([]);
+  ctx.fillStyle='#b7a3c4'; ctx.font='11px "Be Vietnam Pro", system-ui'; ctx.textAlign='center'; for(let g=0;g<=8;g+=2) ctx.fillText(g,X(g),h-8); ctx.textAlign='right'; for(let e=0;e<=4;e++) ctx.fillText(e,p.l-5,Y(e)+4); ctx.textAlign='left'; ctx.fillStyle='#e6ecf5'; ctx.font='600 12px Bricolage, "Be Vietnam Pro", system-ui'; ctx.fillText('Regime diagram: g (x) vs ν_ext/ν_thr (y)',p.l,13);
+  ctx.font='600 11px "Be Vietnam Pro", system-ui'; ctx.fillStyle='#ff8a65'; ctx.fillText('SR',X(1.6),Y(3.4)); ctx.fillStyle='#66d9a8'; ctx.fillText('AI (SI fast at higher drive)',X(4.3),Y(3.4)); ctx.fillStyle='#4fc3f7'; ctx.fillText('SI slow',X(6.2),Y(0.5));
+  for(const [g,e,lab] of [[3,2,'SR'],[5,2,'AI'],[6,4,'SI fast'],[4.5,0.9,'SI slow']]){ ctx.fillStyle='#e3d3ea'; ctx.beginPath(); ctx.arc(X(g),Y(e),4,0,Math.PI*2); ctx.fill(); ctx.fillStyle='#b7a3c4'; ctx.font='10px "Be Vietnam Pro", system-ui'; ctx.fillText(lab,X(g)+6,Y(e)-5); }
+  ctx.strokeStyle='#ffd166'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(X(br.g),Y(br.eta),7,0,Math.PI*2); ctx.stroke(); ctx.fillStyle='#ffd166'; ctx.font='600 11px "Be Vietnam Pro", system-ui'; ctx.fillText(`g=${br.g.toFixed(1)}, η=${br.eta.toFixed(1)}`,Math.min(X(br.g)+10,w-110),Y(br.eta)+16); }
 (function brunelUI(){ const sync=()=>{ br.g=+$('brG').value; br.eta=+$('brEta').value; $('brG_o').textContent=br.g.toFixed(1); $('brEta_o').textContent=br.eta.toFixed(1); $('brSpd_o').textContent=$('brSpd').value; drawBrPhase(); brTheoryUpdate(); };
   ['brG','brEta','brSpd'].forEach(id=>$(id).addEventListener('input',sync)); sync();
   document.querySelectorAll('[data-br]').forEach(b=>b.addEventListener('click',()=>{ const [g,e]=b.dataset.br.split(',').map(Number); $('brG').value=g; $('brEta').value=e; sync(); }));
@@ -1199,7 +1197,7 @@ function brTheoryUpdate(){ const e=$('brTheory'); if(!e||!window.Bench) return; 
   e.textContent=!st.length?'–':st.length===1?st[0].nu.toFixed(1)+' Hz':st.map(r=>r.nu.toFixed(1)).join(' / ')+' Hz'; }
 window.addEventListener('load',()=>{ try{ brTheoryUpdate(); }catch(e){} });
 // plain-Python export of the current single-neuron simulation
-function neuronPython(P){ const head=`# HaiBrainLab ${APP_VERSION}: single-neuron simulation exported as plain Python (standard library only)
+function neuronPython(P){ const head=`# Interactive Brain Lab ${APP_VERSION}: single-neuron simulation exported as plain Python (standard library only)
 # Reproduces the browser run: same equations, same forward-Euler step, same pulse.${P.noise?'\n# Noise was on in the browser. The random numbers differ here, so spike times will not match exactly.':''}
 import math, random
 random.seed(12345)

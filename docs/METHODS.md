@@ -1,4 +1,4 @@
-# HaiBrainLab — methods and models
+# Interactive Brain Lab — methods and models
 
 This document states exactly what each simulation computes, so results can be interpreted, reproduced and criticised. Version 1.6.0.
 

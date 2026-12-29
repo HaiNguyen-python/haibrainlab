@@ -1,4 +1,4 @@
-/* HaiBrainLab stylesheet */
+/* Interactive Brain Lab stylesheet */
 :root{
   --bg:#0b0f17; --panel:#121826; --panel2:#182033; --line:#26314a; --text:#e6ecf5; --muted:#8e9bb3;
   --accent:#4fc3f7; --accent2:#ff8a65; --good:#66d9a8; --warn:#ffd166; --bad:#ff6b81;
@@ -35,7 +35,7 @@ select,button.btn{background:var(--panel2);color:var(--text);border:1px solid va
 button.btn:hover{border-color:var(--accent)}
 button.btn.primary{background:var(--accent);color:#06121c;border-color:var(--accent);font-weight:600}
 button.btn.small{padding:4px 9px;font-size:13px}
-canvas{width:100%;display:block;border-radius:8px;background:#0a0e16}
+canvas{width:100%;display:block;border-radius:8px;background:#1c1026}
 .readout{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin-top:8px}
 .readout b{color:var(--text);font-family:var(--mono)}
 aside .card{position:sticky;top:70px}
@@ -52,7 +52,7 @@ aside .card{position:sticky;top:70px}
 .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:800px){.grid2{grid-template-columns:1fr}}
 /* brain map */
-#brainSvg{width:100%;height:auto;background:#0a0e16;border-radius:8px}
+#brainSvg{width:100%;height:auto;background:#1c1026;border-radius:8px}
 #brainSvg .region{cursor:pointer;stroke:#0b0f17;stroke-width:2;transition:filter .15s}
 #brainSvg .region:hover{filter:brightness(1.25)}
 #brainSvg .region.sel{stroke:#fff;stroke-width:3}
@@ -64,14 +64,14 @@ aside .card{position:sticky;top:70px}
 .path-steps{list-style:none;padding:0;margin:6px 0}
 .path-steps li{padding:5px 8px;border-radius:6px;margin:3px 0;background:var(--panel2);color:var(--muted)}
 .path-steps li.on{background:#2a3b5c;color:var(--text)}
-#brain3d{position:relative;height:500px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#1b2436 0%,#0a0e16 70%);cursor:grab}
+#brain3d{position:relative;height:500px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#3a2147 0%,#1c1026 70%);cursor:grab}
 #brain3d canvas{background:transparent;border-radius:0}
-.lbl3d{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-size:12px;color:#e6ecf5;background:rgba(10,14,22,.62);border:1px solid rgba(255,255,255,.18);padding:2px 8px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(2px)}
+.lbl3d{position:absolute;transform:translate(-50%,-50%);pointer-events:none;font-size:12px;color:#e6ecf5;background:rgba(28,16,38,.62);border:1px solid rgba(255,255,255,.18);padding:2px 8px;border-radius:999px;white-space:nowrap;backdrop-filter:blur(2px)}
 .lbl3d.deep{color:#ffd166;border-color:rgba(255,209,102,.4)}
 #tip3d{position:absolute;pointer-events:none;background:#121826;border:1px solid var(--line);padding:4px 9px;border-radius:6px;font-size:12px;display:none;z-index:2}
 #loading3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);pointer-events:none}
-.lbl3d.area{font-size:11px;color:#fff;background:rgba(10,14,22,.72)}
-.lbl3d.sulcus{font-size:11px;font-style:italic;color:#c9d2e3;background:rgba(10,14,22,.5);border-color:rgba(255,255,255,.1)}
+.lbl3d.area{font-size:11px;color:#fff;background:rgba(28,16,38,.72)}
+.lbl3d.sulcus{font-size:11px;font-style:italic;color:#c9d2e3;background:rgba(28,16,38,.5);border-color:rgba(255,255,255,.1)}
 #gizmo3d{position:absolute;left:8px;bottom:8px;width:120px;height:120px;pointer-events:none;background:transparent;border-radius:0}
 #scale3d{position:absolute;right:14px;bottom:14px;pointer-events:none;font-size:11px;color:#c9d2e3;text-align:center}
 #scale3d .bar{height:6px;border:1px solid #c9d2e3;border-top:none;margin-bottom:2px}
@@ -100,7 +100,7 @@ aside .card{position:sticky;top:70px}
 .pathgrid div{background:var(--panel2);border-radius:8px;padding:8px 10px;font-size:13px}
 .pathgrid b{display:block;color:var(--accent)} .pathgrid span{color:var(--muted)}
 @media (max-width:700px){.pathgrid{grid-template-columns:1fr 1fr}}
-.diagram{width:100%;height:auto;background:radial-gradient(ellipse at 50% 40%,#111a2c,#0a0e16 75%);border-radius:10px;margin:8px 0;border:1px solid #1c2437}
+.diagram{width:100%;height:auto;background:radial-gradient(ellipse at 50% 40%,#2b1838,#1c1026 75%);border-radius:10px;margin:8px 0;border:1px solid #1c2437}
 canvas.fig{margin:8px 0;border:1px solid #1c2437}
 .card{background:linear-gradient(180deg,#131a28,#111726)}
 .tbl{width:100%;border-collapse:collapse;font-size:13.5px;margin:8px 0}
@@ -123,7 +123,7 @@ canvas.fig{margin:8px 0;border:1px solid #1c2437}
 .stages button.on{color:var(--text);border-color:var(--accent);background:#1b2a44}
 .langGrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;align-items:start}
 @media (max-width:1100px){.langGrid{grid-template-columns:1fr}}
-#langSvg{width:100%;height:auto;background:#0a0e16;border-radius:10px}
+#langSvg{width:100%;height:auto;background:#1c1026;border-radius:10px}
 #langSvg .lbl{font-size:12px;fill:#e6ecf5;font-family:var(--font);pointer-events:none}
 #langSvg .sub{font-size:10.5px;fill:#8e9bb3;font-family:var(--font)}
 .stageTitle{font-family:Outfit,var(--font);font-weight:700;font-size:20px;color:var(--warn);margin:4px 0 6px}
@@ -149,15 +149,15 @@ body.present main{max-width:1600px}
 .keyfacts div{background:var(--panel2);border-radius:10px;padding:10px 12px;font-size:13px}
 .keyfacts b{display:block;color:var(--accent);margin-bottom:3px} .keyfacts span{color:#c9d2e3}
 @media (max-width:800px){.keyfacts{grid-template-columns:1fr}}
-#codeSvg{width:100%;height:auto;background:#0a0e16;border-radius:10px}
+#codeSvg{width:100%;height:auto;background:#1c1026;border-radius:10px}
 #codeSvg .lbl{font-size:12px;fill:#e6ecf5;font-family:var(--font);pointer-events:none}
 #codeSvg .sub{font-size:10.5px;fill:#8e9bb3;font-family:var(--font)}
 .cebar{background:var(--panel2);border-radius:10px;padding:10px;border-top:3px solid}
 .cebar b{display:block;margin-bottom:6px} .cebar .meter{grid-template-columns:120px 1fr 44px}
 /* live brain */
-#live3d{position:relative;height:520px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#141c2e 0%,#07090f 70%);cursor:grab}
+#live3d{position:relative;height:520px;border-radius:10px;overflow:hidden;background:radial-gradient(ellipse at 50% 35%,#34203f 0%,#120919 70%);cursor:grab}
 #live3d canvas{background:transparent;border-radius:0}
-#liveOverlay{position:absolute;left:12px;top:10px;pointer-events:none;background:rgba(10,14,22,.62);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;max-width:62%}
+#liveOverlay{position:absolute;left:12px;top:10px;pointer-events:none;background:rgba(28,16,38,.62);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:6px 10px;max-width:62%}
 #liveOverlay b{font-size:15px;color:#ffd166}
 #liveOverlay span{display:block;font-size:12px;color:#c9d2e3}
 #liveLoading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--muted);pointer-events:none}
@@ -190,7 +190,7 @@ nav{flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:thin;padding
 nav button{white-space:nowrap}
 nav button:focus-visible,button.btn:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .cv{position:relative}
-.cv .png{position:absolute;top:6px;right:8px;font-size:11px;padding:2px 7px;background:rgba(10,14,22,.7);border:1px solid var(--line);color:var(--muted);border-radius:6px;cursor:pointer;opacity:0;transition:opacity .15s}
+.cv .png{position:absolute;top:6px;right:8px;font-size:11px;padding:2px 7px;background:rgba(28,16,38,.7);border:1px solid var(--line);color:var(--muted);border-radius:6px;cursor:pointer;opacity:0;transition:opacity .15s}
 .cv:hover .png{opacity:1} .cv .png:hover{color:var(--text);border-color:var(--accent)}
 #aboutDrawer{display:none;position:fixed;right:16px;top:64px;width:460px;max-width:calc(100vw - 32px);max-height:calc(100vh - 90px);overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;z-index:20;box-shadow:0 10px 40px rgba(0,0,0,.5);font-size:13.5px;color:#d6dde9}
 #aboutDrawer.open{display:block} #aboutDrawer h2{margin:0 0 6px;font-size:17px} #aboutDrawer h3{margin:12px 0 4px;font-size:13px;color:var(--accent)}
@@ -277,7 +277,7 @@ select{max-width:100%}
 
 /* side-view maps: picture of the 3D model, dimmed so the glowing areas and labels read clearly */
 .sideimg{filter:grayscale(.6) brightness(.66) contrast(1.05)}
-#langSvg .lbl,#codeSvg .lbl,#langSvg .sub,#codeSvg .sub{paint-order:stroke;stroke:rgba(10,14,22,.85);stroke-width:2.4px;stroke-linejoin:round}
+#langSvg .lbl,#codeSvg .lbl,#langSvg .sub,#codeSvg .sub{paint-order:stroke;stroke:rgba(28,16,38,.85);stroke-width:2.4px;stroke-linejoin:round}
 #langSvg .sub,#codeSvg .sub{fill:#aeb9cf}
 
 /* technical words explained in place (js/terms.js) */
