@@ -1,4 +1,7 @@
 # Changelog
+## 2.0.1 — 2026-12-31
+
+- Start page: on computers with a visible scrollbar the page could slide a few pixels sideways, because the wide picture band and the "Did you know" band were as wide as the window plus the scrollbar. The page now stays still.
 ## 2.0.0 — 2026-12-29
 
 - New name: Interactive Brain Lab.

@@ -101,6 +101,9 @@ footer{border-top:1px solid var(--line);font-size:13.5px;line-height:1.9;padding
 @media (max-width:760px){.plate{grid-template-columns:1fr;gap:4px;padding-top:0}.plate img{order:-1;height:210px}.plate p{font-size:17px;padding-bottom:10px}}
 
 /* First page */
+/* The full-width bands below are 100vw wide, and 100vw also counts the scrollbar,
+   so the page could be pushed a few pixels sideways. Clip that sliver. */
+html{overflow-x:hidden}body{overflow-x:clip}
 .hero{border:0;border-radius:0;background:none;margin:0 calc(50% - 50vw);padding:0;width:100vw;display:block;min-height:min(680px,calc(100vh - 62px));position:relative;isolation:isolate}
 .hero-pic{position:absolute;right:0;top:0;height:100%;width:min(76%,1500px);object-fit:cover;object-position:62% 50%;z-index:-1;-webkit-mask-image:linear-gradient(90deg,transparent 2%,#000 46%),linear-gradient(#000 80%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent 2%,#000 46%),linear-gradient(#000 80%,transparent);mask-composite:intersect}
 .hero-text{max-width:1320px;margin:0 auto;padding:clamp(40px,9vh,110px) clamp(14px,2.4vw,32px) 40px}

@@ -859,7 +859,7 @@ neuronRun();
 window.addEventListener('resize',()=>{ if(activeTab==='neuron') renderNeuron(); if(activeTab==='start') drawFigures(); if(activeTab==='lang'&&typeof runSim==='function') runSim(); if(activeTab==='code'&&typeof runCE==='function') runCE(); stdpDraw(); });
 
 // ============================================================ v1.0 PROFESSIONAL LAYER: version, deep links, shortcuts, export, about, paper links
-const APP_VERSION='2.0.0';
+const APP_VERSION='2.0.1';
 const TAB_KEYS=['start','neuron','synapse','network','brain','live','lang','code','quiz','bench'];
 function showTab(name){ const b=document.querySelector('#nav button[data-tab="'+name+'"]'); if(b) b.click(); }
 (function tabsPro(){

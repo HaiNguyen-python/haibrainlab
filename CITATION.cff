@@ -4,8 +4,8 @@ title: "Interactive Brain Lab: an interactive neuroscience simulator for learner
 authors:
   - family-names: Nguyen
     given-names: Hai
-version: 2.0.0
-date-released: 2026-12-29
+version: 2.0.1
+date-released: 2026-12-31
 license: MIT
 keywords:
   - neuroscience education
